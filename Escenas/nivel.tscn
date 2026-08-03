@@ -1,0 +1,29 @@
+[gd_scene format=4 uid="uid://cnby6v5p1nfuu"]
+
+[ext_resource type="Script" uid="uid://dcetq8bg1afaw" path="res://Escenas/Administrador_Nivel.gd" id="1_itpy2"]
+[ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="1_jy3ny"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_itpy2"]
+texture = ExtResource("1_jy3ny")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_yoxnr"]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_itpy2")
+
+[node name="nivel" type="Node2D" unique_id=1408224245]
+script = ExtResource("1_itpy2")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1500078570]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_yoxnr")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=620824002]
+position = Vector2(580, 165)
+
+[node name="FPS-Label" type="Label" parent="." unique_id=874585151]
+offset_left = 7.0
+offset_top = -157.0
+offset_right = 47.0
+offset_bottom = -134.0
