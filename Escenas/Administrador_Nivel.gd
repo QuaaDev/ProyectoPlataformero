@@ -1,13 +1,34 @@
 extends Node2D
 class_name administrador_mundo
 @onready var fps_label: Label = $"CanvasLayer/FPS-Label"
-
+@onready var level_carpet: Node = $LevelCarpet
+var current_level : TileMapLayer
+@onready var player: CharacterBody2D = $LevelCarpet/Player
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	current_level = level_carpet.get_node("Nivel1") #<---- tengo que hacer mas modular esto
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	fps_label.text = "FPS " + str(Engine.get_frames_per_second())
+
+func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:
+	level_carpet.remove_child(player) #Quita al player del scene tree
+	current_level.queue_free()#Libera el anterior nivel
+	var new_level = load(level_tarjet)#Carga la escena
+	current_level = new_level.instantiate()#La instancia
+	level_carpet.add_child(current_level)#La agrega al juego
+	var position_spawn := search_spawn_point_tarjet(spawn_objetive)#Obtiene la posicion para spawnear
+	player.position = position_spawn#Actualiza el position de player
+	await get_tree().process_frame#Espera un frame para evitar bugs de colisiones infinitas
+	level_carpet.add_child(player)#Agrega a player al scene tree
+	
+func search_spawn_point_tarjet(ID : int) -> Vector2:
+	var administrador_spawn := current_level.get_node("administrador_spawn_point")
+	for i : spawn_point in administrador_spawn.get_children():
+		if i.ID_spawn == ID:
+			return i.position
+	push_error("SpawnPoint no encontrado, ID insertado: "+str(ID))
+	return Vector2(0,0)

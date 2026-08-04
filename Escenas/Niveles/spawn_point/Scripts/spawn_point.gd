@@ -12,11 +12,6 @@ func _ready() -> void:
 	area_2d.connect("body_entered",player_entered)
 	administrador_mundo_node = search_world_administrator()
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
 func search_world_administrator() -> administrador_mundo:
 	var current_parent = self.get_parent()
 	while true:
@@ -31,3 +26,5 @@ func search_world_administrator() -> administrador_mundo:
 func player_entered(body : Node2D)-> void:
 	if body.name == "Player":
 		print("PIPIPI")
+		#administrador_mundo_node.load_new_level(ID_objetive,scene_objetive)
+		administrador_mundo_node.call_deferred("load_new_level",ID_objetive,scene_objetive)

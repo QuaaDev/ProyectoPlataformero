@@ -7,7 +7,11 @@
 [node name="Administrador_Mundo" type="Node2D" unique_id=1408224245]
 script = ExtResource("1_pb0hk")
 
-[node name="Player" parent="." unique_id=595508960 instance=ExtResource("3_r7dxl")]
+[node name="LevelCarpet" type="Node" parent="." unique_id=18609385]
+
+[node name="Nivel1" parent="LevelCarpet" unique_id=1207781770 instance=ExtResource("3_pb0hk")]
+
+[node name="Player" parent="LevelCarpet" unique_id=595508960 instance=ExtResource("3_r7dxl")]
 position = Vector2(517, -228)
 speed = 300.0
 
@@ -19,5 +23,3 @@ offset_top = 10.0
 offset_right = 55.0
 offset_bottom = 33.0
 text = "brrr"
-
-[node name="Nivel1" parent="." unique_id=1207781770 instance=ExtResource("3_pb0hk")]
