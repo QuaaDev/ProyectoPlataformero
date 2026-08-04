@@ -26,9 +26,11 @@ func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:
 	level_carpet.add_child(player)#Agrega a player al scene tree
 	
 func search_spawn_point_tarjet(ID : int) -> Vector2:
+	#El ID elige la ubicacion del spawn
 	var administrador_spawn := current_level.get_node("administrador_spawn_point")
-	for i : spawn_point in administrador_spawn.get_children():
-		if i.ID_spawn == ID:
+	#Obtiene referencia al administrador_spawn_point
+	for i : spawn_point in administrador_spawn.get_children():#Explora sus hijos en busca del ID
+		if i.ID_spawn == ID:#Si coincide el ID, lo devuelve
 			return i.position
 	push_error("SpawnPoint no encontrado, ID insertado: "+str(ID))
 	return Vector2(0,0)

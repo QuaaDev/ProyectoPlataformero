@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ds1rdp70kbleq" path="res://Escenas/Niveles/spawn_point/Scripts/spawn_point.gd" id="1_13d3u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
-size = Vector2(24, 128)
+size = Vector2(2, 128)
 
 [node name="SpawnPoint" type="Node2D" unique_id=1735112121]
 script = ExtResource("1_13d3u")

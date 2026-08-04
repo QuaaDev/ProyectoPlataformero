@@ -13,6 +13,7 @@ func _ready() -> void:
 	administrador_mundo_node = search_world_administrator()
 
 func search_world_administrator() -> administrador_mundo:
+	#Busca al nodo administrador mundo
 	var current_parent = self.get_parent()
 	while true:
 		if current_parent is Window:
@@ -25,6 +26,5 @@ func search_world_administrator() -> administrador_mundo:
 
 func player_entered(body : Node2D)-> void:
 	if body.name == "Player":
-		print("PIPIPI")
-		#administrador_mundo_node.load_new_level(ID_objetive,scene_objetive)
 		administrador_mundo_node.call_deferred("load_new_level",ID_objetive,scene_objetive)
+		#Espera a que termine el frame de fisica para cambiar de nivel
