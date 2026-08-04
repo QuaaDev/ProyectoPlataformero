@@ -1,0 +1,20 @@
+[gd_scene format=4 uid="uid://b21gm45fptl44"]
+
+[ext_resource type="TileSet" uid="uid://dy2qket1hmuhd" path="res://Escenas/Niveles/new_tile_set.tres" id="1_c7648"]
+[ext_resource type="Script" uid="uid://bajr4u0tk75ar" path="res://Escenas/Niveles/spawn_point/Scripts/administrador_spawn_point.gd" id="2_hl8rg"]
+[ext_resource type="PackedScene" uid="uid://bvuwtfj5x2uq" path="res://Escenas/Niveles/spawn_point/spawn_point.tscn" id="3_dlr1y"]
+
+[node name="Nivel1" type="TileMapLayer" unique_id=1207781770]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAADAAEAAAAAAAAAAAACAAEAAAAAAAAAAAABAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAA=")
+tile_set = ExtResource("1_c7648")
+
+[node name="administrador_spawn_point" type="Node" parent="." unique_id=1643019037]
+script = ExtResource("2_hl8rg")
+metadata/_custom_type_script = "uid://bajr4u0tk75ar"
+
+[node name="SpawnPoint" parent="administrador_spawn_point" unique_id=1735112121 instance=ExtResource("3_dlr1y")]
+position = Vector2(194, -65)
+
+[node name="SpawnPoint2" parent="administrador_spawn_point" unique_id=478033201 instance=ExtResource("3_dlr1y")]
+position = Vector2(961, -64)
+scale = Vector2(-1, -1)

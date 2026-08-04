@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cnby6v5p1nfuu"]
+
+[ext_resource type="Script" uid="uid://dcetq8bg1afaw" path="res://Escenas/Administrador_Nivel.gd" id="1_pb0hk"]
+[ext_resource type="PackedScene" uid="uid://b21gm45fptl44" path="res://Escenas/Niveles/nivel_1.tscn" id="3_pb0hk"]
+[ext_resource type="PackedScene" uid="uid://cmcsqj34xwiyc" path="res://Escenas/Player/player.tscn" id="3_r7dxl"]
+
+[node name="Administrador_Mundo" type="Node2D" unique_id=1408224245]
+script = ExtResource("1_pb0hk")
+
+[node name="Player" parent="." unique_id=595508960 instance=ExtResource("3_r7dxl")]
+position = Vector2(517, -228)
+speed = 300.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1180016308]
+
+[node name="FPS-Label" type="Label" parent="CanvasLayer" unique_id=874585151]
+offset_left = 15.0
+offset_top = 10.0
+offset_right = 55.0
+offset_bottom = 33.0
+text = "brrr"
+
+[node name="Nivel1" parent="." unique_id=1207781770 instance=ExtResource("3_pb0hk")]

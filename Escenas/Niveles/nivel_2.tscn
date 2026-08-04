@@ -1,0 +1,19 @@
+[gd_scene format=4 uid="uid://daa5km7w4xw68"]
+
+[ext_resource type="TileSet" uid="uid://dy2qket1hmuhd" path="res://Escenas/Niveles/new_tile_set.tres" id="1_p7m46"]
+[ext_resource type="PackedScene" uid="uid://t5iaoljw3l74" path="res://Escenas/Niveles/spawn_point/administrador_spawn_point.tscn" id="2_qi5oq"]
+[ext_resource type="PackedScene" uid="uid://bvuwtfj5x2uq" path="res://Escenas/Niveles/spawn_point/spawn_point.tscn" id="3_koeil"]
+
+[node name="nivel_2" type="TileMapLayer" unique_id=1091851530]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAHAP7/AAAAAAAAAAAGAP7/AAAAAAAAAAAFAP7/AAAAAAAAAAAEAP7/AAAAAAAAAAADAP7/AAAAAAAAAAACAP7/AAAAAAAAAAABAP7/AAAAAAAAAAAAAP7/AAAAAAAAAAAAAP//AAAAAAAAAAA=")
+tile_set = ExtResource("1_p7m46")
+
+[node name="administrador_spawn_point" parent="." unique_id=1573125289 instance=ExtResource("2_qi5oq")]
+
+[node name="SpawnPoint" parent="administrador_spawn_point" unique_id=1735112121 instance=ExtResource("3_koeil")]
+position = Vector2(833, -65)
+scale = Vector2(-1, -1)
+
+[node name="SpawnPoint2" parent="administrador_spawn_point" unique_id=117042045 instance=ExtResource("3_koeil")]
+position = Vector2(448, 702.00006)
+rotation = 1.5617203

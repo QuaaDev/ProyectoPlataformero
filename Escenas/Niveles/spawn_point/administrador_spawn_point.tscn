@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://t5iaoljw3l74"]
+
+[ext_resource type="Script" uid="uid://bajr4u0tk75ar" path="res://Escenas/Niveles/spawn_point/Scripts/administrador_spawn_point.gd" id="1_d6dki"]
+
+[node name="administrador_spawn_point" type="Node" unique_id=1573125289]
+script = ExtResource("1_d6dki")
