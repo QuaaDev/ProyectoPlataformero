@@ -14,6 +14,9 @@ metadata/_custom_type_script = "uid://bajr4u0tk75ar"
 
 [node name="SpawnPoint" parent="administrador_spawn_point" unique_id=1735112121 instance=ExtResource("3_dlr1y")]
 position = Vector2(194, -65)
+ID_spawn = 1
+ID_objetive = 1
+scene_objetive = "uid://daa5km7w4xw68"
 
 [node name="SpawnPoint2" parent="administrador_spawn_point" unique_id=478033201 instance=ExtResource("3_dlr1y")]
 position = Vector2(961, -64)

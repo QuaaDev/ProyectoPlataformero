@@ -1,4 +1,5 @@
 extends Node2D
+class_name administrador_mundo
 @onready var fps_label: Label = $"CanvasLayer/FPS-Label"
 
 

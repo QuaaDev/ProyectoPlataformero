@@ -5,16 +5,28 @@ class_name spawn_point
 @export var ID_objetive : int##ID of the spawn point tarjet
 @export var scene_objetive : String##Scene to load
 @onready var area_2d: Area2D = $Area2D
-
+var administrador_mundo_node : administrador_mundo
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	area_2d.connect("body_entered",player_entered)
+	administrador_mundo_node = search_world_administrator()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func search_world_administrator() -> administrador_mundo:
+	var current_parent = self.get_parent()
+	while true:
+		if current_parent is Window:
+			push_error("Se llego a root sin resultado, devolviendo error")
+			break
+		if current_parent is administrador_mundo:
+			return current_parent
+		current_parent = current_parent.get_parent()
+	return null
 
 func player_entered(body : Node2D)-> void:
 	if body.name == "Player":

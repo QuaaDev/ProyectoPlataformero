@@ -13,6 +13,9 @@ tile_set = ExtResource("1_p7m46")
 [node name="SpawnPoint" parent="administrador_spawn_point" unique_id=1735112121 instance=ExtResource("3_koeil")]
 position = Vector2(833, -65)
 scale = Vector2(-1, -1)
+ID_spawn = 1
+ID_objetive = 1
+scene_objetive = "uid://b21gm45fptl44"
 
 [node name="SpawnPoint2" parent="administrador_spawn_point" unique_id=117042045 instance=ExtResource("3_koeil")]
 position = Vector2(448, 702.00006)
