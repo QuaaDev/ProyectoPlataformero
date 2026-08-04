@@ -21,3 +21,6 @@ scene_objetive = "uid://daa5km7w4xw68"
 [node name="SpawnPoint2" parent="administrador_spawn_point" unique_id=478033201 instance=ExtResource("3_dlr1y")]
 position = Vector2(961, -64)
 scale = Vector2(-1, -1)
+ID_spawn = 2
+ID_objetive = 1
+scene_objetive = "uid://dymtoqwgbqwwf"
