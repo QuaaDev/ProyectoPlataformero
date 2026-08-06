@@ -3,18 +3,23 @@ class_name administrador_mundo
 @onready var fps_label: Label = $"CanvasLayer/FPS-Label"
 @onready var level_carpet: Node = $LevelCarpet
 var current_level : TileMapLayer
+var cambiando_de_nivel = false
 @onready var player: CharacterBody2D = $LevelCarpet/Player
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	current_level = level_carpet.get_node("Nivel1") #<---- tengo que hacer mas modular esto
-
+	player.tree_entered.connect(player_tree_entered)
+	player.tree_exited.connect(player_tree_exited)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	fps_label.text = "FPS " + str(Engine.get_frames_per_second())
 
 func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:
+	await get_tree().process_frame
+	level_carpet.process_mode = Node.PROCESS_MODE_DISABLED
+	print("Cargando nuevo nivel")
 	level_carpet.remove_child(player) #Quita al player del scene tree
 	current_level.queue_free()#Libera el anterior nivel
 	var new_level = load(level_tarjet)#Carga la escena
@@ -22,7 +27,8 @@ func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:
 	level_carpet.add_child(current_level)#La agrega al juego
 	var position_spawn := search_spawn_point_tarjet(spawn_objetive)#Obtiene la posicion para spawnear
 	player.position = position_spawn#Actualiza el position de player
-	await get_tree().process_frame#Espera un frame para evitar bugs de colisiones infinitas
+	#await get_tree().process_frame#Espera un frame para evitar bugs de colisiones infinitas
+	level_carpet.process_mode = Node.PROCESS_MODE_INHERIT
 	level_carpet.add_child(player)#Agrega a player al scene tree
 	
 func search_spawn_point_tarjet(ID : int) -> Vector2:
@@ -31,6 +37,13 @@ func search_spawn_point_tarjet(ID : int) -> Vector2:
 	#Obtiene referencia al administrador_spawn_point
 	for i : spawn_point in administrador_spawn.get_children():#Explora sus hijos en busca del ID
 		if i.ID_spawn == ID:#Si coincide el ID, lo devuelve
+			print("Devolviendo posicion ",i.position)
 			return i.position
 	push_error("SpawnPoint no encontrado, ID insertado: "+str(ID))
 	return Vector2(0,0)
+
+func player_tree_exited()->void:
+	print("Saliendo")
+
+func player_tree_entered() -> void:
+	print("Entrando")

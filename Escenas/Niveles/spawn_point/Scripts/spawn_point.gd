@@ -11,6 +11,10 @@ var administrador_mundo_node : administrador_mundo
 func _ready() -> void:
 	area_2d.connect("body_entered",player_entered)
 	administrador_mundo_node = search_world_administrator()
+	#await get_tree().create_timer(0.5).timeout
+	await get_tree().process_frame
+	print("AAAAAAAAAAAAAaa")
+	self.process_mode = Node.PROCESS_MODE_INHERIT
 
 func search_world_administrator() -> administrador_mundo:
 	#Busca al nodo administrador mundo
@@ -26,5 +30,6 @@ func search_world_administrator() -> administrador_mundo:
 
 func player_entered(body : Node2D)-> void:
 	if body.name == "Player":
+		print(self.name,ID_objetive,ID_spawn,scene_objetive)
 		administrador_mundo_node.call_deferred("load_new_level",ID_objetive,scene_objetive)
 		#Espera a que termine el frame de fisica para cambiar de nivel

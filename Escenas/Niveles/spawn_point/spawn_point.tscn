@@ -6,6 +6,7 @@
 size = Vector2(2, 128)
 
 [node name="SpawnPoint" type="Node2D" unique_id=1735112121]
+process_mode = 4
 script = ExtResource("1_13d3u")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1327603724]
