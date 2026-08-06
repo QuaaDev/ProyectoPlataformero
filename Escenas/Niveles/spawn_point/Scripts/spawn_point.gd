@@ -11,10 +11,10 @@ var administrador_mundo_node : administrador_mundo
 func _ready() -> void:
 	area_2d.connect("body_entered",player_entered)
 	administrador_mundo_node = search_world_administrator()
-	#await get_tree().create_timer(0.5).timeout
-	await get_tree().process_frame
-	print("AAAAAAAAAAAAAaa")
-	self.process_mode = Node.PROCESS_MODE_INHERIT
+	administrador_mundo_node.spawn_point_list.append(self)#Se agrega a la lista que mundo administra
+	#Si no se espera ese tiempo, pueden ocurrir el siguiente error:
+	#Si el portal coincide con la anterior posicion del player en el otro mapa, inmediatamente
+	#tendra colision con el aunque se le aplique position = otro lugar. Es obligatorio esperar un frame
 
 func search_world_administrator() -> administrador_mundo:
 	#Busca al nodo administrador mundo
@@ -28,8 +28,15 @@ func search_world_administrator() -> administrador_mundo:
 		current_parent = current_parent.get_parent()
 	return null
 
+func player_tree_entered() -> void:
+	#Si no se espera ese tiempo, pueden ocurrir el siguiente error:
+	#Si el portal coincide con la anterior posicion del player en el otro mapa, inmediatamente
+	#tendra colision con el aunque se le aplique position = otro lugar. Es obligatorio esperar un frame
+	await get_tree().process_frame#Espera un frame para que se actualicen las colisiones
+	self.process_mode = Node.PROCESS_MODE_INHERIT#Activa el spawn
+
 func player_entered(body : Node2D)-> void:
 	if body.name == "Player":
-		print(self.name,ID_objetive,ID_spawn,scene_objetive)
+		#print(self.name,ID_objetive,ID_spawn,scene_objetive)
 		administrador_mundo_node.call_deferred("load_new_level",ID_objetive,scene_objetive)
 		#Espera a que termine el frame de fisica para cambiar de nivel
