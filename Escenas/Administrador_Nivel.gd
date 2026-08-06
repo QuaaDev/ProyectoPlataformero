@@ -18,35 +18,32 @@ func _ready() -> void:
 	player.tree_exited.connect(player_tree_exited)
 	player_tree_entered()#Lanza la señal para los spawn points, esto deberia de ser mas modular y automatico
 	
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	fps_label.text = "FPS " + str(Engine.get_frames_per_second())
 	#-----------------------------
-	if aplicando_transicion_escena:
-		if aumentar_alfa_transicion:
-			negro_transicion.color += Color(0.0, 0.0, 0.0, 0.05)
-			print(negro_transicion.color)
-			if negro_transicion.color.a >= 1.0:
+	if aplicando_transicion_escena:#Si hay que aplicar la transicion
+		if aumentar_alfa_transicion:#Si hay que aumentar alfa
+			negro_transicion.color += Color(0.0, 0.0, 0.0, 0.05)#Aumenta alfa
+			if negro_transicion.color.a >= 1.0:#Si llega el limite, deja de aumentarlo
 				print("Se llego al negro absoluto")
 				emit_signal("transicion_nivel_terminado")
 				aumentar_alfa_transicion = false
-		else:
-			negro_transicion.color -= Color(0.0, 0.0, 0.0, 0.05)
-			print(negro_transicion.color)
-			if negro_transicion.color.a <= 0:
+		else:#Si hay que disminuir alfa
+			negro_transicion.color -= Color(0.0, 0.0, 0.0, 0.05)#Disminuye alfa
+			if negro_transicion.color.a <= 0:#Si llega al limite, deja de disminuirlo
 				print("PIPI")
 				emit_signal("transicion_nivel_terminado")
-				aplicando_transicion_escena = false
+				aplicando_transicion_escena = false#Termina la transicion
+	#--------------------------
 
 func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:
 	#level_carpet.process_mode = Node.PROCESS_MODE_DISABLED
 	print("Cargando nuevo nivel")
 	level_carpet.process_mode = Node.PROCESS_MODE_DISABLED
 	#-------Transicion visual-----------
-	aplicando_transicion_escena = true
-	aumentar_alfa_transicion = true
-	await transicion_nivel_terminado
+	aplicando_transicion_escena = true#Activa la transicion
+	aumentar_alfa_transicion = true#Activa el aumentar alfa
+	await transicion_nivel_terminado#Espera a que la pantalla quede negra
 	#-------Transicion visual-----------
 	spawn_point_list.clear()
 	level_carpet.remove_child(player) #Quita al player del scene tree
