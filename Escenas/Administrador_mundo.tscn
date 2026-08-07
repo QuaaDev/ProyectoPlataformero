@@ -4,6 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://b21gm45fptl44" path="res://Escenas/Niveles/nivel_1.tscn" id="3_pb0hk"]
 [ext_resource type="PackedScene" uid="uid://cmcsqj34xwiyc" path="res://Escenas/Player/player.tscn" id="3_r7dxl"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_yoxnr"]
+font_size = 64
+font_color = Color(1, 0, 0, 1)
+
 [node name="Administrador_Mundo" type="Node2D" unique_id=1408224245]
 script = ExtResource("1_pb0hk")
 
@@ -42,3 +46,19 @@ offset_top = 11.0
 offset_right = 1128.0
 offset_bottom = 34.0
 text = "brrr"
+
+[node name="SkillIssue" type="Label" parent="CanvasLayer" unique_id=1201222632]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -177.5
+offset_top = -44.0
+offset_right = 177.5
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SKILL ISSUE"
+label_settings = SubResource("LabelSettings_yoxnr")

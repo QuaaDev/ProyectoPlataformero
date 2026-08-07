@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Player
+signal player_a_muerto
 
+@export var vida : int = 5
 @export var speed := 200.0
 @export var gravity := 100.0
 @export var jump_velocity: float = -400.0
@@ -25,3 +27,11 @@ func _physics_process(delta):
 
 func recibir_daño(cantidad : int) -> void:
 	print("Recibo daño! ",cantidad)
+	vida -= cantidad
+	if vida <= 0:
+		morir()
+
+func morir() -> void:
+	player_a_muerto.emit()
+	self.visible = false
+	self.process_mode = Node.PROCESS_MODE_DISABLED

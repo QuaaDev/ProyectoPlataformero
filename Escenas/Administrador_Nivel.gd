@@ -7,15 +7,18 @@ signal transicion_nivel_terminado
 @onready var level_carpet: Node = $LevelCarpet
 var current_level : TileMapLayer##Nivel actual
 var spawn_point_list : Array[spawn_point]##Lista de los spawn point del nivel actual
-@onready var player: CharacterBody2D = $LevelCarpet/Player
+@onready var player: Player = $LevelCarpet/Player
 @onready var negro_transicion: ColorRect = $CanvasLayer/ContainerTransicion/NegroTransicion
-var aplicando_transicion_escena := false#Controla al nodo negrotransicion
-var aumentar_alfa_transicion : bool#Controla si se muestra o esconde el negro
+var aplicando_transicion_escena := false##Controla al nodo negrotransicion
+var aumentar_alfa_transicion : bool##Controla si se muestra o esconde el negro
+@onready var label_skill_issue: Label = $CanvasLayer/SkillIssue
+var player_con_vida : bool = true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	current_level = level_carpet.get_node("Nivel1") #<---- tengo que hacer mas modular esto
 	player.tree_entered.connect(player_tree_entered)
 	player.tree_exited.connect(player_tree_exited)
+	player.player_a_muerto.connect(player_a_muerto)
 	player_tree_entered()#Lanza la señal para los spawn points, esto deberia de ser mas modular y automatico
 	
 func _process(_delta: float) -> void:
@@ -28,7 +31,8 @@ func _process(_delta: float) -> void:
 				print("Se llego al negro absoluto")
 				emit_signal("transicion_nivel_terminado")
 				aumentar_alfa_transicion = false
-		else:#Si hay que disminuir alfa
+		elif player_con_vida:#Si hay que disminuir alfa
+			#Si el player esta muerto, no vuelve a mostrar la pantalla
 			negro_transicion.color -= Color(0.0, 0.0, 0.0, 0.05)#Disminuye alfa
 			if negro_transicion.color.a <= 0:#Si llega al limite, deja de disminuirlo
 				print("PIPI")
@@ -75,3 +79,8 @@ func player_tree_entered() -> void:
 	print("Entrando")
 	for i in spawn_point_list:#Informa a los spawn de que player entro a la escena
 		i.player_tree_entered()
+func player_a_muerto() -> void:
+	player_con_vida = false
+	aplicando_transicion_escena = true
+	aumentar_alfa_transicion = true
+	label_skill_issue.visible = true
