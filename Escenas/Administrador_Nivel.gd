@@ -12,10 +12,12 @@ var spawn_point_list : Array[spawn_point]##Lista de los spawn point del nivel ac
 var aplicando_transicion_escena := false##Controla al nodo negrotransicion
 var aumentar_alfa_transicion : bool##Controla si se muestra o esconde el negro
 @onready var label_skill_issue: Label = $CanvasLayer/SkillIssue
+@onready var vida_hud_node: vida_hud = $CanvasLayer/VidaHud
 var player_con_vida : bool = true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	current_level = level_carpet.get_node("Nivel1") #<---- tengo que hacer mas modular esto
+	player.administrador_mundo_node = self#Deja una referencia de si mismo a player
 	player.tree_entered.connect(player_tree_entered)
 	player.tree_exited.connect(player_tree_exited)
 	player.player_a_muerto.connect(player_a_muerto)

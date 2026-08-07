@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dcetq8bg1afaw" path="res://Escenas/Administrador_Nivel.gd" id="1_pb0hk"]
 [ext_resource type="PackedScene" uid="uid://b21gm45fptl44" path="res://Escenas/Niveles/nivel_1.tscn" id="3_pb0hk"]
 [ext_resource type="PackedScene" uid="uid://cmcsqj34xwiyc" path="res://Escenas/Player/player.tscn" id="3_r7dxl"]
+[ext_resource type="Script" uid="uid://djnx1rswfic58" path="res://Escenas/HUD/vida_hud.gd" id="4_upoup"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_yoxnr"]
 font_size = 64
@@ -20,6 +21,47 @@ position = Vector2(590, -145)
 speed = 300.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1180016308]
+
+[node name="VidaHud" type="Control" parent="CanvasLayer" unique_id=294427806]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 253.0
+offset_right = 898.0
+offset_bottom = 98.0
+script = ExtResource("4_upoup")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VidaHud" unique_id=128870352]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="1" type="ColorRect" parent="CanvasLayer/VidaHud/HBoxContainer" unique_id=1465444761]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0, 0, 1)
+
+[node name="2" type="ColorRect" parent="CanvasLayer/VidaHud/HBoxContainer" unique_id=1381033578]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0, 0, 1)
+
+[node name="3" type="ColorRect" parent="CanvasLayer/VidaHud/HBoxContainer" unique_id=2036954360]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0, 0, 1)
+
+[node name="4" type="ColorRect" parent="CanvasLayer/VidaHud/HBoxContainer" unique_id=1051116120]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0, 0, 1)
+
+[node name="5" type="ColorRect" parent="CanvasLayer/VidaHud/HBoxContainer" unique_id=1977891956]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0, 0, 1)
 
 [node name="ContainerTransicion" type="Control" parent="CanvasLayer" unique_id=1494347828]
 layout_mode = 3

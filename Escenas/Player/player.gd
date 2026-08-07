@@ -7,6 +7,7 @@ signal player_a_muerto
 @export var gravity := 100.0
 @export var jump_velocity: float = -400.0
 @export var jump_hold_gravity_multiplier := 0.4
+var administrador_mundo_node : administrador_mundo
 
 func _physics_process(delta):
 	# Gravedad
@@ -28,6 +29,7 @@ func _physics_process(delta):
 func recibir_daño(cantidad : int) -> void:
 	print("Recibo daño! ",cantidad)
 	vida -= cantidad
+	administrador_mundo_node.vida_hud_node.nueva_vida_actual_player(vida)#Actualiza el HUD
 	if vida <= 0:
 		morir()
 
