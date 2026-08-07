@@ -37,8 +37,8 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0)
 
 [node name="FPS-Label" type="Label" parent="CanvasLayer" unique_id=874585151]
-offset_left = 15.0
-offset_top = 10.0
-offset_right = 55.0
-offset_bottom = 33.0
+offset_left = 1088.0
+offset_top = 11.0
+offset_right = 1128.0
+offset_bottom = 34.0
 text = "brrr"

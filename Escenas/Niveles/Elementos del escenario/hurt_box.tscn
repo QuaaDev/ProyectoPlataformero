@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c2niigryrfqwb"]
+
+[ext_resource type="Script" uid="uid://bf3vvk71e8u3m" path="res://Escenas/Niveles/Elementos del escenario/Scripts/hurt_box.gd" id="1_ssn5r"]
+
+[node name="HurtBox" type="Area2D" unique_id=1658465638]
+collision_layer = 2
+collision_mask = 16
+script = ExtResource("1_ssn5r")

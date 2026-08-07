@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dqjoeqykoof3p"]
+
+[ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="1_q2w36"]
+[ext_resource type="PackedScene" uid="uid://c2niigryrfqwb" path="res://Escenas/Niveles/Elementos del escenario/hurt_box.tscn" id="2_dnrf5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
+size = Vector2(60, 23)
+
+[node name="Spikes" type="Node2D" unique_id=712801813]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=452261609]
+modulate = Color(1, 0.101960786, 0.12156863, 1)
+scale = Vector2(0.5, 0.2)
+texture = ExtResource("1_q2w36")
+
+[node name="HurtBox" parent="." unique_id=1658465638 instance=ExtResource("2_dnrf5")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=642370569]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_yoxnr")

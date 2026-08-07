@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Player
 
 @export var speed := 200.0
 @export var gravity := 100.0
@@ -21,3 +22,6 @@ func _physics_process(delta):
 
 	# Aplicar movimiento
 	move_and_slide()
+
+func recibir_daño(cantidad : int) -> void:
+	print("Recibo daño! ",cantidad)

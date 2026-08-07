@@ -23,6 +23,7 @@ window/stretch/aspect="expand"
 [file_customization]
 
 folder_colors={
+"res://Escenas/Niveles/Elementos del escenario/": "orange",
 "res://Escenas/Niveles/spawn_point/": "pink"
 }
 
@@ -48,6 +49,7 @@ ui_right={
 [layer_names]
 
 2d_physics/layer_1="TileMapLayer"
+2d_physics/layer_2="HurtBox"
 2d_physics/layer_5="PlayerBoddy"
 
 [physics]
