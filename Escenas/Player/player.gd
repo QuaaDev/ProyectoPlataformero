@@ -7,9 +7,9 @@ signal player_a_muerto
 @export var gravity := 100.0
 @export var jump_velocity: float = -400.0
 @export var jump_hold_gravity_multiplier := 0.4
-@export var invulnerabilidad_al_daño := 0.25
+@export var invulnerabilidad_al_daño := 0.25##Duracion de la invulnerabilidad en segundos
 @onready var invulnerabilidad: Timer = $invulnerabilidad
-var invulnerable := false
+var _invulnerable := false
 
 var administrador_mundo_node : administrador_mundo
 func _ready() -> void:
@@ -33,10 +33,10 @@ func _physics_process(delta):
 	move_and_slide()
 
 func recibir_daño(cantidad : int) -> void:
-	if !invulnerable:
+	if !_invulnerable:#Si es vulnerable
 		print("Recibo daño! ",cantidad)
-		invulnerabilidad.start()
-		invulnerable = true
+		invulnerabilidad.start()#Activa el timer de invulnerabilidad
+		_invulnerable = true#Lo vuelve invulnerable
 		vida -= cantidad
 		administrador_mundo_node.vida_hud_node.nueva_vida_actual_player(vida)#Actualiza el HUD
 		if vida <= 0:
@@ -46,7 +46,7 @@ func recibir_daño(cantidad : int) -> void:
 
 
 func timeout_invulnerabilidad() -> void:
-	invulnerable = false
+	_invulnerable = false
 	
 func morir() -> void:
 	player_a_muerto.emit()

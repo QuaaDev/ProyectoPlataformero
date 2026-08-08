@@ -11,8 +11,8 @@ var color_negro = Color()
 
 func nueva_vida_actual_player(cantidad : int) -> void:
 	print("Skill issue")
-	for i in range(0,cantidad):
+	for i in range(0,cantidad):#Rellena la vida restante en rojo
 		get("_"+str(i)).color = color_rojo
-	for i in range(cantidad,5):
+	for i in range(cantidad,5):#Rellena la vida perdida en negro
 		if !(i == -1):
 			get("_"+str(i)).color = color_negro
