@@ -7,8 +7,14 @@ signal player_a_muerto
 @export var gravity := 100.0
 @export var jump_velocity: float = -400.0
 @export var jump_hold_gravity_multiplier := 0.4
-var administrador_mundo_node : administrador_mundo
+@export var invulnerabilidad_al_daño := 0.25
+@onready var invulnerabilidad: Timer = $invulnerabilidad
+var invulnerable := false
 
+var administrador_mundo_node : administrador_mundo
+func _ready() -> void:
+	invulnerabilidad.wait_time = invulnerabilidad_al_daño
+	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
 func _physics_process(delta):
 	# Gravedad
 	if not is_on_floor():
@@ -27,12 +33,21 @@ func _physics_process(delta):
 	move_and_slide()
 
 func recibir_daño(cantidad : int) -> void:
-	print("Recibo daño! ",cantidad)
-	vida -= cantidad
-	administrador_mundo_node.vida_hud_node.nueva_vida_actual_player(vida)#Actualiza el HUD
-	if vida <= 0:
-		morir()
+	if !invulnerable:
+		print("Recibo daño! ",cantidad)
+		invulnerabilidad.start()
+		invulnerable = true
+		vida -= cantidad
+		administrador_mundo_node.vida_hud_node.nueva_vida_actual_player(vida)#Actualiza el HUD
+		if vida <= 0:
+			morir()
+	else:
+		print("Jeje soy invulnerable")
 
+
+func timeout_invulnerabilidad() -> void:
+	invulnerable = false
+	
 func morir() -> void:
 	player_a_muerto.emit()
 	self.visible = false
