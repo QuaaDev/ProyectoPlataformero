@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c2niigryrfqwb" path="res://Escenas/Niveles/Elementos del escenario/hurt_box.tscn" id="2_dnrf5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
-size = Vector2(202, 111)
+size = Vector2(62, 23)
 
 [node name="Spikes" type="Node2D" unique_id=712801813]
 
@@ -14,8 +14,8 @@ scale = Vector2(0.5, 0.2)
 texture = ExtResource("1_q2w36")
 
 [node name="HurtBox" parent="." unique_id=1658465638 instance=ExtResource("2_dnrf5")]
-"cantidad_daño" = 3
+"cantidad_daño" = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=642370569]
-position = Vector2(-5, -42.5)
+position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_yoxnr")
