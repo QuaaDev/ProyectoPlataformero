@@ -25,9 +25,9 @@ speed = 300.0
 [node name="VidaHud" type="Control" parent="CanvasLayer" unique_id=294427806]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 253.0
-offset_right = 898.0
-offset_bottom = 98.0
+offset_left = 2.0
+offset_right = 236.0
+offset_bottom = 48.0
 script = ExtResource("4_upoup")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VidaHud" unique_id=128870352]

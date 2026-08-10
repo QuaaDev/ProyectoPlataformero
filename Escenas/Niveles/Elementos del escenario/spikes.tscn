@@ -14,7 +14,7 @@ scale = Vector2(0.5, 0.2)
 texture = ExtResource("1_q2w36")
 
 [node name="HurtBox" parent="." unique_id=1658465638 instance=ExtResource("2_dnrf5")]
-"cantidad_daño" = 2
+"cantidad_daño" = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=642370569]
 position = Vector2(0, 1.5)
