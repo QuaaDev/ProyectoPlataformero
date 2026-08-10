@@ -28,6 +28,8 @@ func _physics_process(delta):
 	# Movimiento horizontal
 	var direction := Input.get_axis("ui_left", "ui_right")
 	velocity.x = direction * speed
+	if Input.is_action_pressed("run_shift"):#Especie de dash o correr
+		velocity.x = velocity.x * 2
 
 	# Aplicar movimiento
 	move_and_slide()
