@@ -4,13 +4,12 @@ signal player_a_muerto
 
 @export var vida : int = 5
 @export var speed := 200.0
-@export var gravity := 100.0
 @export var jump_velocity: float = -400.0
 @export var jump_hold_gravity_multiplier := 0.4
 @export var invulnerabilidad_al_daño := 0.25##Duracion de la invulnerabilidad en segundos
 @onready var invulnerabilidad: Timer = $invulnerabilidad
 var _invulnerable := false
-
+var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")
 var administrador_mundo_node : administrador_mundo
 func _ready() -> void:
 	invulnerabilidad.wait_time = invulnerabilidad_al_daño
@@ -19,9 +18,9 @@ func _physics_process(delta):
 	# Gravedad
 	if not is_on_floor():
 		if Input.is_action_pressed("ui_accept") and velocity.y < 0:
-			velocity.y += gravity * jump_hold_gravity_multiplier * delta
+			velocity.y += gravedad * jump_hold_gravity_multiplier * delta
 		else:
-			velocity.y += gravity * delta
+			velocity.y += gravedad * delta
 	# Saltar
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = jump_velocity

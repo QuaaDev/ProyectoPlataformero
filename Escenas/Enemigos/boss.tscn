@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cytcynmpfi1it"]
+
+[ext_resource type="Script" uid="uid://cng5uwcwx4r6u" path="res://Escenas/Enemigos/boss.gd" id="1_vberx"]
+[ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_q7e7n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
+size = Vector2(256, 256)
+
+[node name="Boss" type="CharacterBody2D" unique_id=1097382628]
+collision_layer = 4
+script = ExtResource("1_vberx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=346316890]
+modulate = Color(0, 1, 0, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("2_q7e7n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=565912528]
+shape = SubResource("RectangleShape2D_yoxnr")
+debug_color = Color(0.93333334, 0, 0.23137255, 0.41960785)

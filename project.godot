@@ -56,11 +56,13 @@ run_shift={
 
 2d_physics/layer_1="TileMapLayer"
 2d_physics/layer_2="HurtBox"
+2d_physics/layer_3="Enemy"
 2d_physics/layer_5="PlayerBoddy"
 
 [physics]
 
 3d/physics_engine="Jolt Physics"
+2d/default_gravity=1400.0
 
 [rendering]
 
