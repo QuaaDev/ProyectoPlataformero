@@ -28,4 +28,13 @@ scene_objetive = "uid://d4janr10dpssx"
 position = Vector2(-197, -13)
 
 [node name="Spikes2" parent="." unique_id=133847460 instance=ExtResource("4_yw1ao")]
-position = Vector2(-261, -13)
+position = Vector2(-478, -16)
+
+[node name="Spikes3" parent="." unique_id=753539493 instance=ExtResource("4_yw1ao")]
+position = Vector2(-743, -19)
+
+[node name="Spikes4" parent="." unique_id=917534651 instance=ExtResource("4_yw1ao")]
+position = Vector2(-1011, -16)
+
+[node name="Spikes5" parent="." unique_id=1283763273 instance=ExtResource("4_yw1ao")]
+position = Vector2(-1299, -19)
