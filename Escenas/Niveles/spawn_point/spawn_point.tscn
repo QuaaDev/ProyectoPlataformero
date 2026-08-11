@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bvuwtfj5x2uq"]
 
 [ext_resource type="Script" uid="uid://ds1rdp70kbleq" path="res://Escenas/Niveles/spawn_point/Scripts/spawn_point.gd" id="1_13d3u"]
+[ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_0ryho"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(2, 128)
@@ -17,3 +18,9 @@ collision_mask = 16
 position = Vector2(-128, 0)
 shape = SubResource("RectangleShape2D_yoxnr")
 debug_color = Color(0.956698, 0.13123322, 0.41744456, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1315040939]
+modulate = Color(0, 0.78431374, 0.40784314, 1)
+position = Vector2(-128, -3.8146973e-06)
+scale = Vector2(0.07812499, 0.90624994)
+texture = ExtResource("2_0ryho")

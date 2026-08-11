@@ -6,7 +6,8 @@ class_name spawn_point
 @export var scene_objetive : String##Scene to load
 @onready var area_2d: Area2D = $Area2D
 var administrador_mundo_node : administrador_mundo
-
+@onready var sprite_2d: Sprite2D = $Sprite2D
+var aplicar_scale_y := true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	area_2d.connect("body_entered",player_entered)
@@ -15,6 +16,16 @@ func _ready() -> void:
 	#Si no se espera ese tiempo, pueden ocurrir el siguiente error:
 	#Si el portal coincide con la anterior posicion del player en el otro mapa, inmediatamente
 	#tendra colision con el aunque se le aplique position = otro lugar. Es obligatorio esperar un frame
+
+func _process(_delta: float) -> void:
+	if sprite_2d.scale.y <= -1:
+		aplicar_scale_y = false
+	elif sprite_2d.scale.y >= 1:
+		aplicar_scale_y = true
+	if aplicar_scale_y:
+		sprite_2d.scale.y -= 0.2
+	else:
+		sprite_2d.scale.y += 0.2
 
 func search_world_administrator() -> administrador_mundo:
 	#Busca al nodo administrador mundo
