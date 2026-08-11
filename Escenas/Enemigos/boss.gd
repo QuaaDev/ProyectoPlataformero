@@ -1,26 +1,27 @@
 extends CharacterBody2D
 class_name base_enemy
-var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")
-const SPEED := 50
-var goal_destination : Player
-@onready var agent: NavigationAgent2D = $NavigationAgent2D
-@onready var timer: Timer = $Timer
+var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")##Gravedad
+const SPEED := 100##Velocidad
+var goal_destination : Player##Objetivo player
+@onready var agent: NavigationAgent2D = $NavigationAgent2D##Agente de navegacion
+@onready var timer: Timer = $Timer##Timer de navegacion
 
 func _ready() -> void:
-	var administrador_mundo_node = search_world_administrator()
-	await administrador_mundo_node.ready
-	goal_destination = administrador_mundo_node.player
-	agent.target_position = goal_destination.global_position
-	timer.timeout.connect(timeout)
-	timer.start()
+	var administrador_mundo_node = search_world_administrator()#Obtiene a administrador
+	await administrador_mundo_node.ready#Espera su ready
+	goal_destination = administrador_mundo_node.player#Obtiene referencia de player
+	agent.target_position = goal_destination.global_position#Establece el objetivo del nav
+	timer.timeout.connect(timeout)#Conecta el timer
+	timer.start()#Lo empieza
 
 func _physics_process(delta):
 	# Gravedad
-	if agent.is_target_reached():
-		velocity = Vector2.ZERO
-	else:
-		var dir := to_local(agent.get_next_path_position()).normalized()
-		velocity = dir*SPEED
+	if agent.is_target_reached():#Si se alcanzo el objetivo
+		velocity = Vector2.ZERO#No se mueve
+	else:#Si no
+		var dir := to_local(agent.get_next_path_position()).normalized()#Obtiene la direccion al proximo nodo
+		#print(dir)
+		velocity.x = dir.x*SPEED#Aplica velocidad horizontal hacia el objetivo
 	if not is_on_floor():
 		velocity.y += gravedad * delta
 	# Aplicar movimiento
