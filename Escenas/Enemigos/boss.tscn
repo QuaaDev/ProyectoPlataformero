@@ -10,6 +10,8 @@ size = Vector2(256, 256)
 collision_layer = 4
 script = ExtResource("1_vberx")
 
+[node name="timer_movimiento" type="Timer" parent="." unique_id=1473802893]
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=346316890]
 modulate = Color(0, 1, 0, 1)
 scale = Vector2(2, 2)
