@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://b618f5edktb2k" path="res://Escenas/Player/player.gd" id="1_eu8fj"]
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_u4u6t"]
+[ext_resource type="Script" uid="uid://kyhtyjhaefqw" path="res://Escenas/Player/ataque.gd" id="3_rs2dv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(109, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c5mru"]
+size = Vector2(60, 125)
 
 [node name="Player" type="CharacterBody2D" unique_id=595508960]
 collision_layer = 16
@@ -25,3 +29,23 @@ shape = SubResource("RectangleShape2D_yoxnr")
 
 [node name="invulnerabilidad" type="Timer" parent="." unique_id=1229357511]
 one_shot = true
+
+[node name="Ataque" type="Node2D" parent="." unique_id=894772285]
+position = Vector2(114, 0)
+script = ExtResource("3_rs2dv")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ataque" unique_id=1335383256]
+modulate = Color(2.313, 2.313, 2.313, 1)
+rotation = 0.19547687
+scale = Vector2(0.1, 0.6)
+skew = -0.75398225
+texture = ExtResource("2_u4u6t")
+
+[node name="Area2D" type="Area2D" parent="Ataque" unique_id=1017357247]
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ataque/Area2D" unique_id=28318201]
+position = Vector2(-5, -0.5)
+shape = SubResource("RectangleShape2D_c5mru")

@@ -11,10 +11,14 @@ signal player_a_muerto
 var _invulnerable := false
 var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")
 var administrador_mundo_node : administrador_mundo
+@onready var controlador_ataque: ataque_class = $Ataque
+
 func _ready() -> void:
 	invulnerabilidad.wait_time = invulnerabilidad_al_daño
 	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
 func _physics_process(delta):
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		controlador_ataque.activar_ataque()
 	# Gravedad
 	if not is_on_floor():
 		if Input.is_action_pressed("ui_accept") and velocity.y < 0:
@@ -29,6 +33,11 @@ func _physics_process(delta):
 	velocity.x = direction * speed
 	if Input.is_action_pressed("run_shift"):#Especie de dash o correr
 		velocity.x = velocity.x * 2
+	print(direction)
+	if direction < -.5:
+		controlador_ataque.position.x = -114
+	elif direction > .5:
+		controlador_ataque.position.x = 114
 
 	# Aplicar movimiento
 	move_and_slide()
