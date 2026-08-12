@@ -20,6 +20,7 @@ func _ready() -> void:
 	vida_boss_hud = administrador_mundo_node.vida_boss_hud#Obtiene referencia al progress bar
 	vida_boss_hud.max_value = vida_maxima#Define su max value
 	vida_boss_hud.value = vida_maxima#Define su value
+	vida_boss_hud.visible = true
 	goal_destination = administrador_mundo_node.player#Obtiene referencia de player
 	agent.target_position = goal_destination.global_position#Establece el objetivo del nav
 	timer.timeout.connect(timeout)#Conecta el timer
