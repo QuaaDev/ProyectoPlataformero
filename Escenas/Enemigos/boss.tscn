@@ -9,6 +9,7 @@ size = Vector2(256, 256)
 [node name="Boss" type="CharacterBody2D" unique_id=1097382628]
 collision_layer = 4
 script = ExtResource("1_vberx")
+vida = 20
 
 [node name="timer_movimiento" type="Timer" parent="." unique_id=1473802893]
 
@@ -23,7 +24,6 @@ debug_color = Color(0.93333334, 0, 0.23137255, 0.41960785)
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=693343845]
 path_max_distance = 128.0
-debug_enabled = true
 
 [node name="Timer" type="Timer" parent="." unique_id=657664768]
 wait_time = 0.2

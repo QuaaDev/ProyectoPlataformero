@@ -2,11 +2,14 @@ extends CharacterBody2D
 class_name base_enemy
 var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")##Gravedad
 const SPEED := 200##Velocidad
+#----------Movimiento-------------
 var goal_destination : Player##Objetivo player
 @onready var agent: NavigationAgent2D = $NavigationAgent2D##Agente de navegacion
 @onready var timer: Timer = $Timer##Timer de navegacion
 @onready var timer_movimiento: Timer = $timer_movimiento##Timer que controla el movimiento del bicho
 var se_puede_mover := true##Controla cuando se puede mover el boneco
+#----------Movimiento-------------
+@export var vida : int
 func _ready() -> void:
 	var administrador_mundo_node = search_world_administrator()#Obtiene a administrador
 	if !administrador_mundo_node.is_node_ready():

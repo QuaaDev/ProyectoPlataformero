@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cnby6v5p1nfuu"]
 
 [ext_resource type="Script" uid="uid://dcetq8bg1afaw" path="res://Escenas/Administrador_Nivel.gd" id="1_pb0hk"]
-[ext_resource type="PackedScene" uid="uid://b21gm45fptl44" path="res://Escenas/Niveles/nivel_1.tscn" id="3_pb0hk"]
+[ext_resource type="PackedScene" uid="uid://d4janr10dpssx" path="res://Escenas/Niveles/nivel_4.tscn" id="2_upoup"]
 [ext_resource type="PackedScene" uid="uid://cmcsqj34xwiyc" path="res://Escenas/Player/player.tscn" id="3_r7dxl"]
 [ext_resource type="Script" uid="uid://djnx1rswfic58" path="res://Escenas/HUD/vida_hud.gd" id="4_upoup"]
 
@@ -9,16 +9,22 @@
 font_size = 64
 font_color = Color(1, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5mru"]
+bg_color = Color(0.05552448, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yoxnr"]
+bg_color = Color(0.42745098, 0, 0, 1)
+
 [node name="Administrador_Mundo" type="Node2D" unique_id=1408224245]
 script = ExtResource("1_pb0hk")
 
 [node name="LevelCarpet" type="Node" parent="." unique_id=18609385]
 
-[node name="Player" parent="LevelCarpet" unique_id=595508960 instance=ExtResource("3_r7dxl")]
-position = Vector2(779, -71)
-speed = 300.0
+[node name="nivel_4" parent="LevelCarpet" unique_id=457808938 instance=ExtResource("2_upoup")]
 
-[node name="Nivel1" parent="LevelCarpet" unique_id=1207781770 instance=ExtResource("3_pb0hk")]
+[node name="Player" parent="LevelCarpet" unique_id=595508960 instance=ExtResource("3_r7dxl")]
+position = Vector2(442, -62)
+speed = 300.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1180016308]
 
@@ -104,3 +110,29 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "SKILL ISSUE"
 label_settings = SubResource("LabelSettings_yoxnr")
+
+[node name="VidaBoss" type="Control" parent="CanvasLayer" unique_id=1100749210]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -268.0
+offset_top = -40.0
+offset_right = 268.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/VidaBoss" unique_id=473673424]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_c5mru")
+theme_override_styles/fill = SubResource("StyleBoxFlat_yoxnr")
+value = 100.0
