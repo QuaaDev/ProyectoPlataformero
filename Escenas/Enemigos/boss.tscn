@@ -9,7 +9,7 @@ size = Vector2(256, 256)
 [node name="Boss" type="CharacterBody2D" unique_id=1097382628]
 collision_layer = 4
 script = ExtResource("1_vberx")
-vida = 20
+vida_maxima = 20
 
 [node name="timer_movimiento" type="Timer" parent="." unique_id=1473802893]
 

@@ -9,11 +9,17 @@ var goal_destination : Player##Objetivo player
 @onready var timer_movimiento: Timer = $timer_movimiento##Timer que controla el movimiento del bicho
 var se_puede_mover := true##Controla cuando se puede mover el boneco
 #----------Movimiento-------------
-@export var vida : int
+@export var vida_maxima : int##Vida maxima del boss
+var vida_actual : int##Vida actual del boss
+var vida_boss_hud : ProgressBar##Referencia al progress bar
 func _ready() -> void:
+	vida_actual = vida_maxima#Define su vida actual
 	var administrador_mundo_node = search_world_administrator()#Obtiene a administrador
 	if !administrador_mundo_node.is_node_ready():
 		await administrador_mundo_node.ready#Espera su ready
+	vida_boss_hud = administrador_mundo_node.vida_boss_hud#Obtiene referencia al progress bar
+	vida_boss_hud.max_value = vida_maxima#Define su max value
+	vida_boss_hud.value = vida_maxima#Define su value
 	goal_destination = administrador_mundo_node.player#Obtiene referencia de player
 	agent.target_position = goal_destination.global_position#Establece el objetivo del nav
 	timer.timeout.connect(timeout)#Conecta el timer
@@ -39,6 +45,10 @@ func _physics_process(delta):
 		velocity.x = velocity.x/1.2
 	# Aplicar movimiento
 	move_and_slide()
+
+func recibir_daño(cantidad : int):
+	vida_actual -= cantidad#Pierde vida
+	vida_boss_hud.value = vida_actual#Actualiza el hud de su vida
 
 func timeout():
 	agent.target_position = goal_destination.global_position

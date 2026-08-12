@@ -12,7 +12,10 @@ var spawn_point_list : Array[spawn_point]##Lista de los spawn point del nivel ac
 var aplicando_transicion_escena := false##Controla al nodo negrotransicion
 var aumentar_alfa_transicion : bool##Controla si se muestra o esconde el negro
 @onready var label_skill_issue: Label = $CanvasLayer/SkillIssue
-@onready var vida_hud_node: vida_hud = $CanvasLayer/VidaHud
+@onready var vida_hud_node: vida_hud = $CanvasLayer/VidaHud##Vida de player
+@onready var vida_boss_hud: ProgressBar = $CanvasLayer/VidaBoss/ProgressBar##Vida de boss
+
+
 var player_con_vida : bool = true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
