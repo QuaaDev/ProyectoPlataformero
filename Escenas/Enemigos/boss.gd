@@ -3,11 +3,17 @@ class_name base_enemy
 var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")##Gravedad
 const SPEED := 200##Velocidad
 #----------Movimiento-------------
-var goal_destination : Player##Objetivo player
+var player_objetivo : Player##Objetivo player
 @onready var agent: NavigationAgent2D = $NavigationAgent2D##Agente de navegacion
 @onready var timer: Timer = $Timer##Timer de navegacion
 @onready var timer_movimiento: Timer = $timer_movimiento##Timer que controla el movimiento del bicho
 var se_puede_mover := true##Controla cuando se puede mover el boneco
+var casteando_habilidad := false
+var cd_casteo_habilidad_maximo : float##El tiempo que le toma al personaje canalizar algo
+var cd_casteo_habilidad_actual : float ##Actua como un contador
+var cd_habilidad_proj_pegajosos : float = 10.0##Cd de la habilidad
+var cd_habilidad_actual_proj_pegajosos : float = 10##Actua como un contador
+
 #----------Movimiento-------------
 @export var vida_maxima : int##Vida maxima del boss
 var vida_actual : int##Vida actual del boss
@@ -21,14 +27,37 @@ func _ready() -> void:
 	vida_boss_hud.max_value = vida_maxima#Define su max value
 	vida_boss_hud.value = vida_maxima#Define su value
 	vida_boss_hud.visible = true
-	goal_destination = administrador_mundo_node.player#Obtiene referencia de player
-	agent.target_position = goal_destination.global_position#Establece el objetivo del nav
+	player_objetivo = administrador_mundo_node.player#Obtiene referencia de player
+	agent.target_position = player_objetivo.global_position#Establece el objetivo del nav
 	timer.timeout.connect(timeout)#Conecta el timer
 	timer.start()#Lo empieza
 	timer_movimiento.timeout.connect(mov_timeout)
 
 func _physics_process(delta):
-	# Gravedad
+	cd_habilidad_actual_proj_pegajosos += delta
+	if casteando_habilidad:#Avanza el contador
+		cd_casteo_habilidad_actual += delta
+	if cd_casteo_habilidad_actual > cd_casteo_habilidad_maximo:
+	#Si el contador llego al maximo, termina de castear y libera al personaje
+		casteando_habilidad = false
+		se_puede_mover = true
+		print("Termino casteo de habilidad, tiempo pasado: ",cd_casteo_habilidad_actual)
+		cd_casteo_habilidad_maximo = 0
+		cd_casteo_habilidad_actual = 0
+	if !casteando_habilidad:#Si no esta casteando ninguna habilidad
+		if cd_habilidad_actual_proj_pegajosos > cd_habilidad_proj_pegajosos:
+			#Verifica si paso el tiempo necesario para volver a usar la habilidad
+			var player_position_x = player_objetivo.global_position.x
+			if abs(self.global_position.x - player_position_x)<200:#Mide la distancia entre self y player
+				print("Casteo habilidad!!")
+				casteando_habilidad = true
+				se_puede_mover = false
+				cd_habilidad_actual_proj_pegajosos = 0
+				cd_casteo_habilidad_maximo = 2.0
+				cd_casteo_habilidad_actual = 0
+	
+	
+	
 	if se_puede_mover:#Si se puede mover
 		#print("Memuevo")
 		if agent.is_target_reached():#Si se alcanzo el objetivo
@@ -54,10 +83,12 @@ func recibir_daño(cantidad : int):
 		morir()
 
 func timeout():
-	agent.target_position = goal_destination.global_position
+	agent.target_position = player_objetivo.global_position
 	timer.start()
 func mov_timeout():
-	se_puede_mover = true
+	if !casteando_habilidad:#Si hay una habilidad casteandose no resetea el movimiento,
+		#Le delega el trabajo al cast de la habilidad
+		se_puede_mover = true
 func search_world_administrator() -> administrador_mundo:
 	#Busca al nodo administrador mundo
 	var current_parent = self.get_parent()
