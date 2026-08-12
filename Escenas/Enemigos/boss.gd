@@ -50,6 +50,8 @@ func _physics_process(delta):
 func recibir_daño(cantidad : int):
 	vida_actual -= cantidad#Pierde vida
 	vida_boss_hud.value = vida_actual#Actualiza el hud de su vida
+	if vida_actual <= 0:
+		morir()
 
 func timeout():
 	agent.target_position = goal_destination.global_position
@@ -67,3 +69,8 @@ func search_world_administrator() -> administrador_mundo:
 			return current_parent
 		current_parent = current_parent.get_parent()
 	return null
+
+func morir() -> void:
+	vida_boss_hud.visible = false
+	self.visible = false
+	self.process_mode = Node.PROCESS_MODE_DISABLED

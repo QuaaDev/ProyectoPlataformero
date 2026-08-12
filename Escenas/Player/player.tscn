@@ -31,6 +31,7 @@ shape = SubResource("RectangleShape2D_yoxnr")
 one_shot = true
 
 [node name="Ataque" type="Node2D" parent="." unique_id=894772285]
+visible = false
 position = Vector2(114, 0)
 script = ExtResource("3_rs2dv")
 

@@ -33,7 +33,8 @@ func _physics_process(delta):
 	velocity.x = direction * speed
 	if Input.is_action_pressed("run_shift"):#Especie de dash o correr
 		velocity.x = velocity.x * 2
-	print(direction)
+	
+	#Controla la direccion del ataque segun donde se mueva
 	if direction < -.5:
 		controlador_ataque.position.x = -114
 	elif direction > .5:

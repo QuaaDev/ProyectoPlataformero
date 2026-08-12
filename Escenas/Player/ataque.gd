@@ -8,7 +8,6 @@ func _ready() -> void:
 
 
 func enemy_body_entered(body : Node2D):
-	print("ALGUIEN ENTRO!")
 	body.recibir_daño(1)
 
 func activar_ataque() -> void:
