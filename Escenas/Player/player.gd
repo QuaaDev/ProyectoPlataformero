@@ -12,6 +12,7 @@ var _invulnerable := false
 var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")
 var administrador_mundo_node : administrador_mundo
 @onready var controlador_ataque: ataque_class = $Ataque
+@onready var carpet_alteraciones: Node = $CarpetAlteraciones##Carpeta que almacena debuffs/buffs
 
 func _ready() -> void:
 	invulnerabilidad.wait_time = invulnerabilidad_al_daño
@@ -39,9 +40,32 @@ func _physics_process(delta):
 		controlador_ataque.position.x = -114
 	elif direction > .5:
 		controlador_ataque.position.x = 114
-
+	aplicar_alteraciones()
 	# Aplicar movimiento
 	move_and_slide()
+
+
+
+func aplicar_alteraciones() -> void:
+	var efectos_aplicados : Array
+	for i in carpet_alteraciones.get_children():
+		if (i is AlteracionMovimientoPlano) and !(comprobar_clase_en_array(efectos_aplicados, AlteracionMovimientoPlano)):
+			efectos_aplicados.append(AlteracionMovimientoPlano.new())
+			var valor_es_positivo : bool
+			if !(velocity.x == 0.0):
+				if velocity.x > 0:
+					valor_es_positivo = true
+				else:
+					valor_es_positivo = false
+				velocity.x = abs(velocity.x) + i.valor_alteracion.x
+				if !valor_es_positivo:
+					velocity.x = velocity.x * -1
+
+func comprobar_clase_en_array(lista : Array, clase : Variant) -> bool:##Recibe un array y una clase, si esa clase esta en el array devuelve true
+	for i in lista:
+		if is_instance_of(i,clase):
+			return true
+	return false
 
 func recibir_daño(cantidad : int) -> void:
 	if !_invulnerable:#Si es vulnerable

@@ -80,7 +80,7 @@ func _physics_process(delta):
 	# Aplicar movimiento
 	move_and_slide()
 func spawnear_proyectil_pegajoso(impulso : Vector2) -> void:
-	var nuevo_proyectil : RigidBody2D = habilidad_proyectil_pegajoso.instantiate()#instancia la hab
+	var nuevo_proyectil : proyectil_pegajoso = habilidad_proyectil_pegajoso.instantiate()#instancia la hab
 	nuevo_proyectil.global_position = self.global_position#Lo coloca en la posicion
 	get_parent().add_child(nuevo_proyectil)#Lo agrega al scene tree
 	nuevo_proyectil.apply_impulse(impulso)#Le aplica impulso
