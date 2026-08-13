@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://hjw3u5ty15qt"]
+
+[ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="1_sxsfs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c5mru"]
+size = Vector2(36, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3bjpr"]
+size = Vector2(36, 10)
+
+[node name="HabilidadProyectilPegajoso" type="RigidBody2D" unique_id=73711574]
+collision_layer = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2020904720]
+modulate = Color(2.6034334, 2.6034334, 0.89389354, 1)
+scale = Vector2(0.3, 0.1)
+texture = ExtResource("1_sxsfs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=128426418]
+visible = false
+shape = SubResource("RectangleShape2D_c5mru")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1345739596]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1113353419]
+shape = SubResource("RectangleShape2D_3bjpr")
