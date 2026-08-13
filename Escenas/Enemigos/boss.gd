@@ -50,10 +50,10 @@ func _physics_process(delta):
 			var player_position_x = player_objetivo.global_position.x
 			if abs(self.global_position.x - player_position_x)<200:#Mide la distancia entre self y player
 				print("Casteo habilidad!!")
-				spawnear_proyectil_pegajoso(Vector2(300,-750))
+				spawnear_proyectil_pegajoso(Vector2(350,-750))
 				spawnear_proyectil_pegajoso(Vector2(100,-750))
 				spawnear_proyectil_pegajoso(Vector2(-100,-750))
-				spawnear_proyectil_pegajoso(Vector2(-300,-750))
+				spawnear_proyectil_pegajoso(Vector2(-350,-750))
 				casteando_habilidad = true
 				se_puede_mover = false
 				cd_habilidad_actual_proj_pegajosos = 0

@@ -1,8 +1,8 @@
 extends Node
 class_name AlteracionMovimientoPlano##Afecta la velocidad de movimiento de forma plana.
 
-var valor_alteracion : Vector2
-var duracion_timer : float
+var valor_alteracion : Vector2##Las estadisticas que altera
+var duracion_timer : float##Duracion del efecto
 func _ready() -> void:
 	var new_timer = Timer.new()
 	self.add_child(new_timer)

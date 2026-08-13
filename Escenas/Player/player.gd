@@ -46,19 +46,20 @@ func _physics_process(delta):
 
 
 
-func aplicar_alteraciones() -> void:
-	var efectos_aplicados : Array
-	for i in carpet_alteraciones.get_children():
+func aplicar_alteraciones() -> void:##Se encarga de aplicar todos los efectos en la carpeta de efectos
+	var efectos_aplicados : Array#Almacena que efectos fueron aplicados
+	for i in carpet_alteraciones.get_children():#Explora la carpeta de efectos
 		if (i is AlteracionMovimientoPlano) and !(comprobar_clase_en_array(efectos_aplicados, AlteracionMovimientoPlano)):
-			efectos_aplicados.append(AlteracionMovimientoPlano.new())
-			var valor_es_positivo : bool
-			if !(velocity.x == 0.0):
+			#If es de la clase AlteracionMovimientoPlano y no se a aplicado dicho efecto aun, lo aplica
+			efectos_aplicados.append(AlteracionMovimientoPlano.new())#Almacena que efecto se aplico
+			var valor_es_positivo : bool##Recuerda si el valor era positivo o negativo
+			if !(velocity.x == 0.0):#Configura a valor_es_positivo
 				if velocity.x > 0:
 					valor_es_positivo = true
 				else:
 					valor_es_positivo = false
-				velocity.x = abs(velocity.x) + i.valor_alteracion.x
-				if !valor_es_positivo:
+				velocity.x = abs(velocity.x) + i.valor_alteracion.x#Aplica el cambio de estadistica
+				if !valor_es_positivo:#Devuelve la orientacion original del movimiento
 					velocity.x = velocity.x * -1
 
 func comprobar_clase_en_array(lista : Array, clase : Variant) -> bool:##Recibe un array y una clase, si esa clase esta en el array devuelve true
