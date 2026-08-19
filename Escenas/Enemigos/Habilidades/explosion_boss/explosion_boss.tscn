@@ -7,7 +7,6 @@
 size = Vector2(384, 384)
 
 [node name="explosion_boss" type="Node2D" unique_id=1084374594]
-visible = false
 modulate = Color(4.3302517, 4.28135, 2.2274826, 1)
 
 [node name="Hurt_Box" type="Area2D" parent="." unique_id=218432780]

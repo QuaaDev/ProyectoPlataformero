@@ -51,12 +51,12 @@ func _process(delta: float) -> void:
 		animacion_explosion += delta
 		if animacion_explosion < 5.0:
 			if parpadeo_blanco:#Si hay que aumentar alfa
-				self.modulate += Color(0.0, 0.0, 0.0, 0.05)#Aumenta alfa
-				if self.modulate.a >= 1.0:#Si llega el limite, deja de aumentarlo
+				self.modulate += Color(0.0, 0.05, 0.0, 0.0)#Aumenta alfa
+				if self.modulate.g >= 1.0:#Si llega el limite, deja de aumentarlo
 					parpadeo_blanco = false
 			else:
-				self.modulate -= Color(0.0, 0.0, 0.0, 0.05)#Disminuye alfa
-				if self.modulate.a <= 0:#Si llega al limite, deja de disminuirlo
+				self.modulate -= Color(0.0, 0.05, 0.0, 0.0)#Disminuye alfa
+				if self.modulate.g <= 0:#Si llega al limite, deja de disminuirlo
 					parpadeo_blanco = true
 		else:
 			correr_animacion_explosion = false
@@ -120,6 +120,7 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 			cd_casteo_habilidad_maximo = 5.0
 			cd_casteo_habilidad_actual = 0.0
 			correr_animacion_explosion = true
+			self.modulate = Color(1.0, 1.0, 0.678, 1.0)
 
 func spawnear_proyectil_pegajoso(impulso : Vector2) -> void:
 	var nuevo_proyectil : proyectil_pegajoso = habilidad_proyectil_pegajoso.instantiate()#instancia la hab
