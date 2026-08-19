@@ -33,14 +33,12 @@ func _process(_delta: float) -> void:
 		if aumentar_alfa_transicion:#Si hay que aumentar alfa
 			negro_transicion.color += Color(0.0, 0.0, 0.0, 0.05)#Aumenta alfa
 			if negro_transicion.color.a >= 1.0:#Si llega el limite, deja de aumentarlo
-				print("Se llego al negro absoluto")
 				emit_signal("transicion_nivel_terminado")
 				aumentar_alfa_transicion = false
 		elif player_con_vida:#Si hay que disminuir alfa
 			#Si el player esta muerto, no vuelve a mostrar la pantalla
 			negro_transicion.color -= Color(0.0, 0.0, 0.0, 0.05)#Disminuye alfa
 			if negro_transicion.color.a <= 0:#Si llega al limite, deja de disminuirlo
-				print("PIPI")
 				emit_signal("transicion_nivel_terminado")
 				aplicando_transicion_escena = false#Termina la transicion
 	#--------------------------

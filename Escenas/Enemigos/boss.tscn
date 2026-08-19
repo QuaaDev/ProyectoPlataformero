@@ -7,6 +7,7 @@
 size = Vector2(256, 256)
 
 [node name="Boss" type="CharacterBody2D" unique_id=1097382628]
+modulate = Color(0, 1, 0, 1)
 collision_layer = 4
 script = ExtResource("1_vberx")
 vida_maxima = 20
@@ -14,7 +15,6 @@ vida_maxima = 20
 [node name="timer_movimiento" type="Timer" parent="." unique_id=1473802893]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=346316890]
-modulate = Color(0, 1, 0, 1)
 scale = Vector2(2, 2)
 texture = ExtResource("2_q7e7n")
 
