@@ -93,8 +93,8 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 		if contador_temporizador_maximo_hab_peg_lanzada >= temporizador_maximo_hab_peg_lanzada:
 			hab_pegajoza_lanzada = false
 			contador_temporizador_maximo_hab_peg_lanzada = 0.0
-	cd_habilidad_actual_proj_pegajosos += delta
-	cd_habilidad_actual_explosion += delta
+	cd_habilidad_actual_proj_pegajosos += delta#Delegar
+	cd_habilidad_actual_explosion += delta#Delegar
 	if casteando_habilidad:#Avanza el contador
 		cd_casteo_habilidad_actual += delta
 	if cd_casteo_habilidad_actual > cd_casteo_habilidad_maximo:
