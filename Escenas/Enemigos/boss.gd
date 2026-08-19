@@ -19,8 +19,9 @@ var cd_habilidad_actual_proj_pegajosos : float = 10##Actua como un contador
 var habilidad_proyectil_pegajoso = preload("uid://hjw3u5ty15qt")##Referencia a la escena
 #-------proj pegajoso----------
 #-------explosion--------------
-
-
+var cd_habilidad_explosion : float = 15.0
+var cd_habilidad_actual_explosion : float = 10
+var habilidad_explosion = preload("uid://bjh5eqdbf0th8")
 #-------explosion--------------
  
 #-----------------Habilidades------------------------
@@ -64,6 +65,7 @@ func _physics_process(delta):
 
 func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas relacionadas a habilidades
 	cd_habilidad_actual_proj_pegajosos += delta
+	cd_habilidad_actual_explosion += delta
 	if casteando_habilidad:#Avanza el contador
 		cd_casteo_habilidad_actual += delta
 	if cd_casteo_habilidad_actual > cd_casteo_habilidad_maximo:
@@ -88,6 +90,16 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 				cd_habilidad_actual_proj_pegajosos = 0
 				cd_casteo_habilidad_maximo = 2.0
 				cd_casteo_habilidad_actual = 0
+		if cd_habilidad_actual_explosion > cd_habilidad_explosion:
+			print("Casteo explosion!!!")
+			var nueva_explosion = habilidad_explosion.instantiate()
+			nueva_explosion.global_position = self.global_position
+			get_parent().add_child(nueva_explosion)
+			casteando_habilidad = true
+			se_puede_mover = false
+			cd_habilidad_actual_explosion = 0.0
+			cd_casteo_habilidad_maximo = 5.0
+			cd_casteo_habilidad_actual = 0.0
 		
 
 func spawnear_proyectil_pegajoso(impulso : Vector2) -> void:
