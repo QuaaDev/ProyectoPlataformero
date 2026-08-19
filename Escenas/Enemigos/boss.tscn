@@ -27,3 +27,5 @@ path_max_distance = 128.0
 
 [node name="Timer" type="Timer" parent="." unique_id=657664768]
 wait_time = 0.2
+
+[node name="HabilidadesCarpet" type="Node" parent="." unique_id=722322903]
