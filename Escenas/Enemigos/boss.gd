@@ -34,6 +34,26 @@ func _ready() -> void:
 	timer_movimiento.timeout.connect(mov_timeout)
 
 func _physics_process(delta):
+	procesar_habilidades(delta)
+	if se_puede_mover:#Si se puede mover
+		#print("Memuevo")
+		if agent.is_target_reached():#Si se alcanzo el objetivo
+			pass
+		else:#Si no
+			var dir := to_local(agent.get_next_path_position()).normalized()#Obtiene la direccion al proximo nodo
+			#print(dir)
+			velocity.x = dir.x*SPEED#Aplica velocidad horizontal hacia el objetivo
+			velocity.y = -500#Da un micro salto
+			se_puede_mover = false#Resetea el booleano
+			timer_movimiento.start()#Empieza el contador
+	if not is_on_floor():#Si no esta en el piso aplica gravedad
+		velocity.y += gravedad * delta
+	else:#Si esta en el piso friccion
+		velocity.x = velocity.x/1.2
+	# Aplicar movimiento
+	move_and_slide()
+
+func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas relacionadas a habilidades
 	cd_habilidad_actual_proj_pegajosos += delta
 	if casteando_habilidad:#Avanza el contador
 		cd_casteo_habilidad_actual += delta
@@ -59,26 +79,7 @@ func _physics_process(delta):
 				cd_habilidad_actual_proj_pegajosos = 0
 				cd_casteo_habilidad_maximo = 2.0
 				cd_casteo_habilidad_actual = 0
-	
-	
-	
-	if se_puede_mover:#Si se puede mover
-		#print("Memuevo")
-		if agent.is_target_reached():#Si se alcanzo el objetivo
-			pass
-		else:#Si no
-			var dir := to_local(agent.get_next_path_position()).normalized()#Obtiene la direccion al proximo nodo
-			#print(dir)
-			velocity.x = dir.x*SPEED#Aplica velocidad horizontal hacia el objetivo
-			velocity.y = -500#Da un micro salto
-			se_puede_mover = false#Resetea el booleano
-			timer_movimiento.start()#Empieza el contador
-	if not is_on_floor():#Si no esta en el piso aplica gravedad
-		velocity.y += gravedad * delta
-	else:#Si esta en el piso friccion
-		velocity.x = velocity.x/1.2
-	# Aplicar movimiento
-	move_and_slide()
+
 func spawnear_proyectil_pegajoso(impulso : Vector2) -> void:
 	var nuevo_proyectil : proyectil_pegajoso = habilidad_proyectil_pegajoso.instantiate()#instancia la hab
 	nuevo_proyectil.global_position = self.global_position#Lo coloca en la posicion
