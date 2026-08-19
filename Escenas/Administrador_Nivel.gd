@@ -2,6 +2,7 @@ extends Node2D
 class_name administrador_mundo
 
 signal transicion_nivel_terminado
+signal player_entro_zona_boss
 
 @onready var fps_label: Label = $"CanvasLayer/FPS-Label"
 @onready var level_carpet: Node = $LevelCarpet
@@ -75,7 +76,6 @@ func search_spawn_point_tarjet(ID : int) -> Vector2:
 			return i.position
 	push_error("SpawnPoint no encontrado, ID insertado: "+str(ID))
 	return Vector2(0,0)
-
 func player_tree_exited()->void:
 	print("Saliendo")
 

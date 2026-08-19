@@ -36,10 +36,12 @@ var color_original := Color(0.0, 1.0, 0.0)
 var vida_actual : int##Vida actual del boss
 var vida_boss_hud : ProgressBar##Referencia al progress bar
 func _ready() -> void:
+	self.process_mode = Node.PROCESS_MODE_DISABLED#Espera a la señal para activar al boss
 	vida_actual = vida_maxima#Define su vida actual
 	var administrador_mundo_node = search_world_administrator()#Obtiene a administrador
 	if !administrador_mundo_node.is_node_ready():
 		await administrador_mundo_node.ready#Espera su ready
+	administrador_mundo_node.player_entro_zona_boss.connect(player_entro_zona_boss)
 	vida_boss_hud = administrador_mundo_node.vida_boss_hud#Obtiene referencia al progress bar
 	vida_boss_hud.max_value = vida_maxima#Define su max value
 	vida_boss_hud.value = vida_maxima#Define su value
@@ -162,7 +164,8 @@ func search_world_administrator() -> administrador_mundo:
 			return current_parent
 		current_parent = current_parent.get_parent()
 	return null
-
+func player_entro_zona_boss() -> void:
+	self.process_mode = Node.PROCESS_MODE_INHERIT
 func morir() -> void:
 	vida_boss_hud.visible = false
 	self.visible = false

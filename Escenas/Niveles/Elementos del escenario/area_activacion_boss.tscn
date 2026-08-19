@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bfqh8kjvxjai6"]
+
+[ext_resource type="Script" uid="uid://ctujiqjrvsxxt" path="res://Escenas/Niveles/Elementos del escenario/Scripts/area_activacion_boss.gd" id="1_n7e1j"]
+
+[node name="area_activacion_boss" type="Area2D" unique_id=1874892479]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_n7e1j")
