@@ -15,7 +15,7 @@ func jugador_detectado(body : Node2D) -> void:
 	if body is Player:
 		print("Aplicando alteracion!")
 		var alteracion := AlteracionMovimientoPlano.new()#Crea la alteracion a aplicar
-		alteracion.valor_alteracion = Vector2(-200,0)#Inyecta los valores
-		alteracion.duracion_timer = 5.0
+		alteracion.valor_alteracion = Vector2(-250,0)#Inyecta los valores
+		alteracion.duracion_timer = 3.0
 		body.carpet_alteraciones.add_child(alteracion)#Y lo guarda en la carpeta de valores
 		call_deferred("morir")

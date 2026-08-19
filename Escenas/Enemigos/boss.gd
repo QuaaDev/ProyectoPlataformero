@@ -17,6 +17,9 @@ var cd_casteo_habilidad_actual : float ##Actua como un contador
 var cd_habilidad_proj_pegajosos : float = 10.0##Cd de la habilidad
 var cd_habilidad_actual_proj_pegajosos : float = 10##Actua como un contador
 var habilidad_proyectil_pegajoso = preload("uid://hjw3u5ty15qt")##Referencia a la escena
+var hab_pegajoza_lanzada : bool = false
+var temporizador_maximo_hab_peg_lanzada := 1.0
+var contador_temporizador_maximo_hab_peg_lanzada := 0.0
 #-------proj pegajoso----------
 #-------explosion--------------
 var cd_habilidad_explosion : float = 15.0
@@ -49,7 +52,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if correr_animacion_explosion:
 		animacion_explosion += delta
-		if animacion_explosion < 5.0:
+		if animacion_explosion < 3.0:
 			if parpadeo_blanco:#Si hay que aumentar alfa
 				self.modulate += Color(0.0, 0.05, 0.0, 0.0)#Aumenta alfa
 				if self.modulate.g >= 1.0:#Si llega el limite, deja de aumentarlo
@@ -83,6 +86,11 @@ func _physics_process(delta):
 	move_and_slide()
 
 func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas relacionadas a habilidades
+	if hab_pegajoza_lanzada:
+		contador_temporizador_maximo_hab_peg_lanzada += delta
+		if contador_temporizador_maximo_hab_peg_lanzada >= temporizador_maximo_hab_peg_lanzada:
+			hab_pegajoza_lanzada = false
+			contador_temporizador_maximo_hab_peg_lanzada = 0.0
 	cd_habilidad_actual_proj_pegajosos += delta
 	cd_habilidad_actual_explosion += delta
 	if casteando_habilidad:#Avanza el contador
@@ -100,16 +108,17 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 			var player_position_x = player_objetivo.global_position.x
 			if abs(self.global_position.x - player_position_x)<200:#Mide la distancia entre self y player
 				print("Casteo habilidad!!")
-				spawnear_proyectil_pegajoso(Vector2(350,-750))
-				spawnear_proyectil_pegajoso(Vector2(100,-750))
-				spawnear_proyectil_pegajoso(Vector2(-100,-750))
-				spawnear_proyectil_pegajoso(Vector2(-350,-750))
+				spawnear_proyectil_pegajoso(Vector2(400,-750))
+				spawnear_proyectil_pegajoso(Vector2(150,-750))
+				spawnear_proyectil_pegajoso(Vector2(-150,-750))
+				spawnear_proyectil_pegajoso(Vector2(-400,-750))
 				casteando_habilidad = true
 				se_puede_mover = false
 				cd_habilidad_actual_proj_pegajosos = 0
-				cd_casteo_habilidad_maximo = 2.0
+				cd_casteo_habilidad_maximo = 1.0
 				cd_casteo_habilidad_actual = 0
-		if cd_habilidad_actual_explosion > cd_habilidad_explosion:
+				hab_pegajoza_lanzada = true
+		if cd_habilidad_actual_explosion > cd_habilidad_explosion and hab_pegajoza_lanzada:
 			print("Casteo explosion!!!")
 			var nueva_explosion = habilidad_explosion.instantiate()
 			nueva_explosion.global_position = self.global_position
@@ -117,9 +126,10 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 			casteando_habilidad = true
 			se_puede_mover = false
 			cd_habilidad_actual_explosion = 0.0
-			cd_casteo_habilidad_maximo = 5.0
+			cd_casteo_habilidad_maximo = 3.0
 			cd_casteo_habilidad_actual = 0.0
 			correr_animacion_explosion = true
+			hab_pegajoza_lanzada = false
 			self.modulate = Color(1.0, 1.0, 0.678, 1.0)
 
 func spawnear_proyectil_pegajoso(impulso : Vector2) -> void:

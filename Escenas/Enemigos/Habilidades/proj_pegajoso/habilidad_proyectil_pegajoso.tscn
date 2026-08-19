@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://hjw3u5ty15qt"]
 
-[ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="1_sxsfs"]
-[ext_resource type="Script" uid="uid://ctbrpfv3fx1d4" path="res://Escenas/Enemigos/Habilidades/proj_pegajoso/habilidad_proyectil_pegajoso.gd" id="1_v6np0"]
+[ext_resource type="Script" uid="uid://ctbrpfv3fx1d4" path="res://Escenas/Enemigos/Habilidades/proj_pegajoso/habilidad_proyectil_pegajoso.gd" id="1_xkqod"]
+[ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_n0uph"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c5mru"]
 size = Vector2(36, 10)
@@ -11,12 +11,12 @@ size = Vector2(36, 10)
 
 [node name="HabilidadProyectilPegajoso" type="RigidBody2D" unique_id=73711574]
 collision_layer = 0
-script = ExtResource("1_v6np0")
+script = ExtResource("1_xkqod")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2020904720]
 modulate = Color(2.6034334, 2.6034334, 0.89389354, 1)
 scale = Vector2(0.3, 0.1)
-texture = ExtResource("1_sxsfs")
+texture = ExtResource("2_n0uph")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=128426418]
 visible = false
@@ -30,6 +30,6 @@ collision_mask = 16
 shape = SubResource("RectangleShape2D_3bjpr")
 
 [node name="Timer" type="Timer" parent="." unique_id=1252012604]
-wait_time = 9.0
+wait_time = 7.0
 one_shot = true
 autostart = true
