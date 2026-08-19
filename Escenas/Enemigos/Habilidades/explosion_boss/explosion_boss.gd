@@ -18,8 +18,8 @@ func _process(delta: float) -> void:
 		if tiempo_cd_explosion_actual >= tiempo_cd_explosion:
 			ejecutar_explosion()
 	elif self.scale.x < scale_objetivo:
-		self.modulate -= Color(0,0.1,0.1,0)
-		self.scale += Vector2(0.3,0.3)
+		self.modulate -= Color(0,0.15,0.15,0)
+		self.scale += Vector2(0.4,0.4)
 	else:
 		queue_free()
 		pass

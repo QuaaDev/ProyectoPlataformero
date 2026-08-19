@@ -3,6 +3,7 @@ extends Area2D
 var administrador_mundo_node : administrador_mundo
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	await get_tree().process_frame
 	administrador_mundo_node = search_world_administrator()
 	self.body_entered.connect(player_body_entered)
 
