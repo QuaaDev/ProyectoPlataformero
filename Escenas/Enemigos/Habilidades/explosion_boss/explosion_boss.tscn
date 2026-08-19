@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bjh5eqdbf0th8"]
+
+[ext_resource type="Script" uid="uid://bf3vvk71e8u3m" path="res://Escenas/Niveles/Elementos del escenario/Scripts/hurt_box.gd" id="1_j5lp2"]
+[ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_alxmj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c5mru"]
+size = Vector2(384, 384)
+
+[node name="explosion_boss" type="Node2D" unique_id=1084374594]
+modulate = Color(4.3302517, 4.28135, 2.2274826, 1)
+
+[node name="Hurt_Box" type="Area2D" parent="." unique_id=218432780]
+script = ExtResource("1_j5lp2")
+metadata/_custom_type_script = "uid://bf3vvk71e8u3m"
+
+[node name="Sprite2D" type="Sprite2D" parent="Hurt_Box" unique_id=108313786]
+scale = Vector2(3, 3)
+texture = ExtResource("2_alxmj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt_Box" unique_id=2055800645]
+shape = SubResource("RectangleShape2D_c5mru")

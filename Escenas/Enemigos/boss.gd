@@ -9,12 +9,21 @@ var player_objetivo : Player##Objetivo player
 @onready var timer_movimiento: Timer = $timer_movimiento##Timer que controla el movimiento del bicho
 var se_puede_mover := true##Controla cuando se puede mover el boneco
 #----------Movimiento-------------
+#-----------Habilidades-------------------
 var casteando_habilidad := false
 var cd_casteo_habilidad_maximo : float##El tiempo que le toma al personaje canalizar algo
 var cd_casteo_habilidad_actual : float ##Actua como un contador
+#-------proj pegajoso----------
 var cd_habilidad_proj_pegajosos : float = 10.0##Cd de la habilidad
 var cd_habilidad_actual_proj_pegajosos : float = 10##Actua como un contador
-var habilidad_proyectil_pegajoso = preload("uid://hjw3u5ty15qt")##Referencia a la escena 
+var habilidad_proyectil_pegajoso = preload("uid://hjw3u5ty15qt")##Referencia a la escena
+#-------proj pegajoso----------
+#-------explosion--------------
+
+
+#-------explosion--------------
+ 
+#-----------------Habilidades------------------------
 @export var vida_maxima : int##Vida maxima del boss
 var vida_actual : int##Vida actual del boss
 var vida_boss_hud : ProgressBar##Referencia al progress bar
@@ -79,6 +88,7 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 				cd_habilidad_actual_proj_pegajosos = 0
 				cd_casteo_habilidad_maximo = 2.0
 				cd_casteo_habilidad_actual = 0
+		
 
 func spawnear_proyectil_pegajoso(impulso : Vector2) -> void:
 	var nuevo_proyectil : proyectil_pegajoso = habilidad_proyectil_pegajoso.instantiate()#instancia la hab
