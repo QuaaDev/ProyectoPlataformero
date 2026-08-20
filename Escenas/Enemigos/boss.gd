@@ -14,9 +14,10 @@ var casteando_habilidad := false
 var cd_casteo_habilidad_maximo : float##El tiempo que le toma al personaje canalizar algo
 var cd_casteo_habilidad_actual : float ##Actua como un contador
 #-------proj pegajoso----------
-var cd_habilidad_proj_pegajosos : float = 10.0##Cd de la habilidad
-var cd_habilidad_actual_proj_pegajosos : float = 10##Actua como un contador
-var habilidad_proyectil_pegajoso = preload("uid://hjw3u5ty15qt")##Referencia a la escena
+@onready var proyectil_pegajoso: habilidad_base = $HabilidadesCarpet/proyectil_pegajoso
+#var cd_habilidad_proj_pegajosos : float = 10.0##Cd de la habilidad
+#var cd_habilidad_actual_proj_pegajosos : float = 10##Actua como un contador
+#var habilidad_proyectil_pegajoso = preload("uid://hjw3u5ty15qt")##Referencia a la escena
 var hab_pegajoza_lanzada : bool = false
 var temporizador_maximo_hab_peg_lanzada := 1.0
 var contador_temporizador_maximo_hab_peg_lanzada := 0.0
@@ -93,7 +94,6 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 		if contador_temporizador_maximo_hab_peg_lanzada >= temporizador_maximo_hab_peg_lanzada:
 			hab_pegajoza_lanzada = false
 			contador_temporizador_maximo_hab_peg_lanzada = 0.0
-	cd_habilidad_actual_proj_pegajosos += delta#Delegar
 	cd_habilidad_actual_explosion += delta#Delegar
 	if casteando_habilidad:#Avanza el contador
 		cd_casteo_habilidad_actual += delta
@@ -105,7 +105,7 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 		cd_casteo_habilidad_maximo = 0
 		cd_casteo_habilidad_actual = 0
 	if !casteando_habilidad:#Si no esta casteando ninguna habilidad
-		if cd_habilidad_actual_proj_pegajosos > cd_habilidad_proj_pegajosos:
+		if !(proyectil_pegajoso.get_habilidad_en_enfriamiento()):
 			#Verifica si paso el tiempo necesario para volver a usar la habilidad
 			var player_position_x = player_objetivo.global_position.x
 			if abs(self.global_position.x - player_position_x)<200:#Mide la distancia entre self y player
@@ -114,10 +114,10 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 				spawnear_proyectil_pegajoso(Vector2(150,-750))
 				spawnear_proyectil_pegajoso(Vector2(-150,-750))
 				spawnear_proyectil_pegajoso(Vector2(-400,-750))
+				proyectil_pegajoso.lanzar_habilidad()
 				casteando_habilidad = true
 				se_puede_mover = false
-				cd_habilidad_actual_proj_pegajosos = 0
-				cd_casteo_habilidad_maximo = 1.0
+				cd_casteo_habilidad_maximo = proyectil_pegajoso.enfriamiento_casteo_habilidad
 				cd_casteo_habilidad_actual = 0
 				hab_pegajoza_lanzada = true
 		if cd_habilidad_actual_explosion > cd_habilidad_explosion and hab_pegajoza_lanzada:
@@ -135,7 +135,8 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 			self.modulate = Color(1.0, 1.0, 0.678, 1.0)
 
 func spawnear_proyectil_pegajoso(impulso : Vector2) -> void:
-	var nuevo_proyectil : proyectil_pegajoso = habilidad_proyectil_pegajoso.instantiate()#instancia la hab
+	var cargar_escena = load(proyectil_pegajoso.escena_a_invocar)
+	var nuevo_proyectil : proyectil_pegajoso_class = cargar_escena.instantiate()#instancia la hab
 	nuevo_proyectil.global_position = self.global_position#Lo coloca en la posicion
 	get_parent().add_child(nuevo_proyectil)#Lo agrega al scene tree
 	nuevo_proyectil.apply_impulse(impulso)#Le aplica impulso

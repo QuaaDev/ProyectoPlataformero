@@ -18,3 +18,9 @@ func _process(delta: float) -> void:
 			#Si el enfriamiento termina
 			enfriamiento_habilidad_transcurrido = 0.0#Reinicia el contador
 			_habilidad_en_enfriamiento = false#La elimina de enfriamiento
+
+func get_habilidad_en_enfriamiento() -> bool:##Devuelve el estado actual del enfriamiento de la habilidad
+	return _habilidad_en_enfriamiento
+
+func lanzar_habilidad() -> void:
+	_habilidad_en_enfriamiento = true

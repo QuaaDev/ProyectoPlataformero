@@ -1,5 +1,5 @@
 extends RigidBody2D
-class_name proyectil_pegajoso
+class_name proyectil_pegajoso_class
 @onready var timer: Timer = $Timer
 @onready var area_2d: Area2D = $Area2D
 
