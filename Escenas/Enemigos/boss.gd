@@ -15,9 +15,6 @@ var cd_casteo_habilidad_maximo : float##El tiempo que le toma al personaje canal
 var cd_casteo_habilidad_actual : float ##Actua como un contador
 #-------proj pegajoso----------
 @onready var proyectil_pegajoso: habilidad_base = $HabilidadesCarpet/proyectil_pegajoso
-#var cd_habilidad_proj_pegajosos : float = 10.0##Cd de la habilidad
-#var cd_habilidad_actual_proj_pegajosos : float = 10##Actua como un contador
-#var habilidad_proyectil_pegajoso = preload("uid://hjw3u5ty15qt")##Referencia a la escena
 var hab_pegajoza_lanzada : bool = false
 var temporizador_maximo_hab_peg_lanzada := 1.0
 var contador_temporizador_maximo_hab_peg_lanzada := 0.0
