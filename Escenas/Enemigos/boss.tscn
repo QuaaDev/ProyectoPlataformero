@@ -36,6 +36,7 @@ script = ExtResource("3_neqdc")
 escena_a_invocar = "uid://hjw3u5ty15qt"
 enfriamiento_habilidad = 10.0
 enfriamiento_casteo_habilidad = 1.0
+tiempo_maximo_encadenar = 1.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
 [node name="habilidad_explosion" type="Node" parent="HabilidadesCarpet" unique_id=458856249]

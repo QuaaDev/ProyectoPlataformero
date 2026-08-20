@@ -15,15 +15,9 @@ var cd_casteo_habilidad_maximo : float##El tiempo que le toma al personaje canal
 var cd_casteo_habilidad_actual : float ##Actua como un contador
 #-------proj pegajoso----------
 @onready var proyectil_pegajoso: habilidad_base = $HabilidadesCarpet/proyectil_pegajoso
-var hab_pegajoza_lanzada : bool = false
-var temporizador_maximo_hab_peg_lanzada := 1.0
-var contador_temporizador_maximo_hab_peg_lanzada := 0.0
 #-------proj pegajoso----------
 #-------explosion--------------
 @onready var habilidad_explosion: habilidad_base = $HabilidadesCarpet/habilidad_explosion
-#var cd_habilidad_explosion : float = 15.0
-#var cd_habilidad_actual_explosion : float = 10
-#var habilidad_explosion = preload("uid://bjh5eqdbf0th8")
 var animacion_explosion : float = 0
 var correr_animacion_explosion := false
 var parpadeo_blanco := true
@@ -87,11 +81,6 @@ func _physics_process(delta):
 	move_and_slide()
 
 func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas relacionadas a habilidades
-	if hab_pegajoza_lanzada:
-		contador_temporizador_maximo_hab_peg_lanzada += delta
-		if contador_temporizador_maximo_hab_peg_lanzada >= temporizador_maximo_hab_peg_lanzada:
-			hab_pegajoza_lanzada = false
-			contador_temporizador_maximo_hab_peg_lanzada = 0.0
 	if casteando_habilidad:#Avanza el contador
 		cd_casteo_habilidad_actual += delta
 	if cd_casteo_habilidad_actual > cd_casteo_habilidad_maximo:
@@ -113,8 +102,7 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 				spawnear_proyectil_pegajoso(Vector2(-400,-750))
 				proyectil_pegajoso.lanzar_habilidad()
 				castear_habilidad(proyectil_pegajoso)
-				hab_pegajoza_lanzada = true
-		if !(habilidad_explosion.get_habilidad_en_enfriamiento()) and hab_pegajoza_lanzada:
+		if !(habilidad_explosion.get_habilidad_en_enfriamiento()) and proyectil_pegajoso.get_se_puede_encadenar_habilidad():
 			print("Casteo explosion!!!")
 			var cargar_escena = load(habilidad_explosion.escena_a_invocar)
 			var nueva_explosion = cargar_escena.instantiate()
@@ -123,7 +111,6 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 			habilidad_explosion.lanzar_habilidad()
 			castear_habilidad(habilidad_explosion)
 			correr_animacion_explosion = true
-			hab_pegajoza_lanzada = false
 			self.modulate = Color(1.0, 1.0, 0.678, 1.0)
 
 func castear_habilidad(habilidad : habilidad_base) -> void:##Actualiza los parametros relacionados a castear una habilidad
