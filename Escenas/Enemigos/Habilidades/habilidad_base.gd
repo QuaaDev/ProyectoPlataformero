@@ -5,12 +5,7 @@ class_name habilidad_base##Clase basica que se encarga de las funciones basicas 
 @export var escena_a_invocar : String##Almancena el UID de la escena a invocar al usar la habilidad
 @export var enfriamiento_casteo_habilidad : float##El enfriamiento entre habilidades que se le aplica al boss
 var _habilidad_en_enfriamiento : bool = false##Controla si la habilidad esta en enfriamiento o no
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if _habilidad_en_enfriamiento: #Si la habilidad entra en enfriamiento
 		enfriamiento_habilidad_transcurrido += delta#Avanza el contador
@@ -22,5 +17,5 @@ func _process(delta: float) -> void:
 func get_habilidad_en_enfriamiento() -> bool:##Devuelve el estado actual del enfriamiento de la habilidad
 	return _habilidad_en_enfriamiento
 
-func lanzar_habilidad() -> void:
+func lanzar_habilidad() -> void:##Lanza la habilidad y deja la habilidad en enfriamiento
 	_habilidad_en_enfriamiento = true

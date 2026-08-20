@@ -1,5 +1,5 @@
 extends Node2D
-class_name explosion_boss
+class_name explosion_boss_class
 var tiempo_cd_explosion : float = 3.0
 var tiempo_cd_explosion_actual : float = 0
 var explosion_ejecutada = false

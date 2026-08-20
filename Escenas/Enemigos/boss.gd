@@ -23,9 +23,10 @@ var temporizador_maximo_hab_peg_lanzada := 1.0
 var contador_temporizador_maximo_hab_peg_lanzada := 0.0
 #-------proj pegajoso----------
 #-------explosion--------------
-var cd_habilidad_explosion : float = 15.0
-var cd_habilidad_actual_explosion : float = 10
-var habilidad_explosion = preload("uid://bjh5eqdbf0th8")
+@onready var habilidad_explosion: habilidad_base = $HabilidadesCarpet/habilidad_explosion
+#var cd_habilidad_explosion : float = 15.0
+#var cd_habilidad_actual_explosion : float = 10
+#var habilidad_explosion = preload("uid://bjh5eqdbf0th8")
 var animacion_explosion : float = 0
 var correr_animacion_explosion := false
 var parpadeo_blanco := true
@@ -94,7 +95,6 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 		if contador_temporizador_maximo_hab_peg_lanzada >= temporizador_maximo_hab_peg_lanzada:
 			hab_pegajoza_lanzada = false
 			contador_temporizador_maximo_hab_peg_lanzada = 0.0
-	cd_habilidad_actual_explosion += delta#Delegar
 	if casteando_habilidad:#Avanza el contador
 		cd_casteo_habilidad_actual += delta
 	if cd_casteo_habilidad_actual > cd_casteo_habilidad_maximo:
@@ -120,15 +120,16 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 				cd_casteo_habilidad_maximo = proyectil_pegajoso.enfriamiento_casteo_habilidad
 				cd_casteo_habilidad_actual = 0
 				hab_pegajoza_lanzada = true
-		if cd_habilidad_actual_explosion > cd_habilidad_explosion and hab_pegajoza_lanzada:
+		if !(habilidad_explosion.get_habilidad_en_enfriamiento()) and hab_pegajoza_lanzada:
 			print("Casteo explosion!!!")
-			var nueva_explosion = habilidad_explosion.instantiate()
+			var cargar_escena = load(habilidad_explosion.escena_a_invocar)
+			var nueva_explosion = cargar_escena.instantiate()
 			nueva_explosion.global_position = self.global_position
 			get_parent().add_child(nueva_explosion)
 			casteando_habilidad = true
 			se_puede_mover = false
-			cd_habilidad_actual_explosion = 0.0
-			cd_casteo_habilidad_maximo = 3.0
+			habilidad_explosion.lanzar_habilidad()
+			cd_casteo_habilidad_maximo = habilidad_explosion.enfriamiento_casteo_habilidad
 			cd_casteo_habilidad_actual = 0.0
 			correr_animacion_explosion = true
 			hab_pegajoza_lanzada = false

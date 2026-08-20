@@ -37,3 +37,10 @@ enfriamiento_habilidad = 10.0
 escena_a_invocar = "uid://hjw3u5ty15qt"
 enfriamiento_casteo_habilidad = 1.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
+
+[node name="habilidad_explosion" type="Node" parent="HabilidadesCarpet" unique_id=458856249]
+script = ExtResource("3_neqdc")
+enfriamiento_habilidad = 15.0
+escena_a_invocar = "uid://bjh5eqdbf0th8"
+enfriamiento_casteo_habilidad = 3.0
+metadata/_custom_type_script = "uid://qpeb4k2axhce"
