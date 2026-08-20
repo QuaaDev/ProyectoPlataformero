@@ -11,9 +11,9 @@ var _habilidad_en_enfriamiento : bool = false##Controla si la habilidad esta en 
 #Sirve para hacer que el lanzamiento de esta habilidad permita que una habilidad dependiente de esta se pueda lanzar
 #Pocos segundos despues de que esta fue lanzada.
 var _se_puede_encadenar_habilidad : bool = false##Controla si se puede encadenar una habilidad que dependa de esta
-#-------Encadenado Habilidades--------------------
 @export var tiempo_maximo_encadenar : float##Define cuanto tiempo maximo puede pasar para que cuente como habilidad encadenada
 var _tiempo_actual_encadenado : float##Contador de tiempo_maximo_encadenar
+#-------Encadenado Habilidades--------------------
 func _process(delta: float) -> void:
 	if _habilidad_en_enfriamiento: #Si la habilidad entra en enfriamiento
 		enfriamiento_habilidad_transcurrido += delta#Avanza el contador
