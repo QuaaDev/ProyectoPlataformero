@@ -115,10 +115,7 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 				spawnear_proyectil_pegajoso(Vector2(-150,-750))
 				spawnear_proyectil_pegajoso(Vector2(-400,-750))
 				proyectil_pegajoso.lanzar_habilidad()
-				casteando_habilidad = true
-				se_puede_mover = false
-				cd_casteo_habilidad_maximo = proyectil_pegajoso.enfriamiento_casteo_habilidad
-				cd_casteo_habilidad_actual = 0
+				castear_habilidad(proyectil_pegajoso)
 				hab_pegajoza_lanzada = true
 		if !(habilidad_explosion.get_habilidad_en_enfriamiento()) and hab_pegajoza_lanzada:
 			print("Casteo explosion!!!")
@@ -126,14 +123,17 @@ func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas rel
 			var nueva_explosion = cargar_escena.instantiate()
 			nueva_explosion.global_position = self.global_position
 			get_parent().add_child(nueva_explosion)
-			casteando_habilidad = true
-			se_puede_mover = false
 			habilidad_explosion.lanzar_habilidad()
-			cd_casteo_habilidad_maximo = habilidad_explosion.enfriamiento_casteo_habilidad
-			cd_casteo_habilidad_actual = 0.0
+			castear_habilidad(habilidad_explosion)
 			correr_animacion_explosion = true
 			hab_pegajoza_lanzada = false
 			self.modulate = Color(1.0, 1.0, 0.678, 1.0)
+
+func castear_habilidad(habilidad : habilidad_base) -> void:##Actualiza los parametros relacionados a castear una habilidad
+	se_puede_mover = false#No permite que se mueva
+	casteando_habilidad = true#Activa el casteo de habilidad
+	cd_casteo_habilidad_maximo = habilidad.enfriamiento_casteo_habilidad#Obtiene el cd de casteo de la habilidad
+	cd_casteo_habilidad_actual = 0.0#Reinicia el contador
 
 func spawnear_proyectil_pegajoso(impulso : Vector2) -> void:
 	var cargar_escena = load(proyectil_pegajoso.escena_a_invocar)
