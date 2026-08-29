@@ -13,10 +13,14 @@ var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")
 var administrador_mundo_node : administrador_mundo
 @onready var controlador_ataque: ataque_class = $Ataque
 @onready var carpet_alteraciones: Node = $CarpetAlteraciones##Carpeta que almacena debuffs/buffs
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+
+
 
 func _ready() -> void:
 	invulnerabilidad.wait_time = invulnerabilidad_al_daño
 	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
+	animated_sprite_2d.play("idle")#Activa la animacion
 func _physics_process(delta):
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		controlador_ataque.activar_ataque()

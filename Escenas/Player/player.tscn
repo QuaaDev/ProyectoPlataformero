@@ -3,12 +3,49 @@
 [ext_resource type="Script" uid="uid://b618f5edktb2k" path="res://Escenas/Player/player.gd" id="1_eu8fj"]
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_u4u6t"]
 [ext_resource type="Script" uid="uid://kyhtyjhaefqw" path="res://Escenas/Player/ataque.gd" id="3_rs2dv"]
+[ext_resource type="Texture2D" uid="uid://dftrmutgvgn5s" path="res://Assets/prueba_frames_idle.png" id="4_kxdp4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
-size = Vector2(109, 112)
+size = Vector2(51, 125)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c5mru"]
 size = Vector2(60, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djt6s"]
+atlas = ExtResource("4_kxdp4")
+region = Rect2(0, 0, 256, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5geq2"]
+atlas = ExtResource("4_kxdp4")
+region = Rect2(256, 0, 256, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cht7e"]
+atlas = ExtResource("4_kxdp4")
+region = Rect2(512, 0, 256, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4q5l"]
+atlas = ExtResource("4_kxdp4")
+region = Rect2(768, 0, 256, 336)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yoxnr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djt6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5geq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cht7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4q5l")
+}],
+"loop": 2,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [node name="Player" type="CharacterBody2D" unique_id=595508960]
 collision_layer = 16
@@ -19,10 +56,11 @@ jump_velocity = -500.0
 jump_hold_gravity_multiplier = 0.5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=424140141]
+visible = false
 texture = ExtResource("2_u4u6t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1831678227]
-position = Vector2(-1.5, 1)
+position = Vector2(-17.5, -5.5)
 shape = SubResource("RectangleShape2D_yoxnr")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=895523945]
@@ -52,3 +90,10 @@ position = Vector2(-5, -0.5)
 shape = SubResource("RectangleShape2D_c5mru")
 
 [node name="CarpetAlteraciones" type="Node" parent="." unique_id=824751135]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1588711644]
+position = Vector2(0, -26)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_yoxnr")
+animation = &"idle"
+frame_progress = 0.338051
