@@ -11,19 +11,19 @@ size = Vector2(51, 125)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c5mru"]
 size = Vector2(60, 125)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_djt6s"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxdp4"]
 atlas = ExtResource("4_kxdp4")
 region = Rect2(0, 0, 256, 336)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5geq2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_djt6s"]
 atlas = ExtResource("4_kxdp4")
 region = Rect2(256, 0, 256, 336)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cht7e"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5geq2"]
 atlas = ExtResource("4_kxdp4")
 region = Rect2(512, 0, 256, 336)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_b4q5l"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cht7e"]
 atlas = ExtResource("4_kxdp4")
 region = Rect2(768, 0, 256, 336)
 
@@ -31,20 +31,20 @@ region = Rect2(768, 0, 256, 336)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_kxdp4")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_djt6s")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5geq2")
 }, {
-"duration": 1.0,
+"duration": 3.0,
 "texture": SubResource("AtlasTexture_cht7e")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_b4q5l")
 }],
 "loop": 2,
 "name": &"idle",
-"speed": 5.0
+"speed": 2.0
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=595508960]
@@ -96,4 +96,4 @@ position = Vector2(0, -26)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_yoxnr")
 animation = &"idle"
-frame_progress = 0.338051
+frame_progress = 0.62683797
