@@ -1,0 +1,6 @@
+1-
+	al aplicarle fliph al animatedsprite, hay que actualizar el collision shape para que
+	concuerde con el sprite.
+	Pero si se hace de golpe, pueden haber colisiones no deseadas al cambiar la posicion del shape de repente.
+	La solucion es actualizarla de a poco, pero... esto quizas pueda causar interacciones raras. Hay que tenerlo
+	vigilado

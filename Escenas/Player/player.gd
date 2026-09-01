@@ -16,13 +16,12 @@ var administrador_mundo_node : administrador_mundo
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 var _velocidad_flip_collision_shape : float = 100##Controla la transicion del collisionshape cuando el sprite se le aplica flip_h
-var _position_x_collision_shape : float = 2.5##Controla a donde se va a reposicionar el collisionshape
-
+var _position_x_collision_shape : float##Controla a donde se va a reposicionar el collisionshape
 func _ready() -> void:
 	_position_x_collision_shape = -collision_shape.position.x
 	invulnerabilidad.wait_time = invulnerabilidad_al_daño
 	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
-	#animated_sprite_2d.play("idle")#Activa la animacion
+	animated_sprite_2d.play("idle")#Activa la animacion
 func _physics_process(delta):
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		controlador_ataque.activar_ataque()
@@ -49,18 +48,17 @@ func _physics_process(delta):
 	#----------Aplica animaciones----------------
 	#-----------------Cambia la direccion a la que mira-----------------
 	if direction < 0:
+		#Flipea el sprite
 		animated_sprite_2d.flip_h = true
 		if collision_shape.position.x < _position_x_collision_shape:
-			#collision_shape.position.x = _position_x_collision_shape
+			#Actualiza la posicion del collisionshape de forma progresiva
 			collision_shape.position.x += _velocidad_flip_collision_shape * delta
-			pass
-		
 	elif direction > 0:
+		#Flipea el sprite
 		animated_sprite_2d.flip_h = false
 		if collision_shape.position.x > -_position_x_collision_shape:
-			#collision_shape.position.x = -_position_x_collision_shape
+			#Actualiza la posicion del collisionshape de forma progresiva
 			collision_shape.position.x -= _velocidad_flip_collision_shape * delta
-			pass
 	#-----------------Cambia la direccion a la que mira-----------------
 	#Controla la direccion del ataque segun donde se mueva
 	if direction < -.5:

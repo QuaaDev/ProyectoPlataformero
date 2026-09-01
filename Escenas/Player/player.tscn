@@ -151,4 +151,4 @@ position = Vector2(0, -26)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_yoxnr")
 animation = &"idle"
-frame_progress = 0.23407559
+frame_progress = 0.49070778
