@@ -39,11 +39,18 @@ func _physics_process(delta):
 	if Input.is_action_pressed("run_shift"):#Especie de dash o correr
 		velocity.x = velocity.x * 2
 	
-	#Aplica animaciones
+	#----------Aplica animaciones----------------
 	if direction == 0 and animated_sprite_2d.animation != "idle":
 		animated_sprite_2d.play("idle")
 	elif  direction != 0 and animated_sprite_2d.animation != "walk":
 		animated_sprite_2d.play("walk")
+	#----------Aplica animaciones----------------
+	#-----------------Cambia la direccion a la que mira-----------------
+	if direction < 0:
+		animated_sprite_2d.flip_h = true
+	elif direction > 0:
+		animated_sprite_2d.flip_h = false
+	#-----------------Cambia la direccion a la que mira-----------------
 	#Controla la direccion del ataque segun donde se mueva
 	if direction < -.5:
 		controlador_ataque.position.x = -114

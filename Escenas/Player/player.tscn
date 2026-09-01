@@ -59,7 +59,7 @@ region = Rect2(1536, 0, 256, 336)
 [sub_resource type="SpriteFrames" id="SpriteFrames_yoxnr"]
 animations = [{
 "frames": [{
-"duration": 1.0,
+"duration": 7.0,
 "texture": SubResource("AtlasTexture_kxdp4")
 }, {
 "duration": 1.0,
@@ -68,7 +68,7 @@ animations = [{
 "duration": 2.0,
 "texture": SubResource("AtlasTexture_5geq2")
 }, {
-"duration": 5.0,
+"duration": 3.0,
 "texture": SubResource("AtlasTexture_cht7e")
 }],
 "loop": 2,
@@ -150,5 +150,5 @@ shape = SubResource("RectangleShape2D_c5mru")
 position = Vector2(0, -26)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_yoxnr")
-animation = &"walk"
-frame_progress = 0.9833678
+animation = &"idle"
+frame_progress = 0.7485647
