@@ -20,7 +20,7 @@ var administrador_mundo_node : administrador_mundo
 func _ready() -> void:
 	invulnerabilidad.wait_time = invulnerabilidad_al_daño
 	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
-	animated_sprite_2d.play("walk")#Activa la animacion
+	#animated_sprite_2d.play("idle")#Activa la animacion
 func _physics_process(delta):
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		controlador_ataque.activar_ataque()
@@ -39,6 +39,11 @@ func _physics_process(delta):
 	if Input.is_action_pressed("run_shift"):#Especie de dash o correr
 		velocity.x = velocity.x * 2
 	
+	#Aplica animaciones
+	if direction == 0 and animated_sprite_2d.animation != "idle":
+		animated_sprite_2d.play("idle")
+	elif  direction != 0 and animated_sprite_2d.animation != "walk":
+		animated_sprite_2d.play("walk")
 	#Controla la direccion del ataque segun donde se mueva
 	if direction < -.5:
 		controlador_ataque.position.x = -114
