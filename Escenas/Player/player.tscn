@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://tjs7ihtcbj3w" path="res://Assets/walk_animation.png" id="5_djt6s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
-size = Vector2(51, 125)
+size = Vector2(38, 127)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c5mru"]
 size = Vector2(60, 125)
@@ -115,7 +115,7 @@ visible = false
 texture = ExtResource("2_u4u6t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1831678227]
-position = Vector2(-17.5, -5.5)
+position = Vector2(-10, -6.5)
 shape = SubResource("RectangleShape2D_yoxnr")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=895523945]
@@ -151,4 +151,4 @@ position = Vector2(0, -26)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_yoxnr")
 animation = &"idle"
-frame_progress = 0.7485647
+frame_progress = 0.23407559
