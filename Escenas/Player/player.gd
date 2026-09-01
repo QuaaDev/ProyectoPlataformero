@@ -20,7 +20,7 @@ var administrador_mundo_node : administrador_mundo
 func _ready() -> void:
 	invulnerabilidad.wait_time = invulnerabilidad_al_daño
 	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
-	animated_sprite_2d.play("idle")#Activa la animacion
+	animated_sprite_2d.play("walk")#Activa la animacion
 func _physics_process(delta):
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		controlador_ataque.activar_ataque()

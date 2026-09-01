@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_u4u6t"]
 [ext_resource type="Script" uid="uid://kyhtyjhaefqw" path="res://Escenas/Player/ataque.gd" id="3_rs2dv"]
 [ext_resource type="Texture2D" uid="uid://dftrmutgvgn5s" path="res://Assets/prueba_frames_idle.png" id="4_kxdp4"]
+[ext_resource type="Texture2D" uid="uid://tjs7ihtcbj3w" path="res://Assets/walk_animation.png" id="5_djt6s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(51, 125)
@@ -27,6 +28,34 @@ region = Rect2(512, 0, 256, 336)
 atlas = ExtResource("4_kxdp4")
 region = Rect2(768, 0, 256, 336)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4q5l"]
+atlas = ExtResource("5_djt6s")
+region = Rect2(0, 0, 256, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3hjt"]
+atlas = ExtResource("5_djt6s")
+region = Rect2(256, 0, 256, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0023f"]
+atlas = ExtResource("5_djt6s")
+region = Rect2(512, 0, 256, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blf5c"]
+atlas = ExtResource("5_djt6s")
+region = Rect2(768, 0, 256, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0p8q8"]
+atlas = ExtResource("5_djt6s")
+region = Rect2(1024, 0, 256, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7eu0"]
+atlas = ExtResource("5_djt6s")
+region = Rect2(1280, 0, 256, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2q1ee"]
+atlas = ExtResource("5_djt6s")
+region = Rect2(1536, 0, 256, 336)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_yoxnr"]
 animations = [{
 "frames": [{
@@ -36,15 +65,41 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_djt6s")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_5geq2")
 }, {
-"duration": 3.0,
+"duration": 5.0,
 "texture": SubResource("AtlasTexture_cht7e")
 }],
 "loop": 2,
 "name": &"idle",
-"speed": 2.0
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4q5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3hjt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0023f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blf5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0p8q8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7eu0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2q1ee")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=595508960]
@@ -95,5 +150,5 @@ shape = SubResource("RectangleShape2D_c5mru")
 position = Vector2(0, -26)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_yoxnr")
-animation = &"idle"
-frame_progress = 0.62683797
+animation = &"walk"
+frame_progress = 0.9833678
