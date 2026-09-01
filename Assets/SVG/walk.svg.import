@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3obdahcbhpd0"
-path="res://.godot/imported/ConceptoPersonaje.svg-3dc952db0b1aad7c0f98e6b0e633de66.ctex"
+uid="uid://bs4eetyi85ta6"
+path="res://.godot/imported/walk.svg-10948f680fdb12ea432330172f1b4c7a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/ConceptoPersonaje.svg"
-dest_files=["res://.godot/imported/ConceptoPersonaje.svg-3dc952db0b1aad7c0f98e6b0e633de66.ctex"]
+source_file="res://Assets/SVG/walk.svg"
+dest_files=["res://.godot/imported/walk.svg-10948f680fdb12ea432330172f1b4c7a.ctex"]
 
 [params]
 

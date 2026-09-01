@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chhiu2r26pabv"
-path="res://.godot/imported/prueba_frames_idle.svg-544348631625abcfc1aaaf61c6c81f32.ctex"
+uid="uid://cy4hr57xb82fn"
+path="res://.godot/imported/walk_animation.svg-49f17bfddc5f935d3d43ad66b018dc3d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/prueba_frames_idle.svg"
-dest_files=["res://.godot/imported/prueba_frames_idle.svg-544348631625abcfc1aaaf61c6c81f32.ctex"]
+source_file="res://Assets/SVG/walk_animation.svg"
+dest_files=["res://.godot/imported/walk_animation.svg-49f17bfddc5f935d3d43ad66b018dc3d.ctex"]
 
 [params]
 
