@@ -43,10 +43,18 @@ func _physics_process(delta):
 		velocity.x = velocity.x * 2
 	
 	#----------Aplica animaciones----------------
-	if direction == 0 and animated_sprite_2d.animation != "idle":
-		animated_sprite_2d.play("idle")
-	elif  direction != 0 and animated_sprite_2d.animation != "walk":
-		animated_sprite_2d.play("walk")
+	if animated_sprite_2d.animation != "atack" or (animated_sprite_2d.animation == "atack" and animated_sprite_2d.frame_progress == 1.0):
+		if direction == 0 and animated_sprite_2d.animation != "idle":
+			animated_sprite_2d.play("idle")
+			animated_sprite_2d.offset = Vector2(0,0)
+		elif  direction != 0 and animated_sprite_2d.animation != "walk":
+			animated_sprite_2d.play("walk")
+			animated_sprite_2d.offset = Vector2(0,0)
+	else:
+		var comodin = 1
+		if animated_sprite_2d.flip_h:
+			comodin = -1
+		animated_sprite_2d.offset = Vector2(28 * comodin,0)
 	##offset atack 28 pixeles
 	#----------Aplica animaciones----------------
 	#-----------------Cambia la direccion a la que mira-----------------

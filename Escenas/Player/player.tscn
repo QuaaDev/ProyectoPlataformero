@@ -11,7 +11,7 @@
 size = Vector2(38, 127)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c5mru"]
-size = Vector2(60, 125)
+size = Vector2(102, 82)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ddh5s"]
 atlas = ExtResource("4_5geq2")
@@ -85,10 +85,10 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wngqx")
 }, {
-"duration": 4.0,
+"duration": 3.0,
 "texture": SubResource("AtlasTexture_enrnt")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"atack",
 "speed": 16.0
 }, {
@@ -158,16 +158,8 @@ shape = SubResource("RectangleShape2D_yoxnr")
 one_shot = true
 
 [node name="Ataque" type="Node2D" parent="." unique_id=894772285]
-visible = false
 position = Vector2(114, 0)
 script = ExtResource("3_rs2dv")
-
-[node name="Sprite2D" type="Sprite2D" parent="Ataque" unique_id=1335383256]
-modulate = Color(2.313, 2.313, 2.313, 1)
-rotation = 0.19547687
-scale = Vector2(0.1, 0.6)
-skew = -0.75398225
-texture = ExtResource("2_u4u6t")
 
 [node name="Area2D" type="Area2D" parent="Ataque" unique_id=1017357247]
 collision_layer = 0
@@ -175,7 +167,7 @@ collision_mask = 4
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ataque/Area2D" unique_id=28318201]
-position = Vector2(-5, -0.5)
+position = Vector2(-54, -22)
 shape = SubResource("RectangleShape2D_c5mru")
 
 [node name="CarpetAlteraciones" type="Node" parent="." unique_id=824751135]
@@ -185,4 +177,5 @@ position = Vector2(0, -26)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_yoxnr")
 animation = &"atack"
-frame_progress = 0.7814352
+frame = 3
+frame_progress = 1.0

@@ -15,7 +15,7 @@ texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
 0:0/1 = 1
-0:0/1/modulate = Color(0.047058824, 0, 0, 1)
+0:0/1/modulate = Color(1, 0.72156864, 0.73333335, 0.25882354)
 0:0/1/navigation_layer_0/polygon = SubResource("NavigationPolygon_xdwcf")
 
 [resource]

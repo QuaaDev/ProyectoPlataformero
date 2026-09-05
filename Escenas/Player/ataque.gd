@@ -11,17 +11,15 @@ func enemy_body_entered(body : Node2D):
 	body.recibir_daño(1)
 
 func activar_ataque() -> void:
-	self.visible = true
 	area_2d.monitoring = true
 	ataque_activado = true
 
 func desactivar_ataque() -> void:
-	self.visible = false
 	area_2d.monitoring = false
 	ataque_activado = false
 	contador_delta = 0
 func _process(delta: float) -> void:
 	if ataque_activado:#Si el ataque esta activado
 		contador_delta += delta#Empieza a contar el tiempo transcurrido
-		if contador_delta >= .3:#Si pasa mas de 0.3 segundos
+		if contador_delta >= .6:#Si pasa mas de 0.3 segundos
 			desactivar_ataque()#Desactiva el ataque
