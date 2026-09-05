@@ -24,6 +24,8 @@ func _ready() -> void:
 	animated_sprite_2d.play("idle")#Activa la animacion
 func _physics_process(delta):
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		if controlador_ataque.ataque_activado == false:
+			animated_sprite_2d.play("atack")
 		controlador_ataque.activar_ataque()
 	# Gravedad
 	if not is_on_floor():
@@ -45,26 +47,24 @@ func _physics_process(delta):
 		animated_sprite_2d.play("idle")
 	elif  direction != 0 and animated_sprite_2d.animation != "walk":
 		animated_sprite_2d.play("walk")
+	##offset atack 28 pixeles
 	#----------Aplica animaciones----------------
 	#-----------------Cambia la direccion a la que mira-----------------
 	if direction < 0:
 		#Flipea el sprite
+		controlador_ataque.position.x = -114
 		animated_sprite_2d.flip_h = true
 		if collision_shape.position.x < _position_x_collision_shape:
 			#Actualiza la posicion del collisionshape de forma progresiva
 			collision_shape.position.x += _velocidad_flip_collision_shape * delta
 	elif direction > 0:
 		#Flipea el sprite
+		controlador_ataque.position.x = 114
 		animated_sprite_2d.flip_h = false
 		if collision_shape.position.x > -_position_x_collision_shape:
 			#Actualiza la posicion del collisionshape de forma progresiva
 			collision_shape.position.x -= _velocidad_flip_collision_shape * delta
 	#-----------------Cambia la direccion a la que mira-----------------
-	#Controla la direccion del ataque segun donde se mueva
-	if direction < -.5:
-		controlador_ataque.position.x = -114
-	elif direction > .5:
-		controlador_ataque.position.x = 114
 	aplicar_alteraciones()
 	# Aplicar movimiento
 	move_and_slide()

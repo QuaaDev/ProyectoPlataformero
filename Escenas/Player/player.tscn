@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b618f5edktb2k" path="res://Escenas/Player/player.gd" id="1_eu8fj"]
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_u4u6t"]
 [ext_resource type="Script" uid="uid://kyhtyjhaefqw" path="res://Escenas/Player/ataque.gd" id="3_rs2dv"]
+[ext_resource type="Texture2D" uid="uid://7ds821kq2873" path="res://Assets/atack_animation.png" id="4_5geq2"]
 [ext_resource type="Texture2D" uid="uid://dftrmutgvgn5s" path="res://Assets/prueba_frames_idle.png" id="4_kxdp4"]
 [ext_resource type="Texture2D" uid="uid://tjs7ihtcbj3w" path="res://Assets/walk_animation.png" id="5_djt6s"]
 
@@ -11,6 +12,22 @@ size = Vector2(38, 127)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c5mru"]
 size = Vector2(60, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddh5s"]
+atlas = ExtResource("4_5geq2")
+region = Rect2(0, 0, 312, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28rwi"]
+atlas = ExtResource("4_5geq2")
+region = Rect2(312, 0, 312, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wngqx"]
+atlas = ExtResource("4_5geq2")
+region = Rect2(624, 0, 312, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enrnt"]
+atlas = ExtResource("4_5geq2")
+region = Rect2(936, 0, 312, 336)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kxdp4"]
 atlas = ExtResource("4_kxdp4")
@@ -59,6 +76,23 @@ region = Rect2(1536, 0, 256, 336)
 [sub_resource type="SpriteFrames" id="SpriteFrames_yoxnr"]
 animations = [{
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddh5s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_28rwi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wngqx")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_enrnt")
+}],
+"loop": 2,
+"name": &"atack",
+"speed": 16.0
+}, {
+"frames": [{
 "duration": 7.0,
 "texture": SubResource("AtlasTexture_kxdp4")
 }, {
@@ -99,7 +133,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 8.0
+"speed": 10.0
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=595508960]
@@ -150,5 +184,5 @@ shape = SubResource("RectangleShape2D_c5mru")
 position = Vector2(0, -26)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_yoxnr")
-animation = &"idle"
-frame_progress = 0.49070778
+animation = &"atack"
+frame_progress = 0.7814352
