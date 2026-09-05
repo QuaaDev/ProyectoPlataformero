@@ -11,10 +11,12 @@ func enemy_body_entered(body : Node2D):
 	body.recibir_daño(1)
 
 func activar_ataque() -> void:
+	self.visible = true
 	area_2d.monitoring = true
 	ataque_activado = true
 
 func desactivar_ataque() -> void:
+	self.visible = false
 	area_2d.monitoring = false
 	ataque_activado = false
 	contador_delta = 0

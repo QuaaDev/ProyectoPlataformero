@@ -25,6 +25,7 @@ func _ready() -> void:
 func _physics_process(delta):
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		if controlador_ataque.ataque_activado == false:
+			#Si ya se activo el ataque, evita volver a activar la animacion
 			animated_sprite_2d.play("atack")
 		controlador_ataque.activar_ataque()
 	# Gravedad
@@ -44,13 +45,17 @@ func _physics_process(delta):
 	
 	#----------Aplica animaciones----------------
 	if animated_sprite_2d.animation != "atack" or (animated_sprite_2d.animation == "atack" and animated_sprite_2d.frame_progress == 1.0):
+	#(Si NO se corre la animacion ataque) O (Se corre la animacion ataque Y ya termino de reproducirse)
 		if direction == 0 and animated_sprite_2d.animation != "idle":
+			#Si no se mueve Y no se corre idle
 			animated_sprite_2d.play("idle")
 			animated_sprite_2d.offset = Vector2(0,0)
 		elif  direction != 0 and animated_sprite_2d.animation != "walk":
+			#Si se mueve Y no se corre walk
 			animated_sprite_2d.play("walk")
 			animated_sprite_2d.offset = Vector2(0,0)
 	else:
+	#Si se corre la animacion ataque, actualiza su offset en cada frame para mantenerlo sincronizado
 		var comodin = 1
 		if animated_sprite_2d.flip_h:
 			comodin = -1
@@ -59,15 +64,13 @@ func _physics_process(delta):
 	#----------Aplica animaciones----------------
 	#-----------------Cambia la direccion a la que mira-----------------
 	if direction < 0:
-		#Flipea el sprite
-		controlador_ataque.position.x = -114
-		animated_sprite_2d.flip_h = true
+		controlador_ataque.scale.x = -1#Controla la direccion del ataque
+		animated_sprite_2d.flip_h = true#Flipea el sprite
 		if collision_shape.position.x < _position_x_collision_shape:
 			#Actualiza la posicion del collisionshape de forma progresiva
 			collision_shape.position.x += _velocidad_flip_collision_shape * delta
 	elif direction > 0:
-		#Flipea el sprite
-		controlador_ataque.position.x = 114
+		controlador_ataque.scale.x = 1
 		animated_sprite_2d.flip_h = false
 		if collision_shape.position.x > -_position_x_collision_shape:
 			#Actualiza la posicion del collisionshape de forma progresiva
