@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dvj44ykfu51xe"]
+
+[ext_resource type="Script" uid="uid://da5jcigujnf17" path="res://Escenas/Enemigos/Habilidades/Constructor/scripts/procesar_habilidades.gd" id="1_1lvbl"]
+
+[node name="procesar_habilidades" type="Node" unique_id=1247779380]
+script = ExtResource("1_1lvbl")
