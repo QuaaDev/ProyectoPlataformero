@@ -17,6 +17,23 @@ vida_maxima = 30
 [node name="procesar_habilidades" parent="." unique_id=1247779380 instance=ExtResource("2_klxu1")]
 script_a_correr = "uid://d0ofwudnhdult"
 
+[node name="HabilidadesCarpet" type="Node" parent="procesar_habilidades" unique_id=722322903]
+
+[node name="proyectil_pegajoso" type="Node" parent="procesar_habilidades/HabilidadesCarpet" unique_id=1920750817]
+script = ExtResource("3_neqdc")
+escena_a_invocar = "uid://hjw3u5ty15qt"
+enfriamiento_habilidad = 10.0
+enfriamiento_casteo_habilidad = 1.0
+tiempo_maximo_encadenar = 1.0
+metadata/_custom_type_script = "uid://qpeb4k2axhce"
+
+[node name="habilidad_explosion" type="Node" parent="procesar_habilidades/HabilidadesCarpet" unique_id=458856249]
+script = ExtResource("3_neqdc")
+escena_a_invocar = "uid://bjh5eqdbf0th8"
+enfriamiento_habilidad = 15.0
+enfriamiento_casteo_habilidad = 3.0
+metadata/_custom_type_script = "uid://qpeb4k2axhce"
+
 [node name="timer_movimiento" type="Timer" parent="." unique_id=1473802893]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=346316890]
@@ -32,20 +49,3 @@ path_max_distance = 128.0
 
 [node name="Timer" type="Timer" parent="." unique_id=657664768]
 wait_time = 0.2
-
-[node name="HabilidadesCarpet" type="Node" parent="." unique_id=722322903]
-
-[node name="proyectil_pegajoso" type="Node" parent="HabilidadesCarpet" unique_id=1920750817]
-script = ExtResource("3_neqdc")
-escena_a_invocar = "uid://hjw3u5ty15qt"
-enfriamiento_habilidad = 10.0
-enfriamiento_casteo_habilidad = 1.0
-tiempo_maximo_encadenar = 1.0
-metadata/_custom_type_script = "uid://qpeb4k2axhce"
-
-[node name="habilidad_explosion" type="Node" parent="HabilidadesCarpet" unique_id=458856249]
-script = ExtResource("3_neqdc")
-escena_a_invocar = "uid://bjh5eqdbf0th8"
-enfriamiento_habilidad = 15.0
-enfriamiento_casteo_habilidad = 3.0
-metadata/_custom_type_script = "uid://qpeb4k2axhce"

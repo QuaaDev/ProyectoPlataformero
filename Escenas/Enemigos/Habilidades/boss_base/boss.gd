@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name base_enemy
 var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")##Gravedad
 const SPEED := 200##Velocidad
+@onready var procesar_habilidades: procesador_habilidades = $procesar_habilidades
 #----------Movimiento-------------
 var player_objetivo : Player##Objetivo player
 @onready var agent: NavigationAgent2D = $NavigationAgent2D##Agente de navegacion
@@ -9,22 +10,6 @@ var player_objetivo : Player##Objetivo player
 @onready var timer_movimiento: Timer = $timer_movimiento##Timer que controla el movimiento del bicho
 var se_puede_mover := true##Controla cuando se puede mover el boneco
 #----------Movimiento-------------
-#-----------Habilidades-------------------
-var casteando_habilidad := false
-var cd_casteo_habilidad_maximo : float##El tiempo que le toma al personaje canalizar algo
-var cd_casteo_habilidad_actual : float ##Actua como un contador
-#-------proj pegajoso----------
-@onready var proyectil_pegajoso: habilidad_base = $HabilidadesCarpet/proyectil_pegajoso
-#-------proj pegajoso----------
-#-------explosion--------------
-@onready var habilidad_explosion: habilidad_base = $HabilidadesCarpet/habilidad_explosion
-var animacion_explosion : float = 0
-var correr_animacion_explosion := false
-var parpadeo_blanco := true
-var color_original := Color(0.0, 1.0, 0.0)
-#-------explosion--------------
- 
-#-----------------Habilidades------------------------
 @export var vida_maxima : int##Vida maxima del boss
 var vida_actual : int##Vida actual del boss
 var vida_boss_hud : ProgressBar##Referencia al progress bar
@@ -44,24 +29,7 @@ func _ready() -> void:
 	timer.timeout.connect(timeout)#Conecta el timer
 	timer.start()#Lo empieza
 	timer_movimiento.timeout.connect(mov_timeout)
-func _process(delta: float) -> void:
-	if correr_animacion_explosion:
-		animacion_explosion += delta
-		if animacion_explosion < 3.0:
-			if parpadeo_blanco:#Si hay que aumentar alfa
-				self.modulate += Color(0.0, 0.05, 0.0, 0.0)#Aumenta alfa
-				if self.modulate.g >= 1.0:#Si llega el limite, deja de aumentarlo
-					parpadeo_blanco = false
-			else:
-				self.modulate -= Color(0.0, 0.05, 0.0, 0.0)#Disminuye alfa
-				if self.modulate.g <= 0:#Si llega al limite, deja de disminuirlo
-					parpadeo_blanco = true
-		else:
-			correr_animacion_explosion = false
-			animacion_explosion = 0
-			self.modulate = color_original
 func _physics_process(delta):
-	procesar_habilidades(delta)
 	if se_puede_mover:#Si se puede mover
 		#print("Memuevo")
 		if agent.is_target_reached():#Si se alcanzo el objetivo
@@ -79,52 +47,6 @@ func _physics_process(delta):
 		velocity.x = velocity.x/1.2
 	# Aplicar movimiento
 	move_and_slide()
-
-func procesar_habilidades(delta : float) -> void: ##Procesa todas las tareas relacionadas a habilidades
-	if casteando_habilidad:#Avanza el contador
-		cd_casteo_habilidad_actual += delta
-	if cd_casteo_habilidad_actual > cd_casteo_habilidad_maximo:
-	#Si el contador llego al maximo, termina de castear y libera al personaje
-		casteando_habilidad = false
-		se_puede_mover = true
-		print("Termino casteo de habilidad, tiempo pasado: ",cd_casteo_habilidad_actual)
-		cd_casteo_habilidad_maximo = 0
-		cd_casteo_habilidad_actual = 0
-	if !casteando_habilidad:#Si no esta casteando ninguna habilidad
-		if !(proyectil_pegajoso.get_habilidad_en_enfriamiento()):
-			#Verifica si paso el tiempo necesario para volver a usar la habilidad
-			var player_position_x = player_objetivo.global_position.x
-			if abs(self.global_position.x - player_position_x)<200:#Mide la distancia entre self y player
-				print("Casteo habilidad!!")
-				spawnear_proyectil_pegajoso(Vector2(400,-750))
-				spawnear_proyectil_pegajoso(Vector2(150,-750))
-				spawnear_proyectil_pegajoso(Vector2(-150,-750))
-				spawnear_proyectil_pegajoso(Vector2(-400,-750))
-				proyectil_pegajoso.lanzar_habilidad()
-				castear_habilidad(proyectil_pegajoso)
-		if !(habilidad_explosion.get_habilidad_en_enfriamiento()) and proyectil_pegajoso.get_se_puede_encadenar_habilidad():
-			print("Casteo explosion!!!")
-			var cargar_escena = load(habilidad_explosion.escena_a_invocar)
-			var nueva_explosion = cargar_escena.instantiate()
-			nueva_explosion.global_position = self.global_position
-			get_parent().add_child(nueva_explosion)
-			habilidad_explosion.lanzar_habilidad()
-			castear_habilidad(habilidad_explosion)
-			correr_animacion_explosion = true
-			self.modulate = Color(1.0, 1.0, 0.678, 1.0)
-
-func castear_habilidad(habilidad : habilidad_base) -> void:##Actualiza los parametros relacionados a castear una habilidad
-	se_puede_mover = false#No permite que se mueva
-	casteando_habilidad = true#Activa el casteo de habilidad
-	cd_casteo_habilidad_maximo = habilidad.enfriamiento_casteo_habilidad#Obtiene el cd de casteo de la habilidad
-	cd_casteo_habilidad_actual = 0.0#Reinicia el contador
-
-func spawnear_proyectil_pegajoso(impulso : Vector2) -> void:
-	var cargar_escena = load(proyectil_pegajoso.escena_a_invocar)
-	var nuevo_proyectil : proyectil_pegajoso_class = cargar_escena.instantiate()#instancia la hab
-	nuevo_proyectil.global_position = self.global_position#Lo coloca en la posicion
-	get_parent().add_child(nuevo_proyectil)#Lo agrega al scene tree
-	nuevo_proyectil.apply_impulse(impulso)#Le aplica impulso
 	
 func recibir_daño(cantidad : int):
 	vida_actual -= cantidad#Pierde vida
@@ -136,7 +58,7 @@ func timeout():
 	agent.target_position = player_objetivo.global_position
 	timer.start()
 func mov_timeout():
-	if !casteando_habilidad:#Si hay una habilidad casteandose no resetea el movimiento,
+	if !procesar_habilidades.casteando_habilidad:#Si hay una habilidad casteandose no resetea el movimiento,
 		#Le delega el trabajo al cast de la habilidad
 		se_puede_mover = true
 func search_world_administrator() -> administrador_mundo:
