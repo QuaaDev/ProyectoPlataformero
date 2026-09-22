@@ -3,7 +3,7 @@
 [ext_resource type="TileSet" uid="uid://dy2qket1hmuhd" path="res://Escenas/Niveles/new_tile_set.tres" id="1_x1cut"]
 [ext_resource type="PackedScene" uid="uid://t5iaoljw3l74" path="res://Escenas/Niveles/spawn_point/administrador_spawn_point.tscn" id="2_f32mv"]
 [ext_resource type="PackedScene" uid="uid://bvuwtfj5x2uq" path="res://Escenas/Niveles/spawn_point/spawn_point.tscn" id="3_gdly5"]
-[ext_resource type="PackedScene" uid="uid://cytcynmpfi1it" path="res://Escenas/Enemigos/boss.tscn" id="4_gdly5"]
+[ext_resource type="PackedScene" uid="uid://cytcynmpfi1it" path="res://Escenas/Enemigos/Habilidades/boss_base/boss.tscn" id="4_gdly5"]
 [ext_resource type="PackedScene" uid="uid://bfqh8kjvxjai6" path="res://Escenas/Niveles/Elementos del escenario/area_activacion_boss.tscn" id="5_cix83"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://hjw3u5ty15qt"]
 
-[ext_resource type="Script" uid="uid://ctbrpfv3fx1d4" path="res://Escenas/Enemigos/Habilidades/proj_pegajoso/habilidad_proyectil_pegajoso.gd" id="1_xkqod"]
+[ext_resource type="Script" uid="uid://ctbrpfv3fx1d4" path="res://Escenas/Enemigos/Habilidades/boss_base/proj_pegajoso/habilidad_proyectil_pegajoso.gd" id="1_xkqod"]
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_n0uph"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c5mru"]
