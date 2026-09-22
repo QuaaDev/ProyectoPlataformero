@@ -11,10 +11,7 @@ var parpadeo_blanco := true
 var color_original := Color(0.0, 1.0, 0.0)
 #-------explosion--------------
 #---------Recursos Habilidades------------------
-func _ready() -> void:
-	print("wazaa")
-
-func _process(delta: float) -> void:
+func _process(delta: float) -> void:##Animacion para una habilidad
 	if correr_animacion_explosion:
 		animacion_explosion += delta
 		if animacion_explosion < 3.0:

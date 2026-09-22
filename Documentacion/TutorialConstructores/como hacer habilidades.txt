@@ -1,0 +1,19 @@
+Orden del scenee tree:
+
+Boss:
+	Procesar_Habilidades:
+		HabilidadesCarpet:
+			Aca se almacenan las habilidades disponibles.
+		ScriptHabilidades(RunTime)
+
+A la hora de hacer una habilidad, al boss hay que agregarle la escena "procesador_habilidades".
+Luego se le agrega un Node con el nombre "HabilidadesCarpet".
+A ese nodo, se le agrega un nodo de la clase "habilidad_base" y se rellena los exports con la informacion deseada
+Con esto, ya queda preparado el SceneTree. Ahora hay que configurar el script personalizado que controla
+el comportamiento de las habilidades.
+
+Al nodo "procesador_habilidades" a su export hay que adjuntarle el UID del script que controla el comportamiento
+de las habilidades.
+
+Para encadenar habilidades, eso se hace en el ScriptHabilidades(RunTime) con condicionales y booleanos que 
+ofrece "habilidad_base".

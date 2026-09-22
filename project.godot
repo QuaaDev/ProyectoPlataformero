@@ -24,6 +24,7 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://Assets/SVG/": "red",
+"res://Documentacion/": "teal",
 "res://Escenas/HUD/": "green",
 "res://Escenas/Niveles/Elementos del escenario/": "orange",
 "res://Escenas/Niveles/spawn_point/": "pink"

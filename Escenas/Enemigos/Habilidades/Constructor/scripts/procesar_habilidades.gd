@@ -1,8 +1,8 @@
 extends Node
 class_name procesador_habilidades##Contiene el script personalizado que lanza habilidades y sus dependencias
 
-@export var script_a_correr : String
-var contenedor_script_habilidades : Node
+@export var script_a_correr : String##Almacena el script personalizado
+var contenedor_script_habilidades : Node##Contiene al nodo con el script personalizado
 
 var casteando_habilidad := false
 var cd_casteo_habilidad_maximo : float##El tiempo que le toma al personaje canalizar algo
