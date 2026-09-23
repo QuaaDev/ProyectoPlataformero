@@ -1,9 +1,10 @@
 extends CharacterBody2D
 class_name base_enemy
-var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")##Gravedad
 const SPEED := 200##Velocidad
 @onready var procesar_habilidades: procesador_habilidades = $procesar_habilidades
 #----------Movimiento-------------
+@export var script_movimiento : String##Almacena el UID del script que se encarga del movimiento
+var nodo_movimiento : Node ##Almacena el nodo del movimiento
 var player_objetivo : Player##Objetivo player
 @onready var agent: NavigationAgent2D = $NavigationAgent2D##Agente de navegacion
 @onready var timer: Timer = $Timer##Timer de navegacion
@@ -14,6 +15,10 @@ var se_puede_mover := true##Controla cuando se puede mover el boneco
 var vida_actual : int##Vida actual del boss
 var vida_boss_hud : ProgressBar##Referencia al progress bar
 func _ready() -> void:
+	nodo_movimiento = Node.new()#Crea el nuevo nodo
+	nodo_movimiento.set_script(load(script_movimiento))#Le agrega el script
+	nodo_movimiento.name = "nodo_movimiento"
+	self.add_child(nodo_movimiento)
 	self.process_mode = Node.PROCESS_MODE_DISABLED#Espera a la señal para activar al boss
 	vida_actual = vida_maxima#Define su vida actual
 	var administrador_mundo_node = search_world_administrator()#Obtiene a administrador
@@ -28,23 +33,16 @@ func _ready() -> void:
 	agent.target_position = player_objetivo.global_position#Establece el objetivo del nav
 	timer.timeout.connect(timeout)#Conecta el timer
 	timer.start()#Lo empieza
-	timer_movimiento.timeout.connect(mov_timeout)
 func _physics_process(delta):
+	var dir : Vector2
+	#------Se encarga de actualizar el navigation y el dir--------
 	if se_puede_mover:#Si se puede mover
-		#print("Memuevo")
 		if agent.is_target_reached():#Si se alcanzo el objetivo
 			pass
 		else:#Si no
-			var dir := to_local(agent.get_next_path_position()).normalized()#Obtiene la direccion al proximo nodo
-			#print(dir)
-			velocity.x = dir.x*SPEED#Aplica velocidad horizontal hacia el objetivo
-			velocity.y = -500#Da un micro salto
-			se_puede_mover = false#Resetea el booleano
-			timer_movimiento.start()#Empieza el contador
-	if not is_on_floor():#Si no esta en el piso aplica gravedad
-		velocity.y += gravedad * delta
-	else:#Si esta en el piso friccion
-		velocity.x = velocity.x/1.2
+			dir = to_local(agent.get_next_path_position()).normalized()#Obtiene la direccion al proximo nodo
+	#------Se encarga de actualizar el navigation y el dir--------
+	self.velocity = nodo_movimiento.aplicar_fuerzas_movimiento(dir, SPEED,delta,velocity)
 	# Aplicar movimiento
 	move_and_slide()
 	
@@ -57,10 +55,7 @@ func recibir_daño(cantidad : int):
 func timeout():
 	agent.target_position = player_objetivo.global_position
 	timer.start()
-func mov_timeout():
-	if !procesar_habilidades.casteando_habilidad:#Si hay una habilidad casteandose no resetea el movimiento,
-		#Le delega el trabajo al cast de la habilidad
-		se_puede_mover = true
+
 func search_world_administrator() -> administrador_mundo:
 	#Busca al nodo administrador mundo
 	var current_parent = self.get_parent()

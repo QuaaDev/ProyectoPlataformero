@@ -12,6 +12,7 @@ size = Vector2(256, 256)
 modulate = Color(0, 1, 0, 1)
 collision_layer = 4
 script = ExtResource("1_drwuk")
+script_movimiento = "uid://c0vlfg661qo6m"
 vida_maxima = 30
 
 [node name="procesar_habilidades" parent="." unique_id=1247779380 instance=ExtResource("2_klxu1")]
