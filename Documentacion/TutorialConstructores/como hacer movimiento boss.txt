@@ -1,0 +1,7 @@
+Hay que hacer un script con la siguiente funcion incorporada: 
+func aplicar_fuerzas_movimiento(dir : Vector2, SPEED : float, delta : float, velocity : Vector2) -> Vector2:
+
+Luego dentro de esa funcion se pone el codigo que uno quiera con la informacion de la que se dispone.
+Boss llamara a esa funcion en cada frame para correr el codigo.
+
+Luego en la variable export de script movimiento, se adjunta el UID del script movimiento q se desee

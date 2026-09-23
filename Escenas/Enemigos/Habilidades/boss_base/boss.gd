@@ -42,6 +42,7 @@ func _physics_process(delta):
 		else:#Si no
 			dir = to_local(agent.get_next_path_position()).normalized()#Obtiene la direccion al proximo nodo
 	#------Se encarga de actualizar el navigation y el dir--------
+	#Obtiene la fuerza final de movimiento
 	self.velocity = nodo_movimiento.aplicar_fuerzas_movimiento(dir, SPEED,delta,velocity)
 	# Aplicar movimiento
 	move_and_slide()
