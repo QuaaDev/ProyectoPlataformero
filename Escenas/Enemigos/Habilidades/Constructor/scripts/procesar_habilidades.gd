@@ -7,14 +7,20 @@ var contenedor_script_habilidades : Node##Contiene al nodo con el script persona
 var casteando_habilidad := false
 var cd_casteo_habilidad_maximo : float##El tiempo que le toma al personaje canalizar algo
 var cd_casteo_habilidad_actual : float ##Actua como un contador
-
+var procesar_habilidades : bool = false##Actua como un interruptor para activar o desactivar
 
 func _ready() -> void:
 	contenedor_script_habilidades = Node.new()#Crea el nodo contenedor
 	contenedor_script_habilidades.set_script(load(script_a_correr))#Le adjunta el script
-	contenedor_script_habilidades.nodo_boss = self.get_parent()#Le deja una referencia a boss
+	if "nodo_boss" in contenedor_script_habilidades:
+		contenedor_script_habilidades.nodo_boss = self.get_parent()#Le deja una referencia a boss
+	else:
+		push_error("Script no tiene propiedad nodo_boss")
 	self.add_child(contenedor_script_habilidades)#Lo agrega como hijo
-
+	if contenedor_script_habilidades.has_method("procesar_habilidades"):
+		procesar_habilidades = true
+	else:
+		push_error("No se encontro el metodo procesar habilidades")
 func _process(delta: float) -> void:
 	if casteando_habilidad:#Avanza el contador
 		cd_casteo_habilidad_actual += delta
@@ -25,7 +31,7 @@ func _process(delta: float) -> void:
 		print("Termino casteo de habilidad, tiempo pasado: ",cd_casteo_habilidad_actual)
 		cd_casteo_habilidad_maximo = 0
 		cd_casteo_habilidad_actual = 0
-	if !casteando_habilidad:#Si no esta casteando ninguna habilidad
+	if !casteando_habilidad and procesar_habilidades:#Si no esta casteando ninguna habilidad
 		contenedor_script_habilidades.procesar_habilidades()#Corre el script con las habilidades
 
 func castear_habilidad(habilidad : habilidad_base) -> void:##Actualiza los parametros relacionados a castear una habilidad

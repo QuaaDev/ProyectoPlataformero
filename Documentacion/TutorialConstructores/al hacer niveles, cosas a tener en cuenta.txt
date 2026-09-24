@@ -1,0 +1,1 @@
+Para que un boss se active, hay que poner el nodo "area_activacion_boss"

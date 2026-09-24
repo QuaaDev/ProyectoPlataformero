@@ -8,7 +8,6 @@ var nodo_movimiento : Node ##Almacena el nodo del movimiento
 var player_objetivo : Player##Objetivo player
 @onready var agent: NavigationAgent2D = $NavigationAgent2D##Agente de navegacion
 @onready var timer: Timer = $Timer##Timer de navegacion
-@onready var timer_movimiento: Timer = $timer_movimiento##Timer que controla el movimiento del bicho
 var se_puede_mover := true##Controla cuando se puede mover el boneco
 #----------Movimiento-------------
 @export var vida_maxima : int##Vida maxima del boss

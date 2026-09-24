@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bwm7c1bjpfqms"]
+
+[ext_resource type="Script" uid="uid://cng5uwcwx4r6u" path="res://Escenas/Enemigos/Habilidades/boss_base/boss.gd" id="1_3qrr1"]
+[ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_vt7dj"]
+[ext_resource type="PackedScene" uid="uid://dvj44ykfu51xe" path="res://Escenas/Enemigos/Habilidades/Constructor/procesar_habilidades.tscn" id="3_5sl46"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
+size = Vector2(62, 126)
+
+[node name="boss_parrys" type="CharacterBody2D" unique_id=1223360278]
+collision_layer = 4
+script = ExtResource("1_3qrr1")
+script_movimiento = "uid://co8bnrhpmtwyb"
+vida_maxima = 20
+metadata/_custom_type_script = "uid://cng5uwcwx4r6u"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=68304353]
+path_max_distance = 128.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1951250387]
+wait_time = 0.2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1771361378]
+scale = Vector2(0.5, 1)
+texture = ExtResource("2_vt7dj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=770754227]
+shape = SubResource("RectangleShape2D_yoxnr")
+
+[node name="procesar_habilidades" parent="." unique_id=1247779380 instance=ExtResource("3_5sl46")]
+
+[node name="HabilidadesCarpet" type="Node" parent="procesar_habilidades" unique_id=220410047]
