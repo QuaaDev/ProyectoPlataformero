@@ -3,17 +3,35 @@ var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")##Graved
 var timer_movimiento : Timer
 var nodo_boss : base_enemy
 var player : Player
-var distancia_minima_pelea : float = 200.0##Distancia hasta la cual se acercara el personaje
+var distancia_minima_pelea : float = 250.0##Distancia hasta la cual se acercara el personaje
 var seguir_acercandose : bool##Controla si el boss se acercara o alejara del player
 var player_a_la_derecha : bool##Controla hacia que direccion esta el player
+var ray_cast_derecho : RayCast2D
+var ray_cast_izquierdo : RayCast2D
 func _ready() -> void:
 	nodo_boss = get_parent()#Referencia al jefazo
 	await nodo_boss.ready
 	player = nodo_boss.player_objetivo
+	ray_cast_derecho = nodo_boss.get_node("RayCastDerecho")
+	ray_cast_izquierdo = nodo_boss.get_node("RayCastIzquierdo")
 
 func aplicar_fuerzas_movimiento(dir : Vector2, SPEED : float, delta : float, velocity : Vector2) -> Vector2:
 	#print(abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)))
 	donde_se_encuentra_player(dir)
+	if ray_cast_derecho.is_colliding() and nodo_boss.se_puede_mover:
+		#Si termina contra la pared, realiza un salto para reposicionarse
+		nodo_boss.se_puede_mover = false
+		velocity.y += -600
+		velocity.x += -1000
+		print("Ray cast derecho chocando!!")
+	elif ray_cast_izquierdo.is_colliding() and nodo_boss.se_puede_mover:
+		#Si termina contra la pared, realiza un salto para reposicionarse
+		nodo_boss.se_puede_mover = false
+		velocity.y += -600
+		velocity.x += 1000
+		print("Ray cast izquierdo chocando!!")
+	if !(nodo_boss.se_puede_mover) and nodo_boss.is_on_floor():
+		nodo_boss.se_puede_mover = true
 	if abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)) > (distancia_minima_pelea * 1):
 	#Consigue la distancia entre el player y el boss. Buscara mantener la distancia definida por "distanciaminimapelea"
 		seguir_acercandose = true

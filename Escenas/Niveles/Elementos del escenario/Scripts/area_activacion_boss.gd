@@ -11,6 +11,7 @@ func player_body_entered(body : Node2D) -> void:
 	if body is Player:
 		print("Player entro")
 		administrador_mundo_node.emit_signal("player_entro_zona_boss")
+		self.queue_free()
 
 func search_world_administrator() -> administrador_mundo:
 	#Busca al nodo administrador mundo

@@ -30,3 +30,9 @@ shape = SubResource("RectangleShape2D_yoxnr")
 [node name="procesar_habilidades" parent="." unique_id=1247779380 instance=ExtResource("3_5sl46")]
 
 [node name="HabilidadesCarpet" type="Node" parent="procesar_habilidades" unique_id=220410047]
+
+[node name="RayCastDerecho" type="RayCast2D" parent="." unique_id=2088339012]
+target_position = Vector2(52, 0)
+
+[node name="RayCastIzquierdo" type="RayCast2D" parent="." unique_id=1537938336]
+target_position = Vector2(-50, 0)

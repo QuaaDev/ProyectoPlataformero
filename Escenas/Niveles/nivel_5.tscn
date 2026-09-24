@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bfqh8kjvxjai6" path="res://Escenas/Niveles/Elementos del escenario/area_activacion_boss.tscn" id="2_4pngv"]
 [ext_resource type="PackedScene" uid="uid://t5iaoljw3l74" path="res://Escenas/Niveles/spawn_point/administrador_spawn_point.tscn" id="2_oj3ch"]
 [ext_resource type="PackedScene" uid="uid://bvuwtfj5x2uq" path="res://Escenas/Niveles/spawn_point/spawn_point.tscn" id="3_4pngv"]
+[ext_resource type="Script" uid="uid://cqo3110g8c1fx" path="res://Escenas/Niveles/Elementos del escenario/Scripts/EventosEspecialesActivacionBoss/evento_especial_boss_parrys.gd" id="3_43ex4"]
 [ext_resource type="PackedScene" uid="uid://bwm7c1bjpfqms" path="res://Escenas/Enemigos/Habilidades/boss_parrys/boss_parrys.tscn" id="4_oj3ch"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
@@ -18,6 +19,9 @@ tile_set = ExtResource("1_lymut")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="area_activacion_boss" unique_id=2109969096]
 position = Vector2(894, -321)
 shape = SubResource("RectangleShape2D_yoxnr")
+
+[node name="EventoEspecial" type="Node" parent="area_activacion_boss" unique_id=321274307]
+script = ExtResource("3_43ex4")
 
 [node name="boss_parrys" parent="." unique_id=1223360278 instance=ExtResource("4_oj3ch")]
 position = Vector2(2241, -70)
