@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dhiujpgr77sb0"]
+
+[ext_resource type="Script" uid="uid://cyh83eg8knpdk" path="res://Escenas/Enemigos/Habilidades/boss_parrys/AtaquesBasicos/ataque_basico.gd" id="1_jn1rx"]
+[ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_hld28"]
+[ext_resource type="Script" uid="uid://bf3vvk71e8u3m" path="res://Escenas/Niveles/Elementos del escenario/Scripts/hurt_box.gd" id="3_fqhd4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
+size = Vector2(20, 102)
+
+[node name="AtaqueBasico" type="Node2D" unique_id=164143484]
+script = ExtResource("1_jn1rx")
+delay_lanzamiento = 1.0
+velocidad_proyectil = 600.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1151488607]
+modulate = Color(3.7045925, 3.7045925, 3.7045925, 1)
+scale = Vector2(0.2, 0.8)
+texture = ExtResource("2_hld28")
+
+[node name="Hurt_Box" type="Area2D" parent="." unique_id=629939852]
+collision_layer = 2
+collision_mask = 16
+script = ExtResource("3_fqhd4")
+"cantidad_daño" = 1
+metadata/_custom_type_script = "uid://bf3vvk71e8u3m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt_Box" unique_id=1456811852]
+shape = SubResource("RectangleShape2D_yoxnr")
