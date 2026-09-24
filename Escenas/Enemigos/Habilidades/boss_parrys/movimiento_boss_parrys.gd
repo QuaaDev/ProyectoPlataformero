@@ -14,16 +14,10 @@ func _ready() -> void:
 func aplicar_fuerzas_movimiento(dir : Vector2, SPEED : float, delta : float, velocity : Vector2) -> Vector2:
 	#print(abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)))
 	donde_se_encuentra_player(dir)
-	if player_a_la_derecha:
-		if abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)) > (distancia_minima_pelea * 1):
-			seguir_acercandose = true
-		else:
-			seguir_acercandose = false
+	if abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)) > (distancia_minima_pelea * 1):
+		seguir_acercandose = true
 	else:
-		if abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)) > (distancia_minima_pelea * 1):
-			seguir_acercandose = true
-		else:
-			seguir_acercandose = false
+		seguir_acercandose = false
 	
 	
 	if seguir_acercandose:
