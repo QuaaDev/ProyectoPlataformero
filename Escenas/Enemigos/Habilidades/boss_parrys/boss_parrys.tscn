@@ -36,24 +36,24 @@ script_a_correr = "uid://ej10mjk2668t"
 [node name="PrimerAtaque" type="Node" parent="procesar_habilidades/HabilidadesCarpet" unique_id=1045705351]
 script = ExtResource("4_436m8")
 escena_a_invocar = "uid://dhiujpgr77sb0"
-enfriamiento_habilidad = 10.0
-enfriamiento_casteo_habilidad = 0.5
+enfriamiento_habilidad = 6.5
+enfriamiento_casteo_habilidad = 0.6
 tiempo_maximo_encadenar = 1.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
 [node name="SegundoAtaque" type="Node" parent="procesar_habilidades/HabilidadesCarpet" unique_id=129824638]
 script = ExtResource("4_436m8")
 escena_a_invocar = "uid://dhiujpgr77sb0"
-enfriamiento_habilidad = 5.0
-enfriamiento_casteo_habilidad = 0.5
+enfriamiento_habilidad = 3.0
+enfriamiento_casteo_habilidad = 0.6
 tiempo_maximo_encadenar = 2.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
 [node name="TercerAtaque" type="Node" parent="procesar_habilidades/HabilidadesCarpet" unique_id=1781663953]
 script = ExtResource("4_436m8")
 escena_a_invocar = "uid://dhiujpgr77sb0"
-enfriamiento_habilidad = 5.0
-enfriamiento_casteo_habilidad = 0.5
+enfriamiento_habilidad = 3.0
+enfriamiento_casteo_habilidad = 0.6
 tiempo_maximo_encadenar = 2.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 

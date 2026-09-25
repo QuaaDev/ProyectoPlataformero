@@ -10,8 +10,8 @@ size = Vector2(20, 102)
 [node name="AtaqueBasico" type="Node2D" unique_id=57338530]
 script = ExtResource("1_jn1rx")
 delay_lanzamiento = 0.4
-velocidad_proyectil = 1200.0
-cuando_hacer_free = 0.6
+velocidad_proyectil = 1000.0
+cuando_hacer_free = 0.7
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1151488607]
 modulate = Color(3.7045925, 3.7045925, 3.7045925, 1)

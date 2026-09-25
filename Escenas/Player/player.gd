@@ -14,15 +14,19 @@ var _parry : bool = false ##Controla si esta o no activo el parry
 @export var duracion_parry : float##Duracion de invulnerabilidad del parry
 var contador_duracion_parry : float = 0 ##Contador
 var contador_cd_parry : float = 0##Contador
+@export var duracion_max_anim_parry : float##Controla durante cuanto tiempo se muestra el sprite
+var contador_duracion_max_anim_parry : float = 0#Contador
 var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")
 var administrador_mundo_node : administrador_mundo
 @onready var controlador_ataque: ataque_class = $Ataque
 @onready var carpet_alteraciones: Node = $CarpetAlteraciones##Carpeta que almacena debuffs/buffs
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var contenedor_sprites_parry: Node2D = $ContenedorSpritesParry
 var _velocidad_flip_collision_shape : float = 100##Controla la transicion del collisionshape cuando el sprite se le aplica flip_h
 var _position_x_collision_shape : float##Controla a donde se va a reposicionar el collisionshape
 func _ready() -> void:
+	contenedor_sprites_parry.visible = false
 	_position_x_collision_shape = -collision_shape.position.x
 	invulnerabilidad.wait_time = invulnerabilidad_al_daño
 	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
@@ -70,12 +74,16 @@ func _physics_process(delta):
 	#----------Aplica animaciones----------------
 	#-----------------Cambia la direccion a la que mira-----------------
 	if direction < 0:
+		if !contenedor_sprites_parry.visible:
+			contenedor_sprites_parry.scale.x = -1
 		controlador_ataque.scale.x = -1#Controla la direccion del ataque
 		animated_sprite_2d.flip_h = true#Flipea el sprite
 		if collision_shape.position.x < _position_x_collision_shape:
 			#Actualiza la posicion del collisionshape de forma progresiva
 			collision_shape.position.x += _velocidad_flip_collision_shape * delta
 	elif direction > 0:
+		if !contenedor_sprites_parry.visible:
+			contenedor_sprites_parry.scale.x = 1
 		controlador_ataque.scale.x = 1
 		animated_sprite_2d.flip_h = false
 		if collision_shape.position.x > -_position_x_collision_shape:
@@ -89,6 +97,11 @@ func _physics_process(delta):
 #Al recibir daño en el parry, desactiva el parry junto a la invulnerabilidad.
 #Al realizar un parry, los cd se resetean para permitir otro parry.
 func procesar_parry(delta : float) -> void:##Se encarga de administrar el parry
+	if contenedor_sprites_parry.visible:
+		contador_duracion_max_anim_parry += delta
+		if contador_duracion_max_anim_parry > duracion_max_anim_parry:
+			contenedor_sprites_parry.visible = false
+			contador_duracion_max_anim_parry = 0
 	contador_duracion_parry += delta
 	contador_cd_parry += delta
 	if contador_duracion_parry > duracion_parry: #Termina la vulnerabilidad al pasar el tiempo
@@ -130,6 +143,7 @@ func recibir_daño(cantidad : int) -> void:
 		contador_duracion_parry = 100##Permite otra activacion de parry
 		contador_cd_parry = 100##Permite otra activacion de parry
 		print("Parry exitoso! Permitiendo Parry extra.")
+		contenedor_sprites_parry.visible = true
 	else:
 		if !_invulnerable:#Si es vulnerable
 			print("Recibo daño! ",cantidad)
