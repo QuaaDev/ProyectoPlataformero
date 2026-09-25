@@ -37,7 +37,7 @@ script_a_correr = "uid://ej10mjk2668t"
 script = ExtResource("4_436m8")
 escena_a_invocar = "uid://dhiujpgr77sb0"
 enfriamiento_habilidad = 10.0
-enfriamiento_casteo_habilidad = 0.4
+enfriamiento_casteo_habilidad = 0.5
 tiempo_maximo_encadenar = 1.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
@@ -45,7 +45,7 @@ metadata/_custom_type_script = "uid://qpeb4k2axhce"
 script = ExtResource("4_436m8")
 escena_a_invocar = "uid://dhiujpgr77sb0"
 enfriamiento_habilidad = 5.0
-enfriamiento_casteo_habilidad = 0.4
+enfriamiento_casteo_habilidad = 0.5
 tiempo_maximo_encadenar = 2.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
@@ -53,7 +53,7 @@ metadata/_custom_type_script = "uid://qpeb4k2axhce"
 script = ExtResource("4_436m8")
 escena_a_invocar = "uid://dhiujpgr77sb0"
 enfriamiento_habilidad = 5.0
-enfriamiento_casteo_habilidad = 0.4
+enfriamiento_casteo_habilidad = 0.5
 tiempo_maximo_encadenar = 2.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 

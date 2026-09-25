@@ -8,7 +8,12 @@ signal player_a_muerto
 @export var jump_hold_gravity_multiplier := 0.4
 @export var invulnerabilidad_al_daño := 0.25##Duracion de la invulnerabilidad en segundos
 @onready var invulnerabilidad: Timer = $invulnerabilidad
-var _invulnerable := false
+var _invulnerable : bool = false
+var _parry : bool = false ##Controla si esta o no activo el parry
+@export var cd_parry : float##Cd maximo del parry
+@export var duracion_parry : float##Duracion de invulnerabilidad del parry
+var contador_duracion_parry : float = 0 ##Contador
+var contador_cd_parry : float = 0##Contador
 var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")
 var administrador_mundo_node : administrador_mundo
 @onready var controlador_ataque: ataque_class = $Ataque
@@ -23,6 +28,7 @@ func _ready() -> void:
 	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
 	animated_sprite_2d.play("idle")#Activa la animacion
 func _physics_process(delta):
+	procesar_parry(delta)
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		if controlador_ataque.ataque_activado == false:
 			#Si ya se activo el ataque, evita volver a activar la animacion
@@ -79,8 +85,22 @@ func _physics_process(delta):
 	aplicar_alteraciones()
 	# Aplicar movimiento
 	move_and_slide()
-
-
+#Al usar el parry, se es inmune a TODO el daño.
+#Al recibir daño en el parry, desactiva el parry junto a la invulnerabilidad.
+#Al realizar un parry, los cd se resetean para permitir otro parry.
+func procesar_parry(delta : float) -> void:##Se encarga de administrar el parry
+	contador_duracion_parry += delta
+	contador_cd_parry += delta
+	if contador_duracion_parry > duracion_parry: #Termina la vulnerabilidad al pasar el tiempo
+		_parry = false
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		if contador_cd_parry > cd_parry:##Si se puede usar el parry, lo utiliza
+			print("Uso Parry!")
+			contador_cd_parry = 0#resetea el contador
+			contador_duracion_parry = 0#resetea el contador
+			_parry = true#activa el parry
+		else:
+			print("Aun no se puede usar el Parry!")
 
 func aplicar_alteraciones() -> void:##Se encarga de aplicar todos los efectos en la carpeta de efectos
 	var efectos_aplicados : Array#Almacena que efectos fueron aplicados
@@ -105,16 +125,22 @@ func comprobar_clase_en_array(lista : Array, clase : Variant) -> bool:##Recibe u
 	return false
 
 func recibir_daño(cantidad : int) -> void:
-	if !_invulnerable:#Si es vulnerable
-		print("Recibo daño! ",cantidad)
-		invulnerabilidad.start()#Activa el timer de invulnerabilidad
-		_invulnerable = true#Lo vuelve invulnerable
-		vida -= cantidad
-		administrador_mundo_node.vida_hud_node.nueva_vida_actual_player(vida)#Actualiza el HUD
-		if vida <= 0:
-			morir()
+	if _parry:#Si el parry esta activo
+		_parry = false #Desactiva el parry
+		contador_duracion_parry = 100##Permite otra activacion de parry
+		contador_cd_parry = 100##Permite otra activacion de parry
+		print("Parry exitoso! Permitiendo Parry extra.")
 	else:
-		print("Jeje soy invulnerable")
+		if !_invulnerable:#Si es vulnerable
+			print("Recibo daño! ",cantidad)
+			invulnerabilidad.start()#Activa el timer de invulnerabilidad
+			_invulnerable = true#Lo vuelve invulnerable
+			vida -= cantidad
+			administrador_mundo_node.vida_hud_node.nueva_vida_actual_player(vida)#Actualiza el HUD
+			if vida <= 0:
+				morir()
+		else:
+			print("Jeje soy invulnerable")
 
 
 func timeout_invulnerabilidad() -> void:
