@@ -9,26 +9,26 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func spawnear_ataque(ataque : habilidad_base) -> void:
-	var cargar_escena = load(ataque.escena_a_invocar)
-	var nuevo_ataque = cargar_escena.instantiate()
-	#nuevo_ataque.global_position = nodo_boss.global_position
-	if nodo_boss.dir.x > 0:
+	var cargar_escena = load(ataque.escena_a_invocar)#Carga la escena
+	var nuevo_ataque = cargar_escena.instantiate()#La instancia
+	if nodo_boss.dir.x > 0: #Segun la direccion de player es a donde ira el ataque
 		nuevo_ataque.orientacion_lanzamiento = true
 	else:
 		nuevo_ataque.orientacion_lanzamiento = false
-	nodo_boss.add_child(nuevo_ataque)
+	nodo_boss.add_child(nuevo_ataque)#Se le pone como hijo de boss para que siga su movimiento
 
 func procesar_habilidades() -> void:
 	if abs(abs(nodo_boss.player_objetivo.global_position.x)-abs(nodo_boss.global_position.x)) < (distancia_minima_pelea * 1):
-		if !(PrimerAtaque.get_habilidad_en_enfriamiento()):
-			spawnear_ataque(PrimerAtaque)
-			PrimerAtaque.lanzar_habilidad()
-			get_parent().castear_habilidad(PrimerAtaque)
-		elif PrimerAtaque.get_se_puede_encadenar_habilidad() and !(SegundoAtaque.get_habilidad_en_enfriamiento()):
+		#Si se encuentra dentro del rango de ataque
+		if !(PrimerAtaque.get_habilidad_en_enfriamiento()):#Lanza la primera hab si no esta en enfriamiento
+			spawnear_ataque(PrimerAtaque)#Spawnea el ataque
+			PrimerAtaque.lanzar_habilidad()#Lanza el evento de haberlo lanzado
+			get_parent().castear_habilidad(PrimerAtaque)#Lanza el evento de castear hab
+		elif PrimerAtaque.get_se_puede_encadenar_habilidad() and !(SegundoAtaque.get_habilidad_en_enfriamiento()):#Lanza la segunda hab si no esta en enfriamiento y se puede encadenar
 			spawnear_ataque(SegundoAtaque)
 			SegundoAtaque.lanzar_habilidad()
 			get_parent().castear_habilidad(SegundoAtaque)
-		elif SegundoAtaque.get_se_puede_encadenar_habilidad() and !(TercerAtaque.get_habilidad_en_enfriamiento()):
+		elif SegundoAtaque.get_se_puede_encadenar_habilidad() and !(TercerAtaque.get_habilidad_en_enfriamiento()):#Lanza la tercera hab si no esta en enfriamiento y se puede encadenar
 			spawnear_ataque(TercerAtaque)
 			TercerAtaque.lanzar_habilidad()
 			get_parent().castear_habilidad(TercerAtaque)

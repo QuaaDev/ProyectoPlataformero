@@ -15,9 +15,16 @@ Ahora hay que configurar el script personalizado que controla
 el comportamiento de las habilidades. Este script debe de tener la funcion procesar_habilidades()
 de forma obligatoria.
 El script debe de tener la propiedad "var nodo_boss : base_enemy"
+Al lanzar habilidades, la habilidad SIEMPRE debe de llamar a:
+	habilidad.lanzar_habilidad() -> Activa el cd y el encadenamiento de hab
+	get_parent().castear_habilidad(habilidad) -> lanza los eventos de castear habilidad
+Es esencial SIEMPRE lanzar esos eventos.
 
 Al nodo "procesador_habilidades" a su export hay que adjuntarle el UID del script que controla el comportamiento
 de las habilidades.
 
 Para encadenar habilidades, eso se hace en el ScriptHabilidades(RunTime) con condicionales y booleanos que 
 ofrece "habilidad_base".
+
+El trabajo de instanciar habilidades esta en ScriptHabilidades(RunTime), el obtiene la informacion de la escena a instanciar de
+la habilidad almacenada, y luego el se encarga de acceder y controlar la escena instanciada.
