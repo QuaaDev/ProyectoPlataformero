@@ -160,6 +160,7 @@ script = ExtResource("1_eu8fj")
 speed = 350.0
 jump_velocity = -500.0
 jump_hold_gravity_multiplier = 0.5
+"invulnerabilidad_al_daño" = 0.1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=424140141]
 visible = false

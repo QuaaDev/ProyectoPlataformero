@@ -21,13 +21,13 @@ func aplicar_fuerzas_movimiento(dir : Vector2, SPEED : float, delta : float, vel
 	if ray_cast_derecho.is_colliding() and nodo_boss.se_puede_mover:
 		#Si termina contra la pared, realiza un salto para reposicionarse
 		nodo_boss.se_puede_mover = false
-		velocity.y += -600
+		velocity.y += -200
 		velocity.x += -1000
 		print("Ray cast derecho chocando!!")
 	elif ray_cast_izquierdo.is_colliding() and nodo_boss.se_puede_mover:
 		#Si termina contra la pared, realiza un salto para reposicionarse
 		nodo_boss.se_puede_mover = false
-		velocity.y += -600
+		velocity.y += -200
 		velocity.x += 1000
 		print("Ray cast izquierdo chocando!!")
 	if !(nodo_boss.se_puede_mover) and nodo_boss.is_on_floor():

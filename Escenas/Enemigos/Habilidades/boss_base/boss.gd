@@ -6,6 +6,7 @@ const SPEED := 200##Velocidad
 @export var script_movimiento : String##Almacena el UID del script que se encarga del movimiento
 var nodo_movimiento : Node ##Almacena el nodo del movimiento
 var player_objetivo : Player##Objetivo player
+var dir : Vector2 ##Direccion a la que se encuentra el player
 @onready var agent: NavigationAgent2D = $NavigationAgent2D##Agente de navegacion
 @onready var timer: Timer = $Timer##Timer de navegacion
 var se_puede_mover := true##Controla cuando se puede mover el boneco
@@ -33,7 +34,6 @@ func _ready() -> void:
 	timer.timeout.connect(timeout)#Conecta el timer
 	timer.start()#Lo empieza
 func _physics_process(delta):
-	var dir : Vector2
 	#------Se encarga de actualizar el navigation y el dir--------
 	if se_puede_mover:#Si se puede mover
 		if agent.is_target_reached():#Si se alcanzo el objetivo

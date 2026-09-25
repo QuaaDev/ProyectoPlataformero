@@ -7,10 +7,11 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(20, 102)
 
-[node name="AtaqueBasico" type="Node2D" unique_id=164143484]
+[node name="AtaqueBasico" type="Node2D" unique_id=57338530]
 script = ExtResource("1_jn1rx")
-delay_lanzamiento = 1.0
-velocidad_proyectil = 600.0
+delay_lanzamiento = 0.4
+velocidad_proyectil = 1200.0
+cuando_hacer_free = 0.6
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1151488607]
 modulate = Color(3.7045925, 3.7045925, 3.7045925, 1)

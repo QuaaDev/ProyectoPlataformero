@@ -38,4 +38,5 @@ func castear_habilidad(habilidad : habilidad_base) -> void:##Actualiza los param
 	get_parent().se_puede_mover = false#No permite que se mueva
 	casteando_habilidad = true#Activa el casteo de habilidad
 	cd_casteo_habilidad_maximo = habilidad.enfriamiento_casteo_habilidad#Obtiene el cd de casteo de la habilidad
+	print(cd_casteo_habilidad_maximo)
 	cd_casteo_habilidad_actual = 0.0#Reinicia el contador
