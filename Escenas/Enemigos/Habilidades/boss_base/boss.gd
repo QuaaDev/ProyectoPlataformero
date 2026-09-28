@@ -1,5 +1,8 @@
 extends CharacterBody2D
 class_name base_enemy
+
+signal aplicar_daño(cantidad : int)##Envia informacion a eventos relacionados al daño recibido
+
 const SPEED := 200##Velocidad
 @onready var procesar_habilidades: procesador_habilidades = $procesar_habilidades
 #----------Movimiento-------------
@@ -33,6 +36,7 @@ func _ready() -> void:
 	agent.target_position = player_objetivo.global_position#Establece el objetivo del nav
 	timer.timeout.connect(timeout)#Conecta el timer
 	timer.start()#Lo empieza
+	self.aplicar_daño.connect(_recibir_daño)
 func _physics_process(delta):
 	#------Se encarga de actualizar el navigation y el dir--------
 	if se_puede_mover:#Si se puede mover
@@ -46,7 +50,7 @@ func _physics_process(delta):
 	# Aplicar movimiento
 	move_and_slide()
 	
-func recibir_daño(cantidad : int):
+func _recibir_daño(cantidad : int):
 	vida_actual -= cantidad#Pierde vida
 	vida_boss_hud.value = vida_actual#Actualiza el hud de su vida
 	if vida_actual <= 0:

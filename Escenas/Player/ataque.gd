@@ -8,10 +8,10 @@ func _ready() -> void:
 	area_2d.body_entered.connect(enemy_body_entered)#Conecta la señal
 
 
-func enemy_body_entered(body : Node2D):
+func enemy_body_entered(body : base_enemy):
 	if !enemigo_impactado:
 		#Si ya se impacto un enemigo, evita infligir daño extra
-		body.recibir_daño(1)
+		body.aplicar_daño.emit(1)
 		enemigo_impactado = true
 
 func activar_ataque() -> void:

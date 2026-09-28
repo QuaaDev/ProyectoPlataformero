@@ -8,7 +8,6 @@ var casteando_habilidad := false
 var cd_casteo_habilidad_maximo : float##El tiempo que le toma al personaje canalizar algo
 var cd_casteo_habilidad_actual : float ##Actua como un contador
 var procesar_habilidades : bool = false##Actua como un interruptor para activar o desactivar
-
 func _ready() -> void:
 	contenedor_script_habilidades = Node.new()#Crea el nodo contenedor
 	contenedor_script_habilidades.set_script(load(script_a_correr))#Le adjunta el script
