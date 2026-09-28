@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bvuwtfj5x2uq" path="res://Escenas/Niveles/spawn_point/spawn_point.tscn" id="3_4pngv"]
 [ext_resource type="Script" uid="uid://cqo3110g8c1fx" path="res://Escenas/Niveles/Elementos del escenario/Scripts/EventosEspecialesActivacionBoss/evento_especial_boss_parrys.gd" id="3_43ex4"]
 [ext_resource type="PackedScene" uid="uid://bwm7c1bjpfqms" path="res://Escenas/Enemigos/Habilidades/boss_parrys/boss_parrys.tscn" id="4_oj3ch"]
+[ext_resource type="PackedScene" uid="uid://doyxvghd3yena" path="res://prueba_de_animacion.tscn" id="7_sonqm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(12, 626)
@@ -33,3 +34,8 @@ position = Vector2(-634, -76)
 ID_spawn = 1
 ID_objetive = 2
 scene_objetive = "uid://b21gm45fptl44"
+
+[node name="Node2D" parent="." unique_id=1896629523 instance=ExtResource("7_sonqm")]
+position = Vector2(1715, -187)
+scale = Vector2(0.1805, 0.1835)
+autoplay = "default"
