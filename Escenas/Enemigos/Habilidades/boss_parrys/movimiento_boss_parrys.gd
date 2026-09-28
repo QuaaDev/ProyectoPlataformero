@@ -53,7 +53,7 @@ func aplicar_fuerzas_movimiento(dir : Vector2, SPEED : float, delta : float, vel
 		velocity.x = velocity.x/1.2
 	return velocity
 func saltar_al_player() -> void:
-	pass
+	print("Realizo la saltacion!")
 func donde_se_encuentra_player(dir : Vector2):
 #Actualiza el booleano que controla en que direccion se encuentra player
 	if dir.x > 0:

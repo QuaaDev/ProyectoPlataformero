@@ -8,6 +8,7 @@ var distancia_minima_pelea : float = 300
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	nodo_boss.aplicar_daño.connect(vida_perdida_boss)
+	cantidad_vida_debe_perder_boss = nodo_boss.vida_maxima*.25
 
 func spawnear_ataque(ataque : habilidad_base) -> void:
 	var cargar_escena = load(ataque.escena_a_invocar)#Carga la escena
@@ -19,7 +20,11 @@ func spawnear_ataque(ataque : habilidad_base) -> void:
 	nodo_boss.add_child(nuevo_ataque)#Se le pone como hijo de boss para que siga su movimiento
 
 func procesar_habilidades() -> void:
-	if abs(abs(nodo_boss.player_objetivo.global_position.x)-abs(nodo_boss.global_position.x)) < (distancia_minima_pelea * 1):
+	if ataque_salto_disponible:
+		#Si puede hacer el ataque en salto, lo hace
+		nodo_boss.get_node("nodo_movimiento").saltar_al_player()
+		ataque_salto_disponible = false
+	elif abs(abs(nodo_boss.player_objetivo.global_position.x)-abs(nodo_boss.global_position.x)) < (distancia_minima_pelea * 1):
 		#Si se encuentra dentro del rango de ataque
 		if !(PrimerAtaque.get_habilidad_en_enfriamiento()):#Lanza la primera hab si no esta en enfriamiento
 			spawnear_ataque(PrimerAtaque)#Spawnea el ataque
@@ -33,7 +38,15 @@ func procesar_habilidades() -> void:
 			spawnear_ataque(TercerAtaque)
 			TercerAtaque.lanzar_habilidad()
 			get_parent().castear_habilidad(TercerAtaque)
+
+
+var cantidad_vida_debe_perder_boss : int
+var cantidad_vida_perdida_contador : int
+var ataque_salto_disponible : bool = false
 func vida_perdida_boss(cantidad : int) -> void:
-	print("El boss perdio esta vida ",cantidad)
+	cantidad_vida_perdida_contador += cantidad
+	if cantidad_vida_perdida_contador > cantidad_vida_debe_perder_boss:
+		ataque_salto_disponible = true
+		cantidad_vida_perdida_contador = 0
 func ataque_en_salto() -> void:
 	pass

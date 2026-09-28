@@ -106,7 +106,7 @@ func procesar_parry(delta : float) -> void:##Se encarga de administrar el parry
 	contador_cd_parry += delta
 	if contador_duracion_parry > duracion_parry: #Termina la vulnerabilidad al pasar el tiempo
 		_parry = false
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+	if Input.is_action_just_pressed("click_derecho"):
 		if contador_cd_parry > cd_parry:##Si se puede usar el parry, lo utiliza
 			print("Uso Parry!")
 			contador_cd_parry = 0#resetea el contador
