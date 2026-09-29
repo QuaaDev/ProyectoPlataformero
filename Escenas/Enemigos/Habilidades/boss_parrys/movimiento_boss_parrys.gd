@@ -18,42 +18,60 @@ func _ready() -> void:
 func aplicar_fuerzas_movimiento(dir : Vector2, SPEED : float, delta : float, velocity : Vector2) -> Vector2:
 	#print(abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)))
 	donde_se_encuentra_player(dir)
-	if ray_cast_derecho.is_colliding() and nodo_boss.se_puede_mover:
-		#Si termina contra la pared, realiza un salto para reposicionarse
-		nodo_boss.se_puede_mover = false
-		velocity.y += -200
-		velocity.x += -1000
-		print("Ray cast derecho chocando!!")
-	elif ray_cast_izquierdo.is_colliding() and nodo_boss.se_puede_mover:
-		#Si termina contra la pared, realiza un salto para reposicionarse
-		nodo_boss.se_puede_mover = false
-		velocity.y += -200
-		velocity.x += 1000
-		print("Ray cast izquierdo chocando!!")
-	if !(nodo_boss.se_puede_mover) and nodo_boss.is_on_floor():
-		nodo_boss.se_puede_mover = true
-	if abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)) > (distancia_minima_pelea * 1):
-	#Consigue la distancia entre el player y el boss. Buscara mantener la distancia definida por "distanciaminimapelea"
-		seguir_acercandose = true
+	if !saltando_al_player:
+		if ray_cast_derecho.is_colliding() and nodo_boss.se_puede_mover:
+			#Si termina contra la pared, realiza un salto para reposicionarse
+			nodo_boss.se_puede_mover = false
+			velocity.y += -200
+			velocity.x += -1000
+			print("Ray cast derecho chocando!!")
+		elif ray_cast_izquierdo.is_colliding() and nodo_boss.se_puede_mover:
+			#Si termina contra la pared, realiza un salto para reposicionarse
+			nodo_boss.se_puede_mover = false
+			velocity.y += -200
+			velocity.x += 1000
+			print("Ray cast izquierdo chocando!!")
+		if !(nodo_boss.se_puede_mover) and nodo_boss.is_on_floor():
+			nodo_boss.se_puede_mover = true
+		if abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)) > (distancia_minima_pelea * 1):
+		#Consigue la distancia entre el player y el boss. Buscara mantener la distancia definida por "distanciaminimapelea"
+			seguir_acercandose = true
+		else:
+			seguir_acercandose = false
+
+		if seguir_acercandose:
+			if nodo_boss.se_puede_mover:
+				velocity.x = dir.x*SPEED#Aplica velocidad horizontal hacia el objetivo
+		else:
+			#Si no se tiene que seguir acercando
+			if (abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)) < ((distancia_minima_pelea * 1)/1.7)) and nodo_boss.se_puede_mover:
+				#Si la distancia entre player y boss es menor a distancia_minima/1.7 y el boss se puede mover:
+				velocity.x = (dir.x*(SPEED)) * -1
+				#El boss se empieza a alejar del player
 	else:
-		seguir_acercandose = false
-	
-	if seguir_acercandose:
-		if nodo_boss.se_puede_mover:
-			velocity.x = dir.x*SPEED#Aplica velocidad horizontal hacia el objetivo
-	else:
-		#Si no se tiene que seguir acercando
-		if (abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)) < ((distancia_minima_pelea * 1)/1.7)) and nodo_boss.se_puede_mover:
-			#Si la distancia entre player y boss es menor a distancia_minima/1.7 y el boss se puede mover:
-			velocity.x = (dir.x*(SPEED)) * -1
-			#El boss se empieza a alejar del player
-	if not nodo_boss.is_on_floor():#Si no esta en el piso aplica gravedad
+		if elevarse_salto:
+			velocity.y -= salto_velocidad * delta
+			if nodo_boss.global_position.y <= -500:
+				elevarse_salto = false
+		else:
+			var velocidad_a_aplicar =(player.global_position.x - nodo_boss.global_position.x) * 1.6
+			velocity.x = velocidad_a_aplicar
+			if nodo_boss.is_on_floor():
+				saltando_al_player = false
+			
+	if not nodo_boss.is_on_floor() and !elevarse_salto:#Si no esta en el piso aplica gravedad y si no esta saltando
 		velocity.y += gravedad * delta
 	else:#Si esta en el piso friccion
 		velocity.x = velocity.x/1.2
 	return velocity
+
+var saltando_al_player : bool = false
+var elevarse_salto : bool = false
+var salto_velocidad : float = 100.0
 func saltar_al_player() -> void:
 	print("Realizo la saltacion!")
+	saltando_al_player = true
+	elevarse_salto = true
 func donde_se_encuentra_player(dir : Vector2):
 #Actualiza el booleano que controla en que direccion se encuentra player
 	if dir.x > 0:
