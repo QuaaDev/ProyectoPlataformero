@@ -11,10 +11,10 @@ var procesar_habilidades : bool = false##Actua como un interruptor para activar 
 func _ready() -> void:
 	contenedor_script_habilidades = Node.new()#Crea el nodo contenedor
 	contenedor_script_habilidades.set_script(load(script_a_correr))#Le adjunta el script
-	if "nodo_boss" in contenedor_script_habilidades:
+	if contenedor_script_habilidades is ClaseAtaqueBoss:
 		contenedor_script_habilidades.nodo_boss = self.get_parent()#Le deja una referencia a boss
 	else:
-		push_error("Script no tiene propiedad nodo_boss")
+		push_error("Script no hereda de ClaseAtaqueBoss")
 	self.add_child(contenedor_script_habilidades)#Lo agrega como hijo
 	if contenedor_script_habilidades.has_method("procesar_habilidades"):
 		procesar_habilidades = true

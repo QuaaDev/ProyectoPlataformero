@@ -11,8 +11,9 @@ Luego se le agrega un Node con el nombre "HabilidadesCarpet".
 A ese nodo, se le agrega un nodo de la clase "habilidad_base" y se rellena los exports con la informacion deseada
 Con esto, ya queda preparado el SceneTree. 
 
-Ahora hay que configurar el script personalizado que controla
-el comportamiento de las habilidades. Este script debe de tener la funcion procesar_habilidades()
+Ahora hay que configurar el script personalizado que controla el comportamiento de las habilidades.
+El script debe de heredar de: class_name ClaseAtaqueBoss, ya que este contiene recursos esenciales. 
+Este script debe de tener la funcion procesar_habilidades()
 de forma obligatoria.
 El script debe de tener la propiedad "var nodo_boss : base_enemy"
 Al lanzar habilidades, la habilidad SIEMPRE debe de llamar a:
