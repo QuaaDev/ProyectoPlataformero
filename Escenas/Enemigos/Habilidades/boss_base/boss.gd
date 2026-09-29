@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name base_enemy
 
 signal aplicar_daño(cantidad : int)##Envia informacion a eventos relacionados al daño recibido
-
+signal llego_al_suelo##Envia informacion a eventos que dependen de tocar el suelo
 const SPEED := 200##Velocidad
 @onready var procesar_habilidades: procesador_habilidades = $procesar_habilidades
 #----------Movimiento-------------

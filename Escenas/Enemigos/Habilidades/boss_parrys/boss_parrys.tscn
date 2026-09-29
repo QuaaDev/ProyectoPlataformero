@@ -57,6 +57,13 @@ enfriamiento_casteo_habilidad = 0.6
 tiempo_maximo_encadenar = 2.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
+[node name="AtaqueSalto" type="Node" parent="procesar_habilidades/HabilidadesCarpet" unique_id=1812951587]
+script = ExtResource("4_436m8")
+escena_a_invocar = "uid://cwqbxktxduy25"
+enfriamiento_habilidad = 1.0
+enfriamiento_casteo_habilidad = 10.0
+metadata/_custom_type_script = "uid://qpeb4k2axhce"
+
 [node name="RayCastDerecho" type="RayCast2D" parent="." unique_id=2088339012]
 target_position = Vector2(52, 0)
 

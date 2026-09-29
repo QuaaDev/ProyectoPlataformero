@@ -1,13 +1,16 @@
 extends Node
 var nodo_boss : base_enemy
+var disponible_llamada_process : bool = true##Controla si se puede llamar la funcion de procesar_habilidades()
 #Procesar_habilidades da la referencia
 @onready var PrimerAtaque: habilidad_base = $"../HabilidadesCarpet/PrimerAtaque"
 @onready var SegundoAtaque: habilidad_base = $"../HabilidadesCarpet/SegundoAtaque"
 @onready var TercerAtaque: habilidad_base = $"../HabilidadesCarpet/TercerAtaque"
+@onready var ataque_salto: habilidad_base = $"../HabilidadesCarpet/AtaqueSalto"
 var distancia_minima_pelea : float = 300
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	nodo_boss.aplicar_daño.connect(vida_perdida_boss)
+	@warning_ignore("narrowing_conversion")
 	cantidad_vida_debe_perder_boss = nodo_boss.vida_maxima*.25
 
 func spawnear_ataque(ataque : habilidad_base) -> void:
@@ -24,6 +27,17 @@ func procesar_habilidades() -> void:
 		#Si puede hacer el ataque en salto, lo hace
 		nodo_boss.get_node("nodo_movimiento").saltar_al_player()
 		ataque_salto_disponible = false
+	elif ejecutando_ataque_salto:
+		disponible_llamada_process = false##Desactiva las llamadas de process
+		await nodo_boss.llego_al_suelo##Espera a llegar al suelo
+		var cargar_escena = load(ataque_salto.escena_a_invocar)
+		var habilidad = cargar_escena.instantiate()
+		habilidad.global_position = nodo_boss.global_position
+		nodo_boss.get_parent().add_child(habilidad)
+		ejecutando_ataque_salto = false
+		print("Llegue al suelo")
+		disponible_llamada_process = true##Activa las llamadas
+		#Aca se ejecuta la hab
 	elif abs(abs(nodo_boss.player_objetivo.global_position.x)-abs(nodo_boss.global_position.x)) < (distancia_minima_pelea * 1):
 		#Si se encuentra dentro del rango de ataque
 		if !(PrimerAtaque.get_habilidad_en_enfriamiento()):#Lanza la primera hab si no esta en enfriamiento
@@ -43,10 +57,12 @@ func procesar_habilidades() -> void:
 var cantidad_vida_debe_perder_boss : int
 var cantidad_vida_perdida_contador : int
 var ataque_salto_disponible : bool = false
+var ejecutando_ataque_salto : bool = false
 func vida_perdida_boss(cantidad : int) -> void:
 	cantidad_vida_perdida_contador += cantidad
 	if cantidad_vida_perdida_contador > cantidad_vida_debe_perder_boss:
 		ataque_salto_disponible = true
+		ejecutando_ataque_salto = true
 		cantidad_vida_perdida_contador = 0
 func ataque_en_salto() -> void:
 	pass

@@ -58,6 +58,7 @@ func aplicar_fuerzas_movimiento(dir : Vector2, SPEED : float, delta : float, vel
 			velocity.x = velocidad_a_aplicar
 			if nodo_boss.is_on_floor():
 				saltando_al_player = false
+				nodo_boss.llego_al_suelo.emit()
 			
 	if not nodo_boss.is_on_floor() and !elevarse_salto:#Si no esta en el piso aplica gravedad y si no esta saltando
 		velocity.y += gravedad * delta
@@ -69,9 +70,10 @@ var saltando_al_player : bool = false
 var elevarse_salto : bool = false
 var salto_velocidad : float = 100.0
 func saltar_al_player() -> void:
-	print("Realizo la saltacion!")
+	#print("Realizo la saltacion!")
 	saltando_al_player = true
 	elevarse_salto = true
+
 func donde_se_encuentra_player(dir : Vector2):
 #Actualiza el booleano que controla en que direccion se encuentra player
 	if dir.x > 0:

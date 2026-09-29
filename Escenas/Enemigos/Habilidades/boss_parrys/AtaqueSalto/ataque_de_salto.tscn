@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cwqbxktxduy25"]
+
+[ext_resource type="Script" uid="uid://djd6bmg8y4rdo" path="res://Escenas/Enemigos/Habilidades/boss_parrys/AtaqueSalto/ataque_de_salto.gd" id="1_424lv"]
+[ext_resource type="Texture2D" uid="uid://dpv4dwqm0w42e" path="res://Assets/dibujo-1.png" id="1_gsgmv"]
+[ext_resource type="Script" uid="uid://bf3vvk71e8u3m" path="res://Escenas/Niveles/Elementos del escenario/Scripts/hurt_box.gd" id="3_nlp4r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4gaq"]
+atlas = ExtResource("1_gsgmv")
+region = Rect2(8000, 0, 2000, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_424lv"]
+atlas = ExtResource("1_gsgmv")
+region = Rect2(6000, 0, 2000, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlp4r"]
+atlas = ExtResource("1_gsgmv")
+region = Rect2(4000, 0, 2000, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ghoq"]
+atlas = ExtResource("1_gsgmv")
+region = Rect2(2000, 0, 2000, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b16lc"]
+atlas = ExtResource("1_gsgmv")
+region = Rect2(0, 0, 2000, 2000)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yoxnr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4gaq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_424lv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlp4r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ghoq")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_b16lc")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yoxnr"]
+radius = 187.26718
+
+[node name="AtaqueDeSalto" type="Node2D" unique_id=2124174627]
+script = ExtResource("1_424lv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=172322800]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_yoxnr")
+autoplay = "default"
+frame_progress = 0.519397
+
+[node name="Hurt_Box" type="Area2D" parent="." unique_id=1625746988]
+collision_layer = 2
+collision_mask = 16
+script = ExtResource("3_nlp4r")
+"cantidad_daño" = 1
+metadata/_custom_type_script = "uid://bf3vvk71e8u3m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt_Box" unique_id=545551506]
+shape = SubResource("CircleShape2D_yoxnr")

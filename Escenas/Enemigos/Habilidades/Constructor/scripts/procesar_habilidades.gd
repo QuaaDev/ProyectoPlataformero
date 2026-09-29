@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 		print("Termino casteo de habilidad, tiempo pasado: ",cd_casteo_habilidad_actual)
 		cd_casteo_habilidad_maximo = 0
 		cd_casteo_habilidad_actual = 0
-	if !casteando_habilidad and procesar_habilidades:#Si no esta casteando ninguna habilidad
+	if (!casteando_habilidad and procesar_habilidades) and contenedor_script_habilidades.disponible_llamada_process:#Si no esta casteando ninguna habilidad
 		contenedor_script_habilidades.procesar_habilidades()#Corre el script con las habilidades
 
 func castear_habilidad(habilidad : habilidad_base) -> void:##Actualiza los parametros relacionados a castear una habilidad

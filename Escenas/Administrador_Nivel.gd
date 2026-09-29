@@ -2,7 +2,6 @@ extends Node2D
 class_name administrador_mundo
 
 signal transicion_nivel_terminado
-@warning_ignore("unused_signal")
 signal player_entro_zona_boss
 
 @onready var fps_label: Label = $"CanvasLayer/FPS-Label"
