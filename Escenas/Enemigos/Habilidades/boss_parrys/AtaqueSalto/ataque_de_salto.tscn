@@ -42,7 +42,7 @@ animations = [{
 "duration": 3.0,
 "texture": SubResource("AtlasTexture_b16lc")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"default",
 "speed": 10.0
 }]
@@ -52,12 +52,14 @@ radius = 187.26718
 
 [node name="AtaqueDeSalto" type="Node2D" unique_id=2124174627]
 script = ExtResource("1_424lv")
+numero_activaciones = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=172322800]
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_yoxnr")
 autoplay = "default"
-frame_progress = 0.519397
+frame = 4
+frame_progress = 1.0
 
 [node name="Hurt_Box" type="Area2D" parent="." unique_id=1625746988]
 collision_layer = 2

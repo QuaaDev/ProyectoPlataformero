@@ -6,6 +6,7 @@ var disponible_llamada_process : bool = true##Controla si se puede llamar la fun
 @onready var SegundoAtaque: habilidad_base = $"../HabilidadesCarpet/SegundoAtaque"
 @onready var TercerAtaque: habilidad_base = $"../HabilidadesCarpet/TercerAtaque"
 @onready var ataque_salto: habilidad_base = $"../HabilidadesCarpet/AtaqueSalto"
+@onready var ataque_en_salto_load = load(ataque_salto.escena_a_invocar)
 var distancia_minima_pelea : float = 300
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -30,8 +31,8 @@ func procesar_habilidades() -> void:
 	elif ejecutando_ataque_salto:
 		disponible_llamada_process = false##Desactiva las llamadas de process
 		await nodo_boss.llego_al_suelo##Espera a llegar al suelo
-		var cargar_escena = load(ataque_salto.escena_a_invocar)
-		var habilidad = cargar_escena.instantiate()
+		#var cargar_escena = load(ataque_salto.escena_a_invocar)
+		var habilidad = ataque_en_salto_load.instantiate()
 		habilidad.global_position = nodo_boss.global_position
 		nodo_boss.get_parent().add_child(habilidad)
 		ejecutando_ataque_salto = false
