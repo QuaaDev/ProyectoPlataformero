@@ -17,8 +17,9 @@ func _ready() -> void:
 
 func aplicar_fuerzas_movimiento(dir : Vector2, SPEED : float, delta : float, velocity : Vector2) -> Vector2:
 	#print(abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)))
+	var distancia_entre_boss_player : float = abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x))
 	donde_se_encuentra_player(dir)
-	if !saltando_al_player:
+	if !saltando_al_player and !aplicar_deslizamiento and !detener_movimiento_deslizamiento:
 		if ray_cast_derecho.is_colliding() and nodo_boss.se_puede_mover:
 			#Si termina contra la pared, realiza un salto para reposicionarse
 			nodo_boss.se_puede_mover = false
@@ -48,7 +49,7 @@ func aplicar_fuerzas_movimiento(dir : Vector2, SPEED : float, delta : float, vel
 				#Si la distancia entre player y boss es menor a distancia_minima/1.7 y el boss se puede mover:
 				velocity.x = (dir.x*(SPEED)) * -1
 				#El boss se empieza a alejar del player
-	else:
+	elif saltando_al_player:
 		if elevarse_salto:
 			velocity.y -= salto_velocidad * delta
 			if nodo_boss.global_position.y <= -500:
@@ -59,11 +60,17 @@ func aplicar_fuerzas_movimiento(dir : Vector2, SPEED : float, delta : float, vel
 			if nodo_boss.is_on_floor():
 				saltando_al_player = false
 				nodo_boss.llego_al_suelo.emit()
-			
-	if not nodo_boss.is_on_floor() and !elevarse_salto:#Si no esta en el piso aplica gravedad y si no esta saltando
+	elif aplicar_deslizamiento:
+		nodo_boss.global_position = player.global_position#Se tepea al player
+		velocity.x = 3000 * dir.x#Aplica fuerza extra para un deslizamiento
+		aplicar_deslizamiento = false
+		detener_movimiento_deslizamiento = true#Detiene el movimiento pa mas flooow
+	if not nodo_boss.is_on_floor() and !elevarse_salto and !detener_movimiento_deslizamiento:#Si no esta en el piso aplica gravedad y si no esta saltando
 		velocity.y += gravedad * delta
 	else:#Si esta en el piso friccion
 		velocity.x = velocity.x/1.2
+	if (velocity.x < 1.0 and velocity.x > -1.0) and detener_movimiento_deslizamiento:
+		detener_movimiento_deslizamiento = false
 	return velocity
 
 var saltando_al_player : bool = false
@@ -73,8 +80,11 @@ func saltar_al_player() -> void:
 	#print("Realizo la saltacion!")
 	saltando_al_player = true
 	elevarse_salto = true
+
+var aplicar_deslizamiento : bool = false
+var detener_movimiento_deslizamiento : bool = false
 func deslizarse_al_player():
-	pass
+	aplicar_deslizamiento = true
 func donde_se_encuentra_player(dir : Vector2):
 #Actualiza el booleano que controla en que direccion se encuentra player
 	if dir.x > 0:
