@@ -65,6 +65,10 @@ enfriamiento_habilidad = 1.0
 enfriamiento_casteo_habilidad = 10.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
+[node name="AtaqueDeslizante" type="Node" parent="procesar_habilidades/HabilidadesCarpet" unique_id=1160699055]
+script = ExtResource("4_436m8")
+metadata/_custom_type_script = "uid://qpeb4k2axhce"
+
 [node name="RayCastDerecho" type="RayCast2D" parent="." unique_id=2088339012]
 target_position = Vector2(52, 0)
 

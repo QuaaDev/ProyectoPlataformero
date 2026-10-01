@@ -21,6 +21,7 @@ func spawnear_ataque(ataque : habilidad_base) -> void:
 	nodo_boss.add_child(nuevo_ataque)#Se le pone como hijo de boss para que siga su movimiento
 
 func procesar_habilidades() -> void:
+	var distancia_entre_boss_y_player = abs(abs(nodo_boss.player_objetivo.global_position.x)-abs(nodo_boss.global_position.x))##el nombre dice todo
 	if ataque_salto_disponible:
 		#Si puede hacer el ataque en salto, lo hace
 		nodo_boss.get_node("nodo_movimiento").saltar_al_player()
@@ -34,7 +35,9 @@ func procesar_habilidades() -> void:
 		ejecutando_ataque_salto = false
 		disponible_llamada_process = true##Activa las llamadas
 		#Aca se ejecuta la hab
-	elif abs(abs(nodo_boss.player_objetivo.global_position.x)-abs(nodo_boss.global_position.x)) < (distancia_minima_pelea * 1):
+	elif (distancia_entre_boss_y_player < (800.0 * 1)) and (distancia_entre_boss_y_player > (400.0 * 1)):##AtaqueDeslizante
+		print("LANZO ATAQUE DEZZZZLIZANTE, distancia a player: ",distancia_entre_boss_y_player)
+	elif distancia_entre_boss_y_player < (distancia_minima_pelea * 1):
 		#Si se encuentra dentro del rango de ataque
 		if !(PrimerAtaque.get_habilidad_en_enfriamiento()):#Lanza la primera hab si no esta en enfriamiento
 			spawnear_ataque(PrimerAtaque)#Spawnea el ataque
