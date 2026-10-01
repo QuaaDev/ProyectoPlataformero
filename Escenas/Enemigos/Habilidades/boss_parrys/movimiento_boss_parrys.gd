@@ -73,7 +73,8 @@ func saltar_al_player() -> void:
 	#print("Realizo la saltacion!")
 	saltando_al_player = true
 	elevarse_salto = true
-
+func deslizarse_al_player():
+	pass
 func donde_se_encuentra_player(dir : Vector2):
 #Actualiza el booleano que controla en que direccion se encuentra player
 	if dir.x > 0:

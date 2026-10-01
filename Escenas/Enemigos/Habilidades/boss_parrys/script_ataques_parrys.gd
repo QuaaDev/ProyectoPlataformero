@@ -3,6 +3,8 @@ extends ClaseAtaqueBoss
 @onready var SegundoAtaque: habilidad_base = $"../HabilidadesCarpet/SegundoAtaque"
 @onready var TercerAtaque: habilidad_base = $"../HabilidadesCarpet/TercerAtaque"
 @onready var ataque_salto: habilidad_base = $"../HabilidadesCarpet/AtaqueSalto"
+@onready var AtaqueDeslizante: habilidad_base = $"../HabilidadesCarpet/AtaqueDeslizante"
+
 @onready var ataque_en_salto_load = load(ataque_salto.escena_a_invocar)#La carga se hace antes para evitar lag
 var distancia_minima_pelea : float = 300
 # Called when the node enters the scene tree for the first time.
@@ -35,8 +37,14 @@ func procesar_habilidades() -> void:
 		ejecutando_ataque_salto = false
 		disponible_llamada_process = true##Activa las llamadas
 		#Aca se ejecuta la hab
-	elif (distancia_entre_boss_y_player < (800.0 * 1)) and (distancia_entre_boss_y_player > (400.0 * 1)):##AtaqueDeslizante
+
+
+	elif ((distancia_entre_boss_y_player < (800.0 * 1)) and (distancia_entre_boss_y_player > (400.0 * 1))) and !(AtaqueDeslizante.get_habilidad_en_enfriamiento()):##AtaqueDeslizante
 		print("LANZO ATAQUE DEZZZZLIZANTE, distancia a player: ",distancia_entre_boss_y_player)
+		nodo_boss.get_node("nodo_movimiento").deslizarse_al_player()
+		AtaqueDeslizante.lanzar_habilidad()
+		get_parent().castear_habilidad(AtaqueDeslizante)
+
 	elif distancia_entre_boss_y_player < (distancia_minima_pelea * 1):
 		#Si se encuentra dentro del rango de ataque
 		if !(PrimerAtaque.get_habilidad_en_enfriamiento()):#Lanza la primera hab si no esta en enfriamiento
