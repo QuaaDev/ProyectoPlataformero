@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://3wrt3rjrwnbr" path="res://Escenas/Enemigos/Habilidades/boss_parrys/AtaqueDeslizante/ataque_deslizante.gd" id="1_pwvrc"]
 [ext_resource type="Script" uid="uid://bf3vvk71e8u3m" path="res://Escenas/Niveles/Elementos del escenario/Scripts/hurt_box.gd" id="2_ddexf"]
+[ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="3_ddexf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 
 [node name="AtaqueDeslizante" type="Node2D" unique_id=413971454]
 script = ExtResource("1_pwvrc")
-factor_lerp = 0.75
+origen_habilidad = -100.0
+destino_habilidad = -500.0
+factor_lerp = 0.9
+temporizador_activacion = 1.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=941840095]
 
@@ -15,7 +19,13 @@ factor_lerp = 0.75
 collision_layer = 2
 collision_mask = 16
 script = ExtResource("2_ddexf")
+"cantidad_daño" = 2
 metadata/_custom_type_script = "uid://bf3vvk71e8u3m"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt_Box" unique_id=215825720]
 shape = SubResource("RectangleShape2D_yoxnr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=83717415]
+modulate = Color(4.0059752, 4.0059752, 4.0059752, 1)
+scale = Vector2(1, 0.05)
+texture = ExtResource("3_ddexf")

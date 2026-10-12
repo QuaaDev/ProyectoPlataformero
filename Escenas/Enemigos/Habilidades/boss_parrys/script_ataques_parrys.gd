@@ -40,7 +40,7 @@ func procesar_habilidades() -> void:
 		#Aca se ejecuta la hab
 
 
-	elif ((distancia_entre_boss_y_player < (800.0 * 1)) and (distancia_entre_boss_y_player > (400.0 * 1))) and !(AtaqueDeslizante.get_habilidad_en_enfriamiento()):##AtaqueDeslizante
+	elif ((distancia_entre_boss_y_player < (1000.0 * 1)) and (distancia_entre_boss_y_player > (500.0 * 1))) and !(AtaqueDeslizante.get_habilidad_en_enfriamiento()):##AtaqueDeslizante
 		print("LANZO ATAQUE DEZZZZLIZANTE, distancia a player: ",distancia_entre_boss_y_player)
 		nodo_boss.get_node("nodo_movimiento").deslizarse_al_player()
 		AtaqueDeslizante.lanzar_habilidad()
@@ -49,6 +49,7 @@ func procesar_habilidades() -> void:
 		var habilidad = cargar_escena.instantiate()
 		habilidad.origen_habilidad = nodo_boss.global_position.x
 		habilidad.destino_habilidad = nodo_boss.player_objetivo.global_position.x
+		habilidad.global_position.y = nodo_boss.global_position.y
 		nodo_boss.get_parent().add_child(habilidad)
 
 	elif distancia_entre_boss_y_player < (distancia_minima_pelea * 1):
