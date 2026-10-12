@@ -10,6 +10,7 @@ var distancia_minima_pelea : float = 300
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	nodo_boss.aplicar_daño.connect(vida_perdida_boss)
+	#AtaqueDeslizante.lanzar_habilidad() ##Se lanza para que no lo use inmediatamente al inicio
 	@warning_ignore("narrowing_conversion")
 	cantidad_vida_debe_perder_boss = nodo_boss.vida_maxima*.25
 
@@ -44,6 +45,11 @@ func procesar_habilidades() -> void:
 		nodo_boss.get_node("nodo_movimiento").deslizarse_al_player()
 		AtaqueDeslizante.lanzar_habilidad()
 		get_parent().castear_habilidad(AtaqueDeslizante)
+		var cargar_escena = load(AtaqueDeslizante.escena_a_invocar)
+		var habilidad = cargar_escena.instantiate()
+		habilidad.origen_habilidad = nodo_boss.global_position.x
+		habilidad.destino_habilidad = nodo_boss.player_objetivo.global_position.x
+		nodo_boss.get_parent().add_child(habilidad)
 
 	elif distancia_entre_boss_y_player < (distancia_minima_pelea * 1):
 		#Si se encuentra dentro del rango de ataque
