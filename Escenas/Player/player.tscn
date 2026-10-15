@@ -7,7 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://dftrmutgvgn5s" path="res://Assets/prueba_frames_idle.png" id="4_kxdp4"]
 [ext_resource type="Texture2D" uid="uid://tjs7ihtcbj3w" path="res://Assets/walk_animation.png" id="5_djt6s"]
 [ext_resource type="Script" uid="uid://38gxmkftaw85" path="res://Escenas/Scripts/MaquinaEstados/StateMachine.gd" id="7_b4q5l"]
-[ext_resource type="Script" uid="uid://6ueeqwsnb5xg" path="res://Escenas/Scripts/MaquinaEstados/StateBase.gd" id="8_w3hjt"]
+[ext_resource type="Script" uid="uid://d06yirtb2577u" path="res://Escenas/Player/States/StateIdle.gd" id="8_w3hjt"]
+[ext_resource type="Script" uid="uid://g4hqf4iqdq3o" path="res://Escenas/Player/States/StateWalk.gd" id="9_0023f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(38, 127)
@@ -221,10 +222,10 @@ texture = ExtResource("2_u4u6t")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1405409854 node_paths=PackedStringArray("default_state")]
 script = ExtResource("7_b4q5l")
-default_state = NodePath("StatePrueba1")
+default_state = NodePath("StateIdle")
 
-[node name="StatePrueba1" type="Node" parent="StateMachine" unique_id=1002314238]
+[node name="StateIdle" type="Node" parent="StateMachine" unique_id=1002314238]
 script = ExtResource("8_w3hjt")
 
-[node name="StatePrueba2" type="Node" parent="StateMachine" unique_id=1184198506]
-script = ExtResource("8_w3hjt")
+[node name="StateWalk" type="Node" parent="StateMachine" unique_id=1184198506]
+script = ExtResource("9_0023f")

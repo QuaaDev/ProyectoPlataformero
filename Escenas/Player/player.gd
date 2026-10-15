@@ -30,66 +30,66 @@ func _ready() -> void:
 	_position_x_collision_shape = -collision_shape.position.x
 	invulnerabilidad.wait_time = invulnerabilidad_al_daño
 	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
-	animated_sprite_2d.play("idle")#Activa la animacion
+	#animated_sprite_2d.play("idle")#Activa la animacion
 func _physics_process(delta):
 	procesar_parry(delta)
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		if controlador_ataque.ataque_activado == false:
-			#Si ya se activo el ataque, evita volver a activar la animacion
-			animated_sprite_2d.play("atack")
-		controlador_ataque.activar_ataque()
-	# Gravedad
-	if not is_on_floor():
-		if Input.is_action_pressed("ui_accept") and velocity.y < 0:
-			velocity.y += gravedad * jump_hold_gravity_multiplier * delta
-		else:
-			velocity.y += gravedad * delta
-	# Saltar
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = jump_velocity
-	# Movimiento horizontal
-	var direction := Input.get_axis("ui_left", "ui_right")
-	velocity.x = direction * speed
-	if Input.is_action_pressed("run_shift"):#Especie de dash o correr
-		velocity.x = velocity.x * 2
-	
-	#----------Aplica animaciones----------------
-	if animated_sprite_2d.animation != "atack" or (animated_sprite_2d.animation == "atack" and animated_sprite_2d.frame_progress == 1.0):
-	#(Si NO se corre la animacion ataque) O (Se corre la animacion ataque Y ya termino de reproducirse)
-		if direction == 0 and animated_sprite_2d.animation != "idle":
-			#Si no se mueve Y no se corre idle
-			animated_sprite_2d.play("idle")
-			animated_sprite_2d.offset = Vector2(0,0)
-		elif  direction != 0 and animated_sprite_2d.animation != "walk":
-			#Si se mueve Y no se corre walk
-			animated_sprite_2d.play("walk")
-			animated_sprite_2d.offset = Vector2(0,0)
-	else:
-	#Si se corre la animacion ataque, actualiza su offset en cada frame para mantenerlo sincronizado
-		var comodin = 1
-		if animated_sprite_2d.flip_h:
-			comodin = -1
-		animated_sprite_2d.offset = Vector2(28 * comodin,0)
-	##offset atack 28 pixeles
-	#----------Aplica animaciones----------------
-	#-----------------Cambia la direccion a la que mira-----------------
-	if direction < 0:
-		if !contenedor_sprites_parry.visible:
-			contenedor_sprites_parry.scale.x = -1
-		controlador_ataque.scale.x = -1#Controla la direccion del ataque
-		animated_sprite_2d.flip_h = true#Flipea el sprite
-		if collision_shape.position.x < _position_x_collision_shape:
-			#Actualiza la posicion del collisionshape de forma progresiva
-			collision_shape.position.x += _velocidad_flip_collision_shape * delta
-	elif direction > 0:
-		if !contenedor_sprites_parry.visible:
-			contenedor_sprites_parry.scale.x = 1
-		controlador_ataque.scale.x = 1
-		animated_sprite_2d.flip_h = false
-		if collision_shape.position.x > -_position_x_collision_shape:
-			#Actualiza la posicion del collisionshape de forma progresiva
-			collision_shape.position.x -= _velocidad_flip_collision_shape * delta
-	#-----------------Cambia la direccion a la que mira-----------------
+	#if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		#if controlador_ataque.ataque_activado == false:
+			##Si ya se activo el ataque, evita volver a activar la animacion
+			#animated_sprite_2d.play("atack")
+		#controlador_ataque.activar_ataque()
+	## Gravedad
+	#if not is_on_floor():
+		#if Input.is_action_pressed("ui_accept") and velocity.y < 0:
+			#velocity.y += gravedad * jump_hold_gravity_multiplier * delta
+		#else:
+			#velocity.y += gravedad * delta
+	## Saltar
+	#if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		#velocity.y = jump_velocity
+	## Movimiento horizontal
+	#var direction := Input.get_axis("ui_left", "ui_right")
+	#velocity.x = direction * speed
+	#if Input.is_action_pressed("run_shift"):#Especie de dash o correr
+		#velocity.x = velocity.x * 2
+	#
+	##----------Aplica animaciones----------------
+	#if animated_sprite_2d.animation != "atack" or (animated_sprite_2d.animation == "atack" and animated_sprite_2d.frame_progress == 1.0):
+	##(Si NO se corre la animacion ataque) O (Se corre la animacion ataque Y ya termino de reproducirse)
+		#if direction == 0 and animated_sprite_2d.animation != "idle":
+			##Si no se mueve Y no se corre idle
+			#animated_sprite_2d.play("idle")
+			#animated_sprite_2d.offset = Vector2(0,0)
+		#elif  direction != 0 and animated_sprite_2d.animation != "walk":
+			##Si se mueve Y no se corre walk
+			#animated_sprite_2d.play("walk")
+			#animated_sprite_2d.offset = Vector2(0,0)
+	#else:
+	##Si se corre la animacion ataque, actualiza su offset en cada frame para mantenerlo sincronizado
+		#var comodin = 1
+		#if animated_sprite_2d.flip_h:
+			#comodin = -1
+		#animated_sprite_2d.offset = Vector2(28 * comodin,0)
+	###offset atack 28 pixeles
+	##----------Aplica animaciones----------------
+	##-----------------Cambia la direccion a la que mira-----------------
+	#if direction < 0:
+		#if !contenedor_sprites_parry.visible:
+			#contenedor_sprites_parry.scale.x = -1
+		#controlador_ataque.scale.x = -1#Controla la direccion del ataque
+		#animated_sprite_2d.flip_h = true#Flipea el sprite
+		#if collision_shape.position.x < _position_x_collision_shape:
+			##Actualiza la posicion del collisionshape de forma progresiva
+			#collision_shape.position.x += _velocidad_flip_collision_shape * delta
+	#elif direction > 0:
+		#if !contenedor_sprites_parry.visible:
+			#contenedor_sprites_parry.scale.x = 1
+		#controlador_ataque.scale.x = 1
+		#animated_sprite_2d.flip_h = false
+		#if collision_shape.position.x > -_position_x_collision_shape:
+			##Actualiza la posicion del collisionshape de forma progresiva
+			#collision_shape.position.x -= _velocidad_flip_collision_shape * delta
+	##-----------------Cambia la direccion a la que mira-----------------
 	aplicar_alteraciones()
 	# Aplicar movimiento
 	move_and_slide()
