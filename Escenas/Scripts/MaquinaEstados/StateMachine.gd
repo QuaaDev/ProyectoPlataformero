@@ -1,0 +1,41 @@
+class_name StateMachine extends Node
+@onready var controlled_node = self.owner##Contiene referencia al nodo raiz de la escena
+
+@export var default_state : StateBase
+
+var current_state:StateBase = null
+func _ready() -> void:
+	call_deferred("_state_default_start")
+func _state_default_start() -> void:
+	current_state = default_state
+	_state_start()
+func _state_start() -> void:
+	prints("StateMachine",controlled_node.name, "start state", current_state.name)
+	current_state.controlled_node = controlled_node
+	current_state.state_machine = self
+	current_state.start()
+func change_to(new_state:String) -> void:
+	if current_state and current_state.has_method("end"):
+		current_state.end()
+	current_state = get_node(new_state)
+	_state_start()
+
+#region metodos que se ejecutan solitos
+
+func _process(delta:float) -> void:
+	if current_state and current_state.has_method("_process"):
+		current_state._process(delta)
+func _physics_process(delta: float) -> void:
+	if current_state and current_state.has_method("_physics_process"):
+		current_state._physics_process(delta)
+func _input(event: InputEvent) -> void:
+	if current_state and current_state.has_method("_input"):
+		current_state._input(event)
+func _unhandled_input(event: InputEvent) -> void:
+	if current_state and current_state.has_method("_unhandled_input"):
+		current_state._unhandled_input(event)
+func _unhandled_key_input(event: InputEvent) -> void:
+	if current_state and current_state.has_method("_unhandled_input"):
+		current_state._unhandled_key_input(event)
+	
+#endregion
