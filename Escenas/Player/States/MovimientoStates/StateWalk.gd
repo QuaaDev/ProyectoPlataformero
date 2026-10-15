@@ -1,16 +1,19 @@
 extends StatePlayerMovimiento
 #StateWalk
-var direction : float
-
 func _physics_process(delta: float) -> void:
 	aplicar_gravedad(delta)
 	direction = Input.get_axis("ui_left", "ui_right")
 	if direction == 0:
 		state_machine.change_to("StateIdle")
 		return
+	if Input.is_action_just_pressed("ui_accept") and player.is_on_floor():
+		state_machine.change_to("StateStartJumpRun")
+		return
+	if Input.is_action_pressed("run_shift") and player.is_on_floor():
+		state_machine.change_to("StateRun")
+		return
 	player.velocity.x = direction * player.speed
 
-func _process(_delta: float) -> void:
-	if direction != 0:
-		if !player.animated_sprite_2d.animation == "walk":
+func start() -> void:
+	if !player.animated_sprite_2d.animation == "walk":
 			player.animated_sprite_2d.play("walk")

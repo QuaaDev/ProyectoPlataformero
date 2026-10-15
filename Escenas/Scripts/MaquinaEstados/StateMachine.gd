@@ -17,7 +17,8 @@ func _state_start() -> void:
 	prints("StateMachine",controlled_node.name, "start state", current_state.name)
 	current_state.controlled_node = controlled_node
 	current_state.state_machine = self
-	current_state.start()
+	if current_state and current_state.has_method("start"):
+		current_state.start()
 
 func change_to(new_state:String) -> void:
 	if current_state and current_state.has_method("end"):

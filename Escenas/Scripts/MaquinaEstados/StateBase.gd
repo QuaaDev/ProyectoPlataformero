@@ -7,10 +7,3 @@ func _ready() -> void:
 	self.process_mode = Node.PROCESS_MODE_DISABLED
 	if controlled_node is Player:
 		player = controlled_node
-#region funciones comunes
-func start():
-	pass
-
-func end():
-	pass
-#endregion

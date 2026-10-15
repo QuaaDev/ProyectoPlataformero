@@ -1,6 +1,5 @@
 extends StatePlayerMovimiento
 #StateIdle
-var direction : float
 func _physics_process(delta: float) -> void:
 	direction = Input.get_axis("ui_left", "ui_right")
 	aplicar_gravedad(delta)
@@ -13,7 +12,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		player.velocity.x = 0
 
-func _process(_delta: float) -> void:
-	if direction == 0:
-		if !player.animated_sprite_2d.animation == "idle":
+func start() -> void:
+	if !player.animated_sprite_2d.animation == "idle":
 			player.animated_sprite_2d.play("idle")

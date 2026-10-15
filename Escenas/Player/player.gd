@@ -38,21 +38,6 @@ func _physics_process(delta):
 			##Si ya se activo el ataque, evita volver a activar la animacion
 			#animated_sprite_2d.play("atack")
 		#controlador_ataque.activar_ataque()
-	# Gravedad
-	#if not is_on_floor():
-		#if Input.is_action_pressed("ui_accept") and velocity.y < 0:
-			#velocity.y += gravedad * jump_hold_gravity_multiplier * delta
-		#else:
-			#velocity.y += gravedad * delta
-	## Saltar
-	#if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		#velocity.y = jump_velocity
-	## Movimiento horizontal
-	#var direction := Input.get_axis("ui_left", "ui_right")
-	#velocity.x = direction * speed
-	#if Input.is_action_pressed("run_shift"):#Especie de dash o correr
-		#velocity.x = velocity.x * 2
-	#
 	##----------Aplica animaciones----------------
 	#if animated_sprite_2d.animation != "atack" or (animated_sprite_2d.animation == "atack" and animated_sprite_2d.frame_progress == 1.0):
 	##(Si NO se corre la animacion ataque) O (Se corre la animacion ataque Y ya termino de reproducirse)

@@ -1,0 +1,10 @@
+extends StatePlayerMovimiento
+
+func _physics_process(delta: float) -> void:
+	if not player.is_on_floor():
+		if Input.is_action_pressed("ui_accept") and player.velocity.y < 0:
+			player.velocity.y += gravedad * player.jump_hold_gravity_multiplier * delta
+		else:
+			player.velocity.y += gravedad * delta
+	else:
+		state_machine.change_to("StateWalk")
