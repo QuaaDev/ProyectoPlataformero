@@ -2,7 +2,7 @@ class_name StateMachine extends Node
 @onready var controlled_node = self.owner##Contiene referencia al nodo raiz de la escena
 
 @export var default_state : StateBase
-
+#https://www.youtube.com/watch?v=bX-C6C03Jnc
 var current_state:StateBase = null
 func _ready() -> void:
 	call_deferred("_state_default_start")
