@@ -38,7 +38,7 @@ func _physics_process(delta):
 			##Si ya se activo el ataque, evita volver a activar la animacion
 			#animated_sprite_2d.play("atack")
 		#controlador_ataque.activar_ataque()
-	## Gravedad
+	# Gravedad
 	#if not is_on_floor():
 		#if Input.is_action_pressed("ui_accept") and velocity.y < 0:
 			#velocity.y += gravedad * jump_hold_gravity_multiplier * delta

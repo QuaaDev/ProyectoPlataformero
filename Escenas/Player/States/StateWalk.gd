@@ -1,8 +1,9 @@
-extends StateBase
+extends StatePlayerMovimiento
 #StateWalk
 var direction : float
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	aplicar_gravedad(delta)
 	direction = Input.get_axis("ui_left", "ui_right")
 	if direction == 0:
 		state_machine.change_to("StateIdle")
