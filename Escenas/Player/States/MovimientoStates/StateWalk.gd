@@ -12,7 +12,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("run_shift") and player.is_on_floor():
 		state_machine.change_to("StateRun")
 		return
-	player.velocity.x = direction * player.speed
+	aplicar_fuerza_horizontal(direction, player.speed, multiplicador_fuerza_horizontal)
 
 func start() -> void:
 	if !player.animated_sprite_2d.animation == "walk":

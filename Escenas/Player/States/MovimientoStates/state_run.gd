@@ -1,5 +1,4 @@
 extends StatePlayerMovimiento
-@export var multiplicador_velocidad : float##Por cuanto multiplica la velocidad base
 func _physics_process(delta: float) -> void:
 	aplicar_gravedad(delta)
 	direction = Input.get_axis("ui_left", "ui_right")
@@ -12,4 +11,4 @@ func _physics_process(delta: float) -> void:
 	if !Input.is_action_pressed("run_shift"):
 		state_machine.change_to("StateWalk")
 		return
-	player.velocity.x = direction * (player.speed * multiplicador_velocidad)
+	aplicar_fuerza_horizontal(direction, player.speed, multiplicador_fuerza_horizontal)

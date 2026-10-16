@@ -231,6 +231,7 @@ default_state = NodePath("StateIdle")
 
 [node name="StateIdleJump" type="Node" parent="StateMachineMovimiento" unique_id=960456662]
 script = ExtResource("8_blf5c")
+multiplicador_fuerza_horizontal = 0.6
 
 [node name="StateIdle" type="Node" parent="StateMachineMovimiento" unique_id=1002314238]
 script = ExtResource("8_w3hjt")
@@ -243,10 +244,12 @@ script = ExtResource("10_0023f")
 
 [node name="StateStartJumpRun" type="Node" parent="StateMachineMovimiento" unique_id=1147924810]
 script = ExtResource("12_0p8q8")
+velocidad_horizontal = 30.0
+fuerza_de_salto = -450.0
 
 [node name="StateJumpRun" type="Node" parent="StateMachineMovimiento" unique_id=1862635725]
 script = ExtResource("13_2q1ee")
 
 [node name="StateRun" type="Node" parent="StateMachineMovimiento" unique_id=413534446]
 script = ExtResource("14_ddh5s")
-multiplicador_velocidad = 1.5
+multiplicador_fuerza_horizontal = 2.0
