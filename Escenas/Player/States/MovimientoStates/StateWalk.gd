@@ -7,7 +7,7 @@ func _physics_process(delta: float) -> void:
 		state_machine.change_to("StateIdle")
 		return
 	if Input.is_action_just_pressed("ui_accept") and player.is_on_floor():
-		state_machine.change_to("StateStartJumpRun")
+		state_machine.change_to("StateStartJumpWalk")
 		return
 	if Input.is_action_pressed("run_shift") and player.is_on_floor():
 		state_machine.change_to("StateRun")

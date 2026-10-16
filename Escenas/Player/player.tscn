@@ -14,6 +14,8 @@
 [ext_resource type="Script" uid="uid://y4v6rr0b14qu" path="res://Escenas/Player/States/MovimientoStates/state_start_jump_run.gd" id="12_0p8q8"]
 [ext_resource type="Script" uid="uid://bar23ilsvgqsr" path="res://Escenas/Player/States/MovimientoStates/state_jump_run.gd" id="13_2q1ee"]
 [ext_resource type="Script" uid="uid://w5je7ep60sq1" path="res://Escenas/Player/States/MovimientoStates/state_run.gd" id="14_ddh5s"]
+[ext_resource type="Script" uid="uid://ctoq1kv71u4fv" path="res://Escenas/Player/States/MovimientoStates/state_start_jump_walk.gd" id="15_28rwi"]
+[ext_resource type="Script" uid="uid://b6lmjsnphtujy" path="res://Escenas/Player/States/MovimientoStates/state_jump_walk.gd" id="16_wngqx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(38, 127)
@@ -244,12 +246,21 @@ script = ExtResource("10_0023f")
 
 [node name="StateStartJumpRun" type="Node" parent="StateMachineMovimiento" unique_id=1147924810]
 script = ExtResource("12_0p8q8")
-velocidad_horizontal = 30.0
-fuerza_de_salto = -450.0
+velocidad_horizontal = 200.0
+fuerza_de_salto = -400.0
 
 [node name="StateJumpRun" type="Node" parent="StateMachineMovimiento" unique_id=1862635725]
 script = ExtResource("13_2q1ee")
+multiplicador_fuerza_horizontal = 2.0
 
 [node name="StateRun" type="Node" parent="StateMachineMovimiento" unique_id=413534446]
 script = ExtResource("14_ddh5s")
 multiplicador_fuerza_horizontal = 2.0
+
+[node name="StateStartJumpWalk" type="Node" parent="StateMachineMovimiento" unique_id=475956111]
+script = ExtResource("15_28rwi")
+velocidad_horizontal = 30.0
+fuerza_de_salto = -450.0
+
+[node name="StateJumpWalk" type="Node" parent="StateMachineMovimiento" unique_id=1271079408]
+script = ExtResource("16_wngqx")

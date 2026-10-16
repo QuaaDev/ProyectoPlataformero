@@ -8,5 +8,5 @@ func _physics_process(delta: float) -> void:
 		else:
 			player.velocity.y += gravedad * delta
 	else:
-		state_machine.change_to("StateWalk")
+		state_machine.change_to("StateRun")
 	aplicar_fuerza_horizontal(direction, player.speed, multiplicador_fuerza_horizontal)
