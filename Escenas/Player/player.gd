@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Player
 signal player_a_muerto
 
+@onready var label_state: Label = $Label
 @export var vida : int = 5
 @export var speed := 200.0
 @export var jump_velocity: float = -400.0
@@ -141,7 +142,9 @@ func recibir_daño(cantidad : int) -> void:
 		else:
 			print("Jeje soy invulnerable")
 
-
+func cambiar_label_state(valor : String) -> void:
+	label_state.text = valor
+	
 func timeout_invulnerabilidad() -> void:
 	_invulnerable = false
 	

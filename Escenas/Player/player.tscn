@@ -264,3 +264,10 @@ fuerza_de_salto = -450.0
 
 [node name="StateJumpWalk" type="Node" parent="StateMachineMovimiento" unique_id=1271079408]
 script = ExtResource("16_wngqx")
+
+[node name="Label" type="Label" parent="." unique_id=26239396]
+offset_left = -21.0
+offset_top = -116.0
+offset_right = 19.0
+offset_bottom = -93.0
+text = "State"
