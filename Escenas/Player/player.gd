@@ -31,8 +31,8 @@ func _ready() -> void:
 	_position_x_collision_shape = -collision_shape.position.x
 	invulnerabilidad.wait_time = invulnerabilidad_al_daño
 	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
-	#animated_sprite_2d.play("idle")#Activa la animacion
 func _physics_process(delta):
+	var direction = Input.get_axis("ui_left", "ui_right")
 	procesar_parry(delta)
 	#if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		#if controlador_ataque.ataque_activado == false:
@@ -59,22 +59,22 @@ func _physics_process(delta):
 	###offset atack 28 pixeles
 	##----------Aplica animaciones----------------
 	##-----------------Cambia la direccion a la que mira-----------------
-	#if direction < 0:
-		#if !contenedor_sprites_parry.visible:
-			#contenedor_sprites_parry.scale.x = -1
-		#controlador_ataque.scale.x = -1#Controla la direccion del ataque
-		#animated_sprite_2d.flip_h = true#Flipea el sprite
-		#if collision_shape.position.x < _position_x_collision_shape:
-			##Actualiza la posicion del collisionshape de forma progresiva
-			#collision_shape.position.x += _velocidad_flip_collision_shape * delta
-	#elif direction > 0:
-		#if !contenedor_sprites_parry.visible:
-			#contenedor_sprites_parry.scale.x = 1
-		#controlador_ataque.scale.x = 1
-		#animated_sprite_2d.flip_h = false
-		#if collision_shape.position.x > -_position_x_collision_shape:
-			##Actualiza la posicion del collisionshape de forma progresiva
-			#collision_shape.position.x -= _velocidad_flip_collision_shape * delta
+	if direction < 0:
+		if !contenedor_sprites_parry.visible:
+			contenedor_sprites_parry.scale.x = -1
+		controlador_ataque.scale.x = -1#Controla la direccion del ataque
+		animated_sprite_2d.flip_h = true#Flipea el sprite
+		if collision_shape.position.x < _position_x_collision_shape:
+			#Actualiza la posicion del collisionshape de forma progresiva
+			collision_shape.position.x += _velocidad_flip_collision_shape * delta
+	elif direction > 0:
+		if !contenedor_sprites_parry.visible:
+			contenedor_sprites_parry.scale.x = 1
+		controlador_ataque.scale.x = 1
+		animated_sprite_2d.flip_h = false
+		if collision_shape.position.x > -_position_x_collision_shape:
+			#Actualiza la posicion del collisionshape de forma progresiva
+			collision_shape.position.x -= _velocidad_flip_collision_shape * delta
 	##-----------------Cambia la direccion a la que mira-----------------
 	aplicar_alteraciones()
 	# Aplicar movimiento
