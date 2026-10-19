@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Player
 signal player_a_muerto
+signal player_recibe_daño(cantidad: int)
+signal player_expiro_parry
 
 @onready var label_state: Label = $Label
 @export var vida : int = 5
@@ -26,6 +28,8 @@ var administrador_mundo_node : administrador_mundo
 @onready var contenedor_sprites_parry: Node2D = $ContenedorSpritesParry
 var _velocidad_flip_collision_shape : float = 100##Controla la transicion del collisionshape cuando el sprite se le aplica flip_h
 var _position_x_collision_shape : float##Controla a donde se va a reposicionar el collisionshape
+var aplicar_input_movimiento : bool = true##Bandera para statemachine
+var aplicar_input_combate : bool = true##Bandera para statemachine
 func _ready() -> void:
 	contenedor_sprites_parry.visible = false
 	_position_x_collision_shape = -collision_shape.position.x
@@ -83,23 +87,35 @@ func _physics_process(delta):
 #Al recibir daño en el parry, desactiva el parry junto a la invulnerabilidad.
 #Al realizar un parry, los cd se resetean para permitir otro parry.
 func procesar_parry(delta : float) -> void:##Se encarga de administrar el parry
+	animar_sprite_parry(delta)
+	avanzar_contadores_parry(delta)
+	if Input.is_action_just_pressed("click_derecho"):
+		if puedo_usar_parry():##Si se puede usar el parry, lo utiliza
+			usar_parry()
+		else:
+			print("Aun no se puede usar el Parry!")
+func animar_sprite_parry(delta : float) -> void:
 	if contenedor_sprites_parry.visible:
 		contador_duracion_max_anim_parry += delta
 		if contador_duracion_max_anim_parry > duracion_max_anim_parry:
 			contenedor_sprites_parry.visible = false
 			contador_duracion_max_anim_parry = 0
+func avanzar_contadores_parry(delta : float) -> void:
 	contador_duracion_parry += delta
 	contador_cd_parry += delta
 	if contador_duracion_parry > duracion_parry: #Termina la vulnerabilidad al pasar el tiempo
 		_parry = false
-	if Input.is_action_just_pressed("click_derecho"):
-		if contador_cd_parry > cd_parry:##Si se puede usar el parry, lo utiliza
-			print("Uso Parry!")
-			contador_cd_parry = 0#resetea el contador
-			contador_duracion_parry = 0#resetea el contador
-			_parry = true#activa el parry
-		else:
-			print("Aun no se puede usar el Parry!")
+		player_expiro_parry.emit()
+func usar_parry() -> void:
+	print("Uso Parry!")
+	contador_cd_parry = 0#resetea el contador
+	contador_duracion_parry = 0#resetea el contador
+	_parry = true#activa el parry
+func puedo_usar_parry() -> bool:
+	if contador_cd_parry > cd_parry:
+		return true
+	else:
+		return false
 
 func aplicar_alteraciones() -> void:##Se encarga de aplicar todos los efectos en la carpeta de efectos
 	var efectos_aplicados : Array#Almacena que efectos fueron aplicados
@@ -124,6 +140,7 @@ func comprobar_clase_en_array(lista : Array, clase : Variant) -> bool:##Recibe u
 	return false
 
 func recibir_daño(cantidad : int) -> void:
+	player_recibe_daño.emit(cantidad)
 	if _parry:#Si el parry esta activo
 		_parry = false #Desactiva el parry
 		contador_duracion_parry = 100##Permite otra activacion de parry

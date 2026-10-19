@@ -277,8 +277,9 @@ offset_right = 19.0
 offset_bottom = -93.0
 text = "State"
 
-[node name="StateMachineCombate" type="Node" parent="." unique_id=1650536085]
+[node name="StateMachineCombate" type="Node" parent="." unique_id=1650536085 node_paths=PackedStringArray("default_state")]
 script = ExtResource("7_b4q5l")
+default_state = NodePath("StateCombateIdle")
 
 [node name="StateCombateIdle" type="Node" parent="StateMachineCombate" unique_id=864901943]
 script = ExtResource("17_3jy6a")
