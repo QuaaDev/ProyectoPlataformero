@@ -16,6 +16,11 @@
 [ext_resource type="Script" uid="uid://w5je7ep60sq1" path="res://Escenas/Player/States/MovimientoStates/state_run.gd" id="14_ddh5s"]
 [ext_resource type="Script" uid="uid://ctoq1kv71u4fv" path="res://Escenas/Player/States/MovimientoStates/state_start_jump_walk.gd" id="15_28rwi"]
 [ext_resource type="Script" uid="uid://b6lmjsnphtujy" path="res://Escenas/Player/States/MovimientoStates/state_jump_walk.gd" id="16_wngqx"]
+[ext_resource type="Script" uid="uid://bv6avjm7sdjml" path="res://Escenas/Player/States/CombateStates/state_combate_idle.gd" id="17_3jy6a"]
+[ext_resource type="Script" uid="uid://38m1k8axfmtf" path="res://Escenas/Player/States/CombateStates/state_start_parry.gd" id="18_escu2"]
+[ext_resource type="Script" uid="uid://bhwg46tmoyegx" path="res://Escenas/Player/States/CombateStates/state_failed_parry.gd" id="19_m68nx"]
+[ext_resource type="Script" uid="uid://be5ic20rqpysm" path="res://Escenas/Player/States/CombateStates/state_successful_parry.gd" id="20_afcsm"]
+[ext_resource type="Script" uid="uid://dedjt8ju6ydqc" path="res://Escenas/Player/States/CombateStates/state_atack.gd" id="21_jkv7q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(38, 127)
@@ -271,3 +276,21 @@ offset_top = -116.0
 offset_right = 19.0
 offset_bottom = -93.0
 text = "State"
+
+[node name="StateMachineCombate" type="Node" parent="." unique_id=1650536085]
+script = ExtResource("7_b4q5l")
+
+[node name="StateCombateIdle" type="Node" parent="StateMachineCombate" unique_id=864901943]
+script = ExtResource("17_3jy6a")
+
+[node name="StateStartParry" type="Node" parent="StateMachineCombate" unique_id=11839064]
+script = ExtResource("18_escu2")
+
+[node name="StateFailedParry" type="Node" parent="StateMachineCombate" unique_id=105823992]
+script = ExtResource("19_m68nx")
+
+[node name="StateSuccessfulParry" type="Node" parent="StateMachineCombate" unique_id=1992651768]
+script = ExtResource("20_afcsm")
+
+[node name="StateAtack" type="Node" parent="StateMachineCombate" unique_id=1022384920]
+script = ExtResource("21_jkv7q")
