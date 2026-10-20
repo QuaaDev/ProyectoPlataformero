@@ -26,6 +26,7 @@ var administrador_mundo_node : administrador_mundo
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var contenedor_sprites_parry: Node2D = $ContenedorSpritesParry
+@onready var state_machine_combate: StateMachine = $StateMachineCombate
 var _velocidad_flip_collision_shape : float = 100##Controla la transicion del collisionshape cuando el sprite se le aplica flip_h
 var _position_x_collision_shape : float##Controla a donde se va a reposicionar el collisionshape
 var aplicar_input_movimiento : bool = true##Bandera para statemachine
@@ -37,7 +38,9 @@ func _ready() -> void:
 	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
 func _physics_process(delta):
 	var direction = Input.get_axis("ui_left", "ui_right")
-	procesar_parry(delta)
+	animar_sprite_parry(delta)
+	avanzar_contadores_parry(delta)
+	#procesar_parry(delta)
 	#if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		#if controlador_ataque.ataque_activado == false:
 			##Si ya se activo el ataque, evita volver a activar la animacion
@@ -86,9 +89,7 @@ func _physics_process(delta):
 #Al usar el parry, se es inmune a TODO el daño.
 #Al recibir daño en el parry, desactiva el parry junto a la invulnerabilidad.
 #Al realizar un parry, los cd se resetean para permitir otro parry.
-func procesar_parry(delta : float) -> void:##Se encarga de administrar el parry
-	animar_sprite_parry(delta)
-	avanzar_contadores_parry(delta)
+func procesar_parry(_delta : float) -> void:##Se encarga de administrar el parry
 	if Input.is_action_just_pressed("click_derecho"):
 		if puedo_usar_parry():##Si se puede usar el parry, lo utiliza
 			usar_parry()
@@ -116,7 +117,12 @@ func puedo_usar_parry() -> bool:
 		return true
 	else:
 		return false
-
+func parry_exitoso() -> void:
+	_parry = false #Desactiva el parry
+	contador_duracion_parry = 100##Permite otra activacion de parry
+	contador_cd_parry = 100##Permite otra activacion de parry
+	print("Parry exitoso! Permitiendo Parry extra.")
+	contenedor_sprites_parry.visible = true
 func aplicar_alteraciones() -> void:##Se encarga de aplicar todos los efectos en la carpeta de efectos
 	var efectos_aplicados : Array#Almacena que efectos fueron aplicados
 	for i in carpet_alteraciones.get_children():#Explora la carpeta de efectos
@@ -141,13 +147,7 @@ func comprobar_clase_en_array(lista : Array, clase : Variant) -> bool:##Recibe u
 
 func recibir_daño(cantidad : int) -> void:
 	player_recibe_daño.emit(cantidad)
-	if _parry:#Si el parry esta activo
-		_parry = false #Desactiva el parry
-		contador_duracion_parry = 100##Permite otra activacion de parry
-		contador_cd_parry = 100##Permite otra activacion de parry
-		print("Parry exitoso! Permitiendo Parry extra.")
-		contenedor_sprites_parry.visible = true
-	else:
+	if state_machine_combate.current_state.name != "StateStartParry":#Si esta activo el parry
 		if !_invulnerable:#Si es vulnerable
 			print("Recibo daño! ",cantidad)
 			invulnerabilidad.start()#Activa el timer de invulnerabilidad

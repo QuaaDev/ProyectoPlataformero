@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 	#Si el contador llego al maximo, termina de castear y libera al personaje
 		casteando_habilidad = false
 		self.get_parent().se_puede_mover = true
-		print("Termino casteo de habilidad, tiempo pasado: ",cd_casteo_habilidad_actual)
+		#print("Termino casteo de habilidad, tiempo pasado: ",cd_casteo_habilidad_actual)
 		cd_casteo_habilidad_maximo = 0
 		cd_casteo_habilidad_actual = 0
 	if (!casteando_habilidad and procesar_habilidades) and contenedor_script_habilidades.disponible_llamada_process:#Si no esta casteando ninguna habilidad
@@ -37,5 +37,5 @@ func castear_habilidad(habilidad : habilidad_base) -> void:##Actualiza los param
 	get_parent().se_puede_mover = false#No permite que se mueva
 	casteando_habilidad = true#Activa el casteo de habilidad
 	cd_casteo_habilidad_maximo = habilidad.enfriamiento_casteo_habilidad#Obtiene el cd de casteo de la habilidad
-	print(cd_casteo_habilidad_maximo)
+	#print(cd_casteo_habilidad_maximo)
 	cd_casteo_habilidad_actual = 0.0#Reinicia el contador
