@@ -1,24 +1,23 @@
 extends StateBase
-var player_recibio_daño : bool = false
-var player_expiro_parry : bool = false
+enum Resultado {PENDIENTE, EXITOSO, FALLIDO}
+var _resultado_actual : Resultado
 func _physics_process(_delta: float) -> void:
-	if player_recibio_daño:
-		state_machine.change_to("StateSuccessfulParry")
-		return
-	if player_expiro_parry:
-		state_machine.change_to("StateFailedParry")
-		return
+	match _resultado_actual:
+		Resultado.EXITOSO:
+			state_machine.change_to("StateSuccessfulParry")
+		Resultado.FALLIDO:
+			state_machine.change_to("StateFailedParry")
 func start() -> void:
+	_resultado_actual = Resultado.PENDIENTE
 	player.player_recibe_daño.connect(on_player_recibe_daño)
 	player.player_expiro_parry.connect(on_player_expiro_parry)
 	player.usar_parry()
-func end():
-	player_expiro_parry = false
-	player_recibio_daño = false
+func end() -> void:
 	player.player_recibe_daño.disconnect(on_player_recibe_daño)
 	player.player_expiro_parry.disconnect(on_player_expiro_parry)
 func on_player_recibe_daño(_cantidad : int) -> void:
-	player_recibio_daño = true
+	_resultado_actual = Resultado.EXITOSO
 
 func on_player_expiro_parry() -> void:
-	player_expiro_parry = true
+	if _resultado_actual == Resultado.PENDIENTE:
+		_resultado_actual = Resultado.FALLIDO
