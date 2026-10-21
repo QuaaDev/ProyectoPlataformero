@@ -1,0 +1,51 @@
+<mxfile host="Electron">
+  <diagram name="Página-1" id="mc76XY40TV5F0RKForIK">
+    <mxGraphModel dx="991" dy="903" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="StateMachineCombate&lt;div&gt;Player&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="354" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-4" edge="1" parent="1" source="kr_rCEc3BfVRRTtJMGOw-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="kr_rCEc3BfVRRTtJMGOw-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-13" edge="1" parent="1" source="kr_rCEc3BfVRRTtJMGOw-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" target="kr_rCEc3BfVRRTtJMGOw-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Idle" vertex="1">
+          <mxGeometry height="80" width="120" x="378" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-8" edge="1" parent="1" source="kr_rCEc3BfVRRTtJMGOw-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="kr_rCEc3BfVRRTtJMGOw-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-10" edge="1" parent="1" source="kr_rCEc3BfVRRTtJMGOw-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="593.9999999999998" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="StartParry" vertex="1">
+          <mxGeometry height="80" width="120" x="378" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-7" edge="1" parent="1" source="kr_rCEc3BfVRRTtJMGOw-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" target="kr_rCEc3BfVRRTtJMGOw-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="FailedParry" vertex="1">
+          <mxGeometry height="80" width="120" x="174" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-15" edge="1" parent="1" source="kr_rCEc3BfVRRTtJMGOw-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;" target="kr_rCEc3BfVRRTtJMGOw-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="SuccessfulParry" vertex="1">
+          <mxGeometry height="80" width="120" x="590" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-14" edge="1" parent="1" source="kr_rCEc3BfVRRTtJMGOw-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;" target="kr_rCEc3BfVRRTtJMGOw-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kr_rCEc3BfVRRTtJMGOw-12" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Atack" vertex="1">
+          <mxGeometry height="80" width="120" x="378" y="240" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
