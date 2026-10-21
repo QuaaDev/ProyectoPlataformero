@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_u4u6t"]
 [ext_resource type="Script" uid="uid://kyhtyjhaefqw" path="res://Escenas/Player/ataque.gd" id="3_rs2dv"]
 [ext_resource type="Texture2D" uid="uid://7ds821kq2873" path="res://Assets/atack_animation.png" id="4_5geq2"]
+[ext_resource type="Texture2D" uid="uid://b8ag508a2b88t" path="res://Assets/HolySlash_A_spritesheet.png" id="4_escu2"]
 [ext_resource type="Texture2D" uid="uid://dftrmutgvgn5s" path="res://Assets/prueba_frames_idle.png" id="4_kxdp4"]
 [ext_resource type="Texture2D" uid="uid://tjs7ihtcbj3w" path="res://Assets/walk_animation.png" id="5_djt6s"]
 [ext_resource type="Script" uid="uid://38gxmkftaw85" path="res://Escenas/Scripts/MaquinaEstados/StateMachine.gd" id="7_b4q5l"]
@@ -24,6 +25,49 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(38, 127)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m68nx"]
+atlas = ExtResource("4_escu2")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afcsm"]
+atlas = ExtResource("4_escu2")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkv7q"]
+atlas = ExtResource("4_escu2")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4ckn"]
+atlas = ExtResource("4_escu2")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3b13"]
+atlas = ExtResource("4_escu2")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c5mru"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m68nx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afcsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkv7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4ckn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3b13")
+}],
+"loop": 0,
+"name": &"Atack",
+"speed": 10.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c5mru"]
 size = Vector2(87, 125)
@@ -195,12 +239,22 @@ zoom = Vector2(0.7, 0.7)
 one_shot = true
 
 [node name="Ataque" type="Node2D" parent="." unique_id=894772285]
+visible = false
 script = ExtResource("3_rs2dv")
 
 [node name="Area2D" type="Area2D" parent="Ataque" unique_id=1017357247]
 collision_layer = 0
 collision_mask = 4
 monitoring = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ataque/Area2D" unique_id=835744298]
+visible = false
+position = Vector2(44.5, -7)
+scale = Vector2(1.390625, 1.9375)
+sprite_frames = SubResource("SpriteFrames_c5mru")
+animation = &"Atack"
+frame = 4
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ataque/Area2D" unique_id=28318201]
 position = Vector2(45.5, -7.5)

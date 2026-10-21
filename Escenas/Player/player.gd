@@ -41,11 +41,6 @@ func _physics_process(delta):
 	animar_sprite_parry(delta)
 	avanzar_contadores_parry(delta)
 	#procesar_parry(delta)
-	#if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		#if controlador_ataque.ataque_activado == false:
-			##Si ya se activo el ataque, evita volver a activar la animacion
-			#animated_sprite_2d.play("atack")
-		#controlador_ataque.activar_ataque()
 	##----------Aplica animaciones----------------
 	#if animated_sprite_2d.animation != "atack" or (animated_sprite_2d.animation == "atack" and animated_sprite_2d.frame_progress == 1.0):
 	##(Si NO se corre la animacion ataque) O (Se corre la animacion ataque Y ya termino de reproducirse)

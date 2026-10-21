@@ -25,7 +25,7 @@ func desactivar_ataque() -> void:
 	ataque_activado = false
 	enemigo_impactado = false
 	contador_delta = 0
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if ataque_activado:#Si el ataque esta activado
 		contador_delta += delta#Empieza a contar el tiempo transcurrido
 		if contador_delta >= .6:#Si pasa mas de 0.3 segundos
