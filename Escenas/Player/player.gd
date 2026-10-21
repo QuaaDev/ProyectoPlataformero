@@ -3,8 +3,10 @@ class_name Player
 signal player_a_muerto
 signal player_recibe_daño(cantidad: int)
 signal player_expiro_parry
+@onready var label_state: Label = $LabelStateMovimiento
+@onready var label_state_combate: Label = $LabelStateCombate
 
-@onready var label_state: Label = $Label
+
 @export var vida : int = 5
 @export var speed := 200.0
 @export var jump_velocity: float = -400.0
@@ -156,7 +158,8 @@ func recibir_daño(cantidad : int) -> void:
 
 func cambiar_label_state(valor : String) -> void:
 	label_state.text = valor
-	
+func cambiar_label_combat_state(valor : String) -> void:
+	label_state_combate.text = valor
 func timeout_invulnerabilidad() -> void:
 	_invulnerable = false
 	
