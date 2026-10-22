@@ -2,7 +2,7 @@ extends StateMachine
 class_name StateMachineCombate
 
 func _state_start() -> void:
-	prints("StateMachine",controlled_node.name, "start state", current_state.name)
+	#prints("StateMachine",controlled_node.name, "start state", current_state.name)
 	if controlled_node.has_method("cambiar_label_combat_state"):
 		controlled_node.cambiar_label_combat_state(current_state.name)
 	current_state.controlled_node = controlled_node
