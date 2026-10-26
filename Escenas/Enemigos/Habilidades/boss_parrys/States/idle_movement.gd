@@ -1,6 +1,16 @@
 extends StateBaseEnemy
 @export var distancia_ideal : float##Distancia ideal a mantener entre enemigo y player
 @export var margen_tolerancia : float##Margen de tolerancia a distancia ideal
+@export var fuerza_salto_x_raycast : float##Fuerza aplicada al hacer salto con raycast
+@export var fuerza_salto_y_raycast : float##Fuerza aplicada al hacer salto con raycast
+var ray_cast_derecho : RayCast2D
+var ray_cast_izquierdo : RayCast2D
+
+func _ready() -> void:
+	super()
+	ray_cast_derecho = entidad_hostil.get_node("RayCastDerecho")
+	ray_cast_izquierdo = entidad_hostil.get_node("RayCastIzquierdo")
+
 func _physics_process(delta: float) -> void:
 	var distancia_yo_player := get_distancia_entre_yo_player()
 	actualizar_dir()
@@ -8,12 +18,28 @@ func _physics_process(delta: float) -> void:
 	
 	var distancia_min := distancia_ideal - margen_tolerancia
 	var distancia_max := distancia_ideal + margen_tolerancia
-	if distancia_yo_player > distancia_max:
-		# Muy lejos: acercarse
-		entidad_hostil.velocity.x = dir.x * velocidad_horizontal
-	elif distancia_yo_player < distancia_min:
-		# Muy cerca: alejarse
-		entidad_hostil.velocity.x = (-dir.x * velocidad_horizontal) * .85
-	else:
-		# Dentro de la banda: quedarse quieto
-		entidad_hostil.velocity.x = 0.0
+	
+	if entidad_hostil.is_on_floor():
+		if ray_cast_derecho.is_colliding():
+				#Si termina contra la pared, realiza un salto para reposicionarse
+				entidad_hostil.velocity.y += -fuerza_salto_y_raycast
+				entidad_hostil.velocity.x += -fuerza_salto_x_raycast
+				print("Ray cast derecho chocando!!")
+				return
+		elif ray_cast_izquierdo.is_colliding():
+			#Si termina contra la pared, realiza un salto para reposicionarse
+			entidad_hostil.se_puede_mover = false
+			entidad_hostil.velocity.y += -fuerza_salto_y_raycast
+			entidad_hostil.velocity.x += fuerza_salto_x_raycast
+			print("Ray cast izquierdo chocando!!")
+			return
+
+		if distancia_yo_player > distancia_max:
+			# Muy lejos: acercarse
+			entidad_hostil.velocity.x = dir.x * velocidad_horizontal
+		elif distancia_yo_player < distancia_min:
+			# Muy cerca: alejarse
+			entidad_hostil.velocity.x = (-dir.x * velocidad_horizontal) * .85
+		else:
+			# Dentro de la banda: quedarse quieto
+			entidad_hostil.velocity.x = 0.0

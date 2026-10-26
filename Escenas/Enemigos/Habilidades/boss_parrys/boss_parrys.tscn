@@ -89,4 +89,6 @@ default_state = NodePath("IdleMovement")
 script = ExtResource("6_s3bst")
 distancia_ideal = 200.0
 margen_tolerancia = 20.0
+fuerza_salto_x_raycast = 1250.0
+fuerza_salto_y_raycast = 300.0
 velocidad_horizontal = 300.0
