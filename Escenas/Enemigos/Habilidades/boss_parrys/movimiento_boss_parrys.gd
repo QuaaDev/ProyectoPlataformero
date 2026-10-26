@@ -34,21 +34,21 @@ func aplicar_fuerzas_movimiento(dir : Vector2, SPEED : float, delta : float, vel
 			print("Ray cast izquierdo chocando!!")
 		if !(nodo_boss.se_puede_mover) and nodo_boss.is_on_floor():
 			nodo_boss.se_puede_mover = true
-		if abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)) > (distancia_minima_pelea * 1):
-		#Consigue la distancia entre el player y el boss. Buscara mantener la distancia definida por "distanciaminimapelea"
-			seguir_acercandose = true
-		else:
-			seguir_acercandose = false
+		#if abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)) > (distancia_minima_pelea * 1):
+		##Consigue la distancia entre el player y el boss. Buscara mantener la distancia definida por "distanciaminimapelea"
+			#seguir_acercandose = true
+		#else:
+			#seguir_acercandose = false
 
-		if seguir_acercandose:
-			if nodo_boss.se_puede_mover:
-				velocity.x = dir.x*SPEED#Aplica velocidad horizontal hacia el objetivo
-		else:
-			#Si no se tiene que seguir acercando
-			if (abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)) < ((distancia_minima_pelea * 1)/1.7)) and nodo_boss.se_puede_mover:
-				#Si la distancia entre player y boss es menor a distancia_minima/1.7 y el boss se puede mover:
-				velocity.x = (dir.x*(SPEED)) * -1
-				#El boss se empieza a alejar del player
+		#if seguir_acercandose:
+			#if nodo_boss.se_puede_mover:
+				#velocity.x = dir.x*SPEED#Aplica velocidad horizontal hacia el objetivo
+		#else:
+			##Si no se tiene que seguir acercando
+			#if (abs(abs(player.global_position.x)-abs(nodo_boss.global_position.x)) < ((distancia_minima_pelea * 1)/1.7)) and nodo_boss.se_puede_mover:
+				##Si la distancia entre player y boss es menor a distancia_minima/1.7 y el boss se puede mover:
+				#velocity.x = (dir.x*(SPEED)) * -1
+				##El boss se empieza a alejar del player
 	elif saltando_al_player:
 		if elevarse_salto:
 			velocity.y -= salto_velocidad * delta

@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_vt7dj"]
 [ext_resource type="PackedScene" uid="uid://dvj44ykfu51xe" path="res://Escenas/Enemigos/Habilidades/Constructor/procesar_habilidades.tscn" id="3_5sl46"]
 [ext_resource type="Script" uid="uid://qpeb4k2axhce" path="res://Escenas/Enemigos/Habilidades/Constructor/scripts/habilidad_base.gd" id="4_436m8"]
+[ext_resource type="Script" uid="uid://38gxmkftaw85" path="res://Escenas/Scripts/MaquinaEstados/StateMachine.gd" id="5_os6w4"]
+[ext_resource type="Script" uid="uid://d0f4m3dy84276" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/idle_movement.gd" id="6_s3bst"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(62, 126)
@@ -30,6 +32,7 @@ texture = ExtResource("2_vt7dj")
 shape = SubResource("RectangleShape2D_yoxnr")
 
 [node name="procesar_habilidades" parent="." unique_id=1247779380 instance=ExtResource("3_5sl46")]
+process_mode = 4
 script_a_correr = "uid://ej10mjk2668t"
 
 [node name="HabilidadesCarpet" type="Node" parent="procesar_habilidades" unique_id=220410047]
@@ -77,3 +80,13 @@ target_position = Vector2(52, 0)
 
 [node name="RayCastIzquierdo" type="RayCast2D" parent="." unique_id=1537938336]
 target_position = Vector2(-50, 0)
+
+[node name="StateMachineBoss" type="Node" parent="." unique_id=2041513941 node_paths=PackedStringArray("default_state")]
+script = ExtResource("5_os6w4")
+default_state = NodePath("IdleMovement")
+
+[node name="IdleMovement" type="Node" parent="StateMachineBoss" unique_id=119822936]
+script = ExtResource("6_s3bst")
+distancia_ideal = 200.0
+margen_tolerancia = 20.0
+velocidad_horizontal = 300.0

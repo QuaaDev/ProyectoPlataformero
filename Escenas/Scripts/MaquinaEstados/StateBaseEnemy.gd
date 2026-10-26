@@ -1,0 +1,12 @@
+extends StateBase
+class_name StateBaseEnemy
+
+var gravedad = ProjectSettings.get_setting("physics/2d/default_gravity")
+var dir : Vector2##Direccion a la que se encuentra player
+@export var velocidad_horizontal : float
+func get_distancia_entre_yo_player() -> float:##Obtiene la distancia entre el player y el enemigo
+	return abs(abs(entidad_hostil.player_objetivo.global_position.x)-abs(entidad_hostil.global_position.x))
+func actualizar_dir() -> void:
+	dir = entidad_hostil.obtener_dir()
+func aplicar_gravedad(delta : float) -> void:#Le aplica gravedad al player
+	entidad_hostil.velocity.y += gravedad * delta

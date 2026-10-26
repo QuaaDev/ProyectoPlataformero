@@ -18,10 +18,10 @@ var se_puede_mover := true##Controla cuando se puede mover el boneco
 var vida_actual : int##Vida actual del boss
 var vida_boss_hud : ProgressBar##Referencia al progress bar
 func _ready() -> void:
-	nodo_movimiento = Node.new()#Crea el nuevo nodo
-	nodo_movimiento.set_script(load(script_movimiento))#Le agrega el script
-	nodo_movimiento.name = "nodo_movimiento"
-	self.add_child(nodo_movimiento)
+	#nodo_movimiento = Node.new()#Crea el nuevo nodo
+	#nodo_movimiento.set_script(load(script_movimiento))#Le agrega el script
+	#nodo_movimiento.name = "nodo_movimiento"
+	#self.add_child(nodo_movimiento)
 	self.process_mode = Node.PROCESS_MODE_DISABLED#Espera a la señal para activar al boss
 	vida_actual = vida_maxima#Define su vida actual
 	var administrador_mundo_node = search_world_administrator()#Obtiene a administrador
@@ -37,19 +37,22 @@ func _ready() -> void:
 	timer.timeout.connect(timeout)#Conecta el timer
 	timer.start()#Lo empieza
 	self.aplicar_daño.connect(_recibir_daño)
-func _physics_process(delta):
+func _physics_process(_delta):
 	#------Se encarga de actualizar el navigation y el dir--------
-	if se_puede_mover:#Si se puede mover
-		if agent.is_target_reached():#Si se alcanzo el objetivo
-			pass
-		else:#Si no
-			dir = to_local(agent.get_next_path_position()).normalized()#Obtiene la direccion al proximo nodo
-	#------Se encarga de actualizar el navigation y el dir--------
+	#if se_puede_mover:#Si se puede mover
+		#if agent.is_target_reached():#Si se alcanzo el objetivo
+			#pass
+		#else:#Si no
+			#dir = to_local(agent.get_next_path_position()).normalized()#Obtiene la direccion al proximo nodo
+	##------Se encarga de actualizar el navigation y el dir--------
 	#Obtiene la fuerza final de movimiento
-	self.velocity = nodo_movimiento.aplicar_fuerzas_movimiento(dir, SPEED,delta,velocity)
+	#self.velocity = nodo_movimiento.aplicar_fuerzas_movimiento(dir, SPEED,delta,velocity)
 	# Aplicar movimiento
 	move_and_slide()
-	
+
+func obtener_dir() -> Vector2:##Da la direccion a la que esta player
+	return to_local(agent.get_next_path_position()).normalized()
+
 func _recibir_daño(cantidad : int):
 	vida_actual -= cantidad#Pierde vida
 	vida_boss_hud.value = vida_actual#Actualiza el hud de su vida
