@@ -1,7 +1,7 @@
 extends Node
 class_name procesador_habilidades##Contiene el script personalizado que lanza habilidades y sus dependencias
 
-@export var script_a_correr : String##Almacena el script personalizado
+@export var ref_a_entidad : base_enemy##Almacena la referencia de la entidad
 var contenedor_script_habilidades : Node##Contiene al nodo con el script personalizado
 
 var casteando_habilidad := false
@@ -9,10 +9,11 @@ var cd_casteo_habilidad_maximo : float##El tiempo que le toma al personaje canal
 var cd_casteo_habilidad_actual : float ##Actua como un contador
 var procesar_habilidades : bool = false##Actua como un interruptor para activar o desactivar
 func _ready() -> void:
+	if ref_a_entidad == null:
+		push_error("Ninguna ref a la entidad que controla este nodo")
 	contenedor_script_habilidades = Node.new()#Crea el nodo contenedor
-	contenedor_script_habilidades.set_script(load(script_a_correr))#Le adjunta el script
 	if contenedor_script_habilidades is ClaseAtaqueBoss:
-		contenedor_script_habilidades.nodo_boss = self.get_parent()#Le deja una referencia a boss
+		contenedor_script_habilidades.nodo_boss = ref_a_entidad#Le deja una referencia a boss
 	else:
 		push_error("Script no hereda de ClaseAtaqueBoss")
 	self.add_child(contenedor_script_habilidades)#Lo agrega como hijo

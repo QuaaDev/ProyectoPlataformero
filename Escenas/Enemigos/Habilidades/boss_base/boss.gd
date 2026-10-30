@@ -4,7 +4,6 @@ class_name base_enemy
 signal aplicar_daño(cantidad : int)##Envia informacion a eventos relacionados al daño recibido
 signal llego_al_suelo##Envia informacion a eventos que dependen de tocar el suelo
 @export var SPEED : float =  200.0##Velocidad
-@onready var procesar_habilidades: procesador_habilidades = $procesar_habilidades
 #----------Movimiento-------------
 @export var script_movimiento : String##Almacena el UID del script que se encarga del movimiento
 var nodo_movimiento : Node ##Almacena el nodo del movimiento

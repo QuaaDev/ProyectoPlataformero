@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_vt7dj"]
 [ext_resource type="PackedScene" uid="uid://dvj44ykfu51xe" path="res://Escenas/Enemigos/Habilidades/Constructor/procesar_habilidades.tscn" id="3_5sl46"]
 [ext_resource type="Script" uid="uid://qpeb4k2axhce" path="res://Escenas/Enemigos/Habilidades/Constructor/scripts/habilidad_base.gd" id="4_436m8"]
-[ext_resource type="Script" uid="uid://38gxmkftaw85" path="res://Escenas/Scripts/MaquinaEstados/StateMachine/StateMachine.gd" id="5_os6w4"]
+[ext_resource type="Script" uid="uid://cnexj3hqq4o3k" path="res://Escenas/Scripts/MaquinaEstados/StateMachine/StateMachineEnemy.gd" id="5_s3bst"]
 [ext_resource type="Script" uid="uid://d0f4m3dy84276" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/idle_movement.gd" id="6_s3bst"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
@@ -31,13 +31,24 @@ texture = ExtResource("2_vt7dj")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=770754227]
 shape = SubResource("RectangleShape2D_yoxnr")
 
-[node name="procesar_habilidades" parent="." unique_id=1247779380 instance=ExtResource("3_5sl46")]
+[node name="RayCastDerecho" type="RayCast2D" parent="." unique_id=2088339012]
+target_position = Vector2(52, 0)
+
+[node name="RayCastIzquierdo" type="RayCast2D" parent="." unique_id=1537938336]
+target_position = Vector2(-50, 0)
+
+[node name="StateMachineBoss" type="Node" parent="." unique_id=2041513941 node_paths=PackedStringArray("Node_Procesar_Habs", "default_state")]
+script = ExtResource("5_s3bst")
+Node_Procesar_Habs = NodePath("procesar_habilidades")
+default_state = NodePath("IdleMovement")
+
+[node name="procesar_habilidades" parent="StateMachineBoss" unique_id=1247779380 node_paths=PackedStringArray("ref_a_entidad") instance=ExtResource("3_5sl46")]
 process_mode = 4
-script_a_correr = "uid://ej10mjk2668t"
+ref_a_entidad = NodePath("../..")
 
-[node name="HabilidadesCarpet" type="Node" parent="procesar_habilidades" unique_id=220410047]
+[node name="HabilidadesCarpet" type="Node" parent="StateMachineBoss/procesar_habilidades" unique_id=220410047]
 
-[node name="PrimerAtaque" type="Node" parent="procesar_habilidades/HabilidadesCarpet" unique_id=1045705351]
+[node name="PrimerAtaque" type="Node" parent="StateMachineBoss/procesar_habilidades/HabilidadesCarpet" unique_id=1045705351]
 script = ExtResource("4_436m8")
 escena_a_invocar = "uid://dhiujpgr77sb0"
 enfriamiento_habilidad = 6.5
@@ -45,7 +56,7 @@ enfriamiento_casteo_habilidad = 0.6
 tiempo_maximo_encadenar = 1.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
-[node name="SegundoAtaque" type="Node" parent="procesar_habilidades/HabilidadesCarpet" unique_id=129824638]
+[node name="SegundoAtaque" type="Node" parent="StateMachineBoss/procesar_habilidades/HabilidadesCarpet" unique_id=129824638]
 script = ExtResource("4_436m8")
 escena_a_invocar = "uid://dhiujpgr77sb0"
 enfriamiento_habilidad = 3.0
@@ -53,7 +64,7 @@ enfriamiento_casteo_habilidad = 0.6
 tiempo_maximo_encadenar = 2.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
-[node name="TercerAtaque" type="Node" parent="procesar_habilidades/HabilidadesCarpet" unique_id=1781663953]
+[node name="TercerAtaque" type="Node" parent="StateMachineBoss/procesar_habilidades/HabilidadesCarpet" unique_id=1781663953]
 script = ExtResource("4_436m8")
 escena_a_invocar = "uid://dhiujpgr77sb0"
 enfriamiento_habilidad = 3.0
@@ -61,34 +72,25 @@ enfriamiento_casteo_habilidad = 0.6
 tiempo_maximo_encadenar = 2.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
-[node name="AtaqueSalto" type="Node" parent="procesar_habilidades/HabilidadesCarpet" unique_id=1812951587]
+[node name="AtaqueSalto" type="Node" parent="StateMachineBoss/procesar_habilidades/HabilidadesCarpet" unique_id=1812951587]
 script = ExtResource("4_436m8")
 escena_a_invocar = "uid://cwqbxktxduy25"
 enfriamiento_habilidad = 1.0
 enfriamiento_casteo_habilidad = 10.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
-[node name="AtaqueDeslizante" type="Node" parent="procesar_habilidades/HabilidadesCarpet" unique_id=1160699055]
+[node name="AtaqueDeslizante" type="Node" parent="StateMachineBoss/procesar_habilidades/HabilidadesCarpet" unique_id=1160699055]
 script = ExtResource("4_436m8")
 escena_a_invocar = "uid://2ib7kfldn61i"
 enfriamiento_habilidad = 10.0
 enfriamiento_casteo_habilidad = 3.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
-[node name="RayCastDerecho" type="RayCast2D" parent="." unique_id=2088339012]
-target_position = Vector2(52, 0)
-
-[node name="RayCastIzquierdo" type="RayCast2D" parent="." unique_id=1537938336]
-target_position = Vector2(-50, 0)
-
-[node name="StateMachineBoss" type="Node" parent="." unique_id=2041513941 node_paths=PackedStringArray("default_state")]
-script = ExtResource("5_os6w4")
-default_state = NodePath("IdleMovement")
-
-[node name="IdleMovement" type="Node" parent="StateMachineBoss" unique_id=119822936]
+[node name="IdleMovement" type="Node" parent="StateMachineBoss" unique_id=119822936 node_paths=PackedStringArray("ref_habilidad")]
 script = ExtResource("6_s3bst")
 distancia_ideal = 200.0
 margen_tolerancia = 20.0
 fuerza_salto_x_raycast = 1250.0
 fuerza_salto_y_raycast = 300.0
 velocidad_horizontal = 300.0
+ref_habilidad = [NodePath("../procesar_habilidades/HabilidadesCarpet/PrimerAtaque"), NodePath("../procesar_habilidades/HabilidadesCarpet/SegundoAtaque"), NodePath("../procesar_habilidades/HabilidadesCarpet/TercerAtaque")]
