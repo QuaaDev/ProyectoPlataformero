@@ -15,11 +15,17 @@ func _physics_process(delta: float) -> void:
 	var distancia_yo_player := get_distancia_entre_yo_player()
 	actualizar_dir()
 	aplicar_gravedad(delta)
-	
 	var distancia_min := distancia_ideal - margen_tolerancia
 	var distancia_max := distancia_ideal + margen_tolerancia
 	
 	if entidad_hostil.is_on_floor():
+		if !(state_machine.Node_Procesar_Habs.casteando_habilidad):##Si se puede castear una hab
+			if !(ref_habilidad[0].get_habilidad_en_enfriamiento()):##Si la habilidad no esta en enfriamiento
+				#ref_habilidad[0].lanzar_habilidad()
+				print("USO HABILIDAD!!!!")
+				state_machine.change_to("TripleAtaque")
+				return
+	
 		if ray_cast_derecho.is_colliding():
 				#Si termina contra la pared, realiza un salto para reposicionarse
 				entidad_hostil.velocity.y += -fuerza_salto_y_raycast

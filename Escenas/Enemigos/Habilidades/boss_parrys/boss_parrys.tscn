@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://qpeb4k2axhce" path="res://Escenas/Enemigos/Habilidades/Constructor/scripts/habilidad_base.gd" id="4_436m8"]
 [ext_resource type="Script" uid="uid://cnexj3hqq4o3k" path="res://Escenas/Scripts/MaquinaEstados/StateMachine/StateMachineEnemy.gd" id="5_s3bst"]
 [ext_resource type="Script" uid="uid://d0f4m3dy84276" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/idle_movement.gd" id="6_s3bst"]
+[ext_resource type="Script" uid="uid://2hoap3fmvhwr" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/triple_ataque.gd" id="7_rb1fb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(62, 126)
@@ -43,7 +44,6 @@ Node_Procesar_Habs = NodePath("procesar_habilidades")
 default_state = NodePath("IdleMovement")
 
 [node name="procesar_habilidades" parent="StateMachineBoss" unique_id=1247779380 node_paths=PackedStringArray("ref_a_entidad") instance=ExtResource("3_5sl46")]
-process_mode = 4
 ref_a_entidad = NodePath("../..")
 
 [node name="HabilidadesCarpet" type="Node" parent="StateMachineBoss/procesar_habilidades" unique_id=220410047]
@@ -93,4 +93,8 @@ margen_tolerancia = 20.0
 fuerza_salto_x_raycast = 1250.0
 fuerza_salto_y_raycast = 300.0
 velocidad_horizontal = 300.0
+ref_habilidad = [NodePath("../procesar_habilidades/HabilidadesCarpet/PrimerAtaque")]
+
+[node name="TripleAtaque" type="Node" parent="StateMachineBoss" unique_id=1489910945 node_paths=PackedStringArray("ref_habilidad")]
+script = ExtResource("7_rb1fb")
 ref_habilidad = [NodePath("../procesar_habilidades/HabilidadesCarpet/PrimerAtaque"), NodePath("../procesar_habilidades/HabilidadesCarpet/SegundoAtaque"), NodePath("../procesar_habilidades/HabilidadesCarpet/TercerAtaque")]
