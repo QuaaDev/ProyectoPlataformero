@@ -53,7 +53,7 @@ script = ExtResource("4_436m8")
 escena_a_invocar = "uid://dhiujpgr77sb0"
 enfriamiento_habilidad = 6.5
 enfriamiento_casteo_habilidad = 0.6
-tiempo_maximo_encadenar = 1.0
+tiempo_maximo_encadenar = 2.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
 [node name="SegundoAtaque" type="Node" parent="StateMachineBoss/procesar_habilidades/HabilidadesCarpet" unique_id=129824638]
