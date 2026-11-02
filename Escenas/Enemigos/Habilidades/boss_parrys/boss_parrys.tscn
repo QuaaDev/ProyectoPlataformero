@@ -98,3 +98,10 @@ ref_habilidad = [NodePath("../procesar_habilidades/HabilidadesCarpet/PrimerAtaqu
 [node name="TripleAtaque" type="Node" parent="StateMachineBoss" unique_id=1489910945 node_paths=PackedStringArray("ref_habilidad")]
 script = ExtResource("7_rb1fb")
 ref_habilidad = [NodePath("../procesar_habilidades/HabilidadesCarpet/PrimerAtaque"), NodePath("../procesar_habilidades/HabilidadesCarpet/SegundoAtaque"), NodePath("../procesar_habilidades/HabilidadesCarpet/TercerAtaque")]
+
+[node name="LabelState" type="Label" parent="." unique_id=606898197]
+offset_left = -19.0
+offset_top = -100.0
+offset_right = 21.0
+offset_bottom = -77.0
+text = "State"

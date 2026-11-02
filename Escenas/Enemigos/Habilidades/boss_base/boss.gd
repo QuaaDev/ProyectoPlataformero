@@ -11,6 +11,7 @@ var player_objetivo : Player##Objetivo player
 var dir : Vector2 ##Direccion a la que se encuentra el player
 @onready var agent: NavigationAgent2D = $NavigationAgent2D##Agente de navegacion
 @onready var timer: Timer = $Timer##Timer de navegacion
+var label_state : Label
 var se_puede_mover := true##Controla cuando se puede mover el boneco
 #----------Movimiento-------------
 @export var vida_maxima : int##Vida maxima del boss
@@ -22,6 +23,10 @@ func _ready() -> void:
 	var administrador_mundo_node = search_world_administrator()#Obtiene a administrador
 	if !administrador_mundo_node.is_node_ready():
 		await administrador_mundo_node.ready#Espera su ready
+	if self.has_node("LabelState"):
+		label_state = get_node("LabelState")
+	else:
+		push_error("No hay ningun LabelState hijo de esta entidad")
 	administrador_mundo_node.player_entro_zona_boss.connect(player_entro_zona_boss)
 	vida_boss_hud = administrador_mundo_node.vida_boss_hud#Obtiene referencia al progress bar
 	vida_boss_hud.max_value = vida_maxima#Define su max value
@@ -48,6 +53,8 @@ func timeout():
 	agent.target_position = player_objetivo.global_position
 	timer.start()
 
+func cambiar_label_state(text : String) -> void:##Cambia el label del state
+	label_state.text = text
 func search_world_administrator() -> administrador_mundo:
 	#Busca al nodo administrador mundo
 	var current_parent = self.get_parent()
