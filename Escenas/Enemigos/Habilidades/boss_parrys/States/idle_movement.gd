@@ -39,13 +39,17 @@ func _physics_process(delta: float) -> void:
 			entidad_hostil.velocity.x += fuerza_salto_x_raycast
 			print("Ray cast izquierdo chocando!!")
 			return
+		movimiento_basico(distancia_yo_player,distancia_max,distancia_min)
 
-		if distancia_yo_player > distancia_max:
+
+func movimiento_basico(distancia_yo_player: float, distancia_max : float,
+distancia_min : float) -> void:
+	if distancia_yo_player > distancia_max:
 			# Muy lejos: acercarse
 			entidad_hostil.velocity.x = dir.x * velocidad_horizontal
-		elif distancia_yo_player < distancia_min:
-			# Muy cerca: alejarse
-			entidad_hostil.velocity.x = (-dir.x * velocidad_horizontal) * .85
-		else:
-			# Dentro de la banda: quedarse quieto
-			entidad_hostil.velocity.x = 0.0
+	elif distancia_yo_player < distancia_min:
+		# Muy cerca: alejarse
+		entidad_hostil.velocity.x = (-dir.x * velocidad_horizontal) * .85
+	else:
+		# Dentro de la banda: quedarse quieto
+		entidad_hostil.velocity.x = 0.0
