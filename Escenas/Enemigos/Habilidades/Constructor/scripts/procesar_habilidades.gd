@@ -19,13 +19,13 @@ func _process(delta: float) -> void:
 	if cd_casteo_habilidad_actual > cd_casteo_habilidad_maximo:
 	#Si el contador llego al maximo, termina de castear y libera al personaje
 		casteando_habilidad = false
-		self.get_parent().se_puede_mover = true
+		ref_a_entidad.se_puede_mover = true
 		#print("Termino casteo de habilidad, tiempo pasado: ",cd_casteo_habilidad_actual)
 		cd_casteo_habilidad_maximo = 0
 		cd_casteo_habilidad_actual = 0
 
 func castear_habilidad(habilidad : habilidad_base) -> void:##Actualiza los parametros relacionados a castear una habilidad
-	get_parent().se_puede_mover = false#No permite que se mueva
+	ref_a_entidad.se_puede_mover = false#No permite que se mueva
 	casteando_habilidad = true#Activa el casteo de habilidad
 	cd_casteo_habilidad_maximo = habilidad.enfriamiento_casteo_habilidad#Obtiene el cd de casteo de la habilidad
 	#print(cd_casteo_habilidad_maximo)
