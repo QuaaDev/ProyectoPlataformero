@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dvj44ykfu51xe" path="res://Escenas/Enemigos/Habilidades/Constructor/procesar_habilidades.tscn" id="3_5sl46"]
 [ext_resource type="Script" uid="uid://qpeb4k2axhce" path="res://Escenas/Enemigos/Habilidades/Constructor/scripts/habilidad_base.gd" id="4_436m8"]
 [ext_resource type="Script" uid="uid://cnexj3hqq4o3k" path="res://Escenas/Scripts/MaquinaEstados/StateMachine/StateMachineEnemy.gd" id="5_s3bst"]
+[ext_resource type="Script" uid="uid://wrkno0gayjcm" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/ataque_deslizante.gd" id="6_1ubi1"]
 [ext_resource type="Script" uid="uid://d0f4m3dy84276" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/idle_movement.gd" id="6_s3bst"]
 [ext_resource type="Script" uid="uid://2hoap3fmvhwr" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/triple_ataque.gd" id="7_rb1fb"]
 
@@ -86,14 +87,19 @@ enfriamiento_habilidad = 10.0
 enfriamiento_casteo_habilidad = 3.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
+[node name="AtaqueDeslizante" type="Node" parent="StateMachineBoss" unique_id=401433154]
+script = ExtResource("6_1ubi1")
+
 [node name="IdleMovement" type="Node" parent="StateMachineBoss" unique_id=119822936 node_paths=PackedStringArray("ref_habilidad")]
 script = ExtResource("6_s3bst")
 distancia_ideal = 200.0
 margen_tolerancia = 20.0
 fuerza_salto_x_raycast = 1250.0
 fuerza_salto_y_raycast = 300.0
+distancia_ideal_ataq_deslizante = 750.0
+margen_tolerancia_ataq_deslizante = 250.0
 velocidad_horizontal = 300.0
-ref_habilidad = [NodePath("../procesar_habilidades/HabilidadesCarpet/PrimerAtaque")]
+ref_habilidad = [NodePath("../procesar_habilidades/HabilidadesCarpet/PrimerAtaque"), NodePath("../procesar_habilidades/HabilidadesCarpet/AtaqueDeslizante")]
 
 [node name="TripleAtaque" type="Node" parent="StateMachineBoss" unique_id=1489910945 node_paths=PackedStringArray("ref_habilidad")]
 script = ExtResource("7_rb1fb")
