@@ -34,16 +34,11 @@ func aplicar_fuerzas_movimiento(dir : Vector2, SPEED : float, delta : float, vel
 				saltando_al_player = false
 				nodo_boss.llego_al_suelo.emit()
 	elif aplicar_deslizamiento:
-		nodo_boss.global_position = player.global_position#Se tepea al player
-		velocity.x = 3000 * dir.x#Aplica fuerza extra para un deslizamiento
-		aplicar_deslizamiento = false
-		detener_movimiento_deslizamiento = true#Detiene el movimiento pa mas flooow
+		pass
 	if not nodo_boss.is_on_floor() and !elevarse_salto and !detener_movimiento_deslizamiento:#Si no esta en el piso aplica gravedad y si no esta saltando
-		velocity.y += gravedad * delta
+		pass
 	else:#Si esta en el piso friccion
-		velocity.x = velocity.x/1.2
-	if (velocity.x < 1.0 and velocity.x > -1.0) and detener_movimiento_deslizamiento:
-		detener_movimiento_deslizamiento = false
+		pass
 	return velocity
 
 var saltando_al_player : bool = false

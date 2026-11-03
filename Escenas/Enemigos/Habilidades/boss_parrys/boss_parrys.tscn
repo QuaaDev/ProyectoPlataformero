@@ -87,8 +87,10 @@ enfriamiento_habilidad = 10.0
 enfriamiento_casteo_habilidad = 3.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
-[node name="AtaqueDeslizante" type="Node" parent="StateMachineBoss" unique_id=401433154]
+[node name="AtaqueDeslizante" type="Node" parent="StateMachineBoss" unique_id=401433154 node_paths=PackedStringArray("ref_habilidad")]
 script = ExtResource("6_1ubi1")
+ref_habilidad = [NodePath("../procesar_habilidades/HabilidadesCarpet/AtaqueDeslizante")]
+friccion_horizontal_multiplicador = 0.85
 
 [node name="IdleMovement" type="Node" parent="StateMachineBoss" unique_id=119822936 node_paths=PackedStringArray("ref_habilidad")]
 script = ExtResource("6_s3bst")

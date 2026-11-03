@@ -42,30 +42,11 @@ func procesar_habilidades() -> void:
 
 	elif ((distancia_entre_boss_y_player < (1000.0 * 1)) and (distancia_entre_boss_y_player > (500.0 * 1))) and !(AtaqueDeslizante.get_habilidad_en_enfriamiento()):##AtaqueDeslizante
 		print("LANZO ATAQUE DEZZZZLIZANTE, distancia a player: ",distancia_entre_boss_y_player)
-		nodo_boss.get_node("nodo_movimiento").deslizarse_al_player()
-		AtaqueDeslizante.lanzar_habilidad()
-		get_parent().castear_habilidad(AtaqueDeslizante)
-		var cargar_escena = load(AtaqueDeslizante.escena_a_invocar)
-		var habilidad = cargar_escena.instantiate()
-		habilidad.origen_habilidad = nodo_boss.global_position.x
-		habilidad.destino_habilidad = nodo_boss.player_objetivo.global_position.x
-		habilidad.global_position.y = nodo_boss.global_position.y
-		nodo_boss.get_parent().add_child(habilidad)
+		pass
 
 	elif distancia_entre_boss_y_player < (distancia_minima_pelea * 1):
 		#Si se encuentra dentro del rango de ataque
-		if !(PrimerAtaque.get_habilidad_en_enfriamiento()):#Lanza la primera hab si no esta en enfriamiento
-			spawnear_ataque(PrimerAtaque)#Spawnea el ataque
-			PrimerAtaque.lanzar_habilidad()#Lanza el evento de haberlo lanzado
-			get_parent().castear_habilidad(PrimerAtaque)#Lanza el evento de castear hab
-		elif PrimerAtaque.get_se_puede_encadenar_habilidad() and !(SegundoAtaque.get_habilidad_en_enfriamiento()):#Lanza la segunda hab si no esta en enfriamiento y se puede encadenar
-			spawnear_ataque(SegundoAtaque)
-			SegundoAtaque.lanzar_habilidad()
-			get_parent().castear_habilidad(SegundoAtaque)
-		elif SegundoAtaque.get_se_puede_encadenar_habilidad() and !(TercerAtaque.get_habilidad_en_enfriamiento()):#Lanza la tercera hab si no esta en enfriamiento y se puede encadenar
-			spawnear_ataque(TercerAtaque)
-			TercerAtaque.lanzar_habilidad()
-			get_parent().castear_habilidad(TercerAtaque)
+		pass
 
 
 var cantidad_vida_debe_perder_boss : int#La cantidad de vida que debe perder el boss para activar la hab
