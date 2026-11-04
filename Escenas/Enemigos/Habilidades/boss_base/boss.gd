@@ -5,14 +5,10 @@ signal aplicar_daño(cantidad : int)##Envia informacion a eventos relacionados a
 signal llego_al_suelo##Envia informacion a eventos que dependen de tocar el suelo
 @export var SPEED : float =  200.0##Velocidad
 #----------Movimiento-------------
-@export var script_movimiento : String##Almacena el UID del script que se encarga del movimiento
-var nodo_movimiento : Node ##Almacena el nodo del movimiento
 var player_objetivo : Player##Objetivo player
-var dir : Vector2 ##Direccion a la que se encuentra el player
 @onready var agent: NavigationAgent2D = $NavigationAgent2D##Agente de navegacion
 @onready var timer: Timer = $Timer##Timer de navegacion
 var label_state : Label
-var se_puede_mover := true##Controla cuando se puede mover el boneco
 #----------Movimiento-------------
 @export var vida_maxima : int##Vida maxima del boss
 var vida_actual : int##Vida actual del boss

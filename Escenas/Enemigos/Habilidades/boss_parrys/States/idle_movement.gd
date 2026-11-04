@@ -46,7 +46,6 @@ func _physics_process(delta: float) -> void:
 					return
 			elif ray_cast_izquierdo.is_colliding():
 				#Si termina contra la pared, realiza un salto para reposicionarse
-				entidad_hostil.se_puede_mover = false
 				entidad_hostil.velocity.y += -fuerza_salto_y_raycast
 				entidad_hostil.velocity.x += fuerza_salto_x_raycast
 				print("Ray cast izquierdo chocando!!")

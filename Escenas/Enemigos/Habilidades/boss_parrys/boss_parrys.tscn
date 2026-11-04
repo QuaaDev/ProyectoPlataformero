@@ -19,7 +19,6 @@ size = Vector2(62, 126)
 collision_layer = 4
 script = ExtResource("1_3qrr1")
 SPEED = 300.0
-script_movimiento = "uid://co8bnrhpmtwyb"
 vida_maxima = 40
 metadata/_custom_type_script = "uid://cng5uwcwx4r6u"
 
