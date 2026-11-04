@@ -7,9 +7,14 @@ extends StateBaseEnemy
 @export var margen_tolerancia_ataq_deslizante : float##Multiplicador para distancia ideal hab
 var ray_cast_derecho : RayCast2D
 var ray_cast_izquierdo : RayCast2D
-
+var cantidad_vida_debe_perder : int
+var contador_vida_perdida : int
+@export var porcentaje_vida_perder : float
 func _ready() -> void:
 	super()
+	entidad_hostil.aplicar_daño.connect(vida_perdida_boss)
+	@warning_ignore("narrowing_conversion")
+	cantidad_vida_debe_perder = entidad_hostil.vida_maxima*porcentaje_vida_perder
 	ray_cast_derecho = entidad_hostil.get_node("RayCastDerecho")
 	ray_cast_izquierdo = entidad_hostil.get_node("RayCastIzquierdo")
 
@@ -22,6 +27,10 @@ func _physics_process(delta: float) -> void:
 	
 	if entidad_hostil.is_on_floor():
 		if !(state_machine.Node_Procesar_Habs.casteando_habilidad):##Si se puede castear una hab
+			if contador_vida_perdida >= cantidad_vida_debe_perder:
+				contador_vida_perdida = 0
+				state_machine.change_to("StartJumpAtack")
+				return
 			if !(ref_habilidad[0].get_habilidad_en_enfriamiento()) and (distancia_yo_player <= distancia_max):##Si la habilidad no esta en enfriamiento
 				state_machine.change_to("TripleAtaque")
 				return
@@ -49,6 +58,11 @@ func dentro_del_margen_ataq_deslizante(distancia_yo_player : float) -> bool:
 		return true
 	else:
 		return false
+
+func vida_perdida_boss(cantidad : int) -> void:
+	contador_vida_perdida += cantidad
+	#if cantidad_vida_perdida_contador > cantidad_vida_debe_perder_boss:
+
 
 func movimiento_basico(distancia_yo_player: float, distancia_max : float,
 distancia_min : float) -> void:

@@ -1,4 +1,5 @@
 extends Node2D
+signal termino_habilidad
 @export var numero_activaciones : int
 var _activaciones_actuales : int = 0
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -19,4 +20,5 @@ func animacion_terminada() -> void:
 		self.visible = true
 		hurt_box.monitoring = true
 	else:
+		termino_habilidad.emit()
 		self.queue_free()

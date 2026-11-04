@@ -6,6 +6,7 @@ var dir : Vector2##Direccion a la que se encuentra player
 @export var velocidad_horizontal : float
 @export var ref_habilidad : Array[habilidad_base]
 @export var friccion_horizontal_multiplicador : float
+@export var velocidad_vertical : float
 func get_distancia_entre_yo_player() -> float:##Obtiene la distancia entre el player y el enemigo
 	return abs(abs(entidad_hostil.player_objetivo.global_position.x)-abs(entidad_hostil.global_position.x))
 func actualizar_dir() -> void:
