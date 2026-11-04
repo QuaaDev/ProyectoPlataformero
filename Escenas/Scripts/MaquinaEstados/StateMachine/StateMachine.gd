@@ -1,14 +1,18 @@
 class_name StateMachine extends Node
 @onready var controlled_node = self.owner##Contiene referencia al nodo raiz de la escena
 var player : Player
+var entidad_hostil : base_enemy
 @export var default_state : StateBase
 #https://www.youtube.com/watch?v=bX-C6C03Jnc
 var current_state:StateBase = null
 func _ready() -> void:
+	if default_state == null:
+		push_error("Ningun estado default definido, el codigo va a EXPLOTAR")
 	call_deferred("_state_default_start")
 	if controlled_node is Player:
 		player = controlled_node
-
+	if controlled_node is base_enemy:
+		entidad_hostil = controlled_node
 func _state_default_start() -> void:
 	current_state = default_state
 	_state_start()

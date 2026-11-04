@@ -42,27 +42,6 @@ func _physics_process(delta):
 	var direction = Input.get_axis("ui_left", "ui_right")
 	animar_sprite_parry(delta)
 	avanzar_contadores_parry(delta)
-	#procesar_parry(delta)
-	##----------Aplica animaciones----------------
-	#if animated_sprite_2d.animation != "atack" or (animated_sprite_2d.animation == "atack" and animated_sprite_2d.frame_progress == 1.0):
-	##(Si NO se corre la animacion ataque) O (Se corre la animacion ataque Y ya termino de reproducirse)
-		#if direction == 0 and animated_sprite_2d.animation != "idle":
-			##Si no se mueve Y no se corre idle
-			#animated_sprite_2d.play("idle")
-			#animated_sprite_2d.offset = Vector2(0,0)
-		#elif  direction != 0 and animated_sprite_2d.animation != "walk":
-			##Si se mueve Y no se corre walk
-			#animated_sprite_2d.play("walk")
-			#animated_sprite_2d.offset = Vector2(0,0)
-	#else:
-	##Si se corre la animacion ataque, actualiza su offset en cada frame para mantenerlo sincronizado
-		#var comodin = 1
-		#if animated_sprite_2d.flip_h:
-			#comodin = -1
-		#animated_sprite_2d.offset = Vector2(28 * comodin,0)
-	###offset atack 28 pixeles
-	##----------Aplica animaciones----------------
-	##-----------------Cambia la direccion a la que mira-----------------
 	if direction < 0:
 		if !contenedor_sprites_parry.visible:
 			contenedor_sprites_parry.scale.x = -1

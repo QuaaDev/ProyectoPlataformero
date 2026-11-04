@@ -1,4 +1,5 @@
 extends Node2D
+signal eliminando_habilidad
 @export var origen_habilidad : float
 @export var destino_habilidad : float
 @export var factor_lerp : float = .5##Define si tiende hacia un punto o hacia otro
@@ -24,5 +25,6 @@ func _process(delta: float) -> void:
 		hurt_box.monitoring = true
 		sprite_2d.scale.y += 7 * delta
 	if sprite_2d.scale.y > 2:
+		eliminando_habilidad.emit()
 		self.queue_free()
 	
