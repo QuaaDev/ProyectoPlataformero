@@ -80,7 +80,7 @@ metadata/_custom_type_script = "uid://qpeb4k2axhce"
 script = ExtResource("4_436m8")
 escena_a_invocar = "uid://cwqbxktxduy25"
 enfriamiento_habilidad = 1.0
-enfriamiento_casteo_habilidad = 5.0
+enfriamiento_casteo_habilidad = 1.0
 metadata/_custom_type_script = "uid://qpeb4k2axhce"
 
 [node name="AtaqueDeslizante" type="Node" parent="StateMachineBoss/procesar_habilidades/HabilidadesCarpet" unique_id=1160699055]
@@ -103,7 +103,7 @@ fuerza_salto_x_raycast = 1250.0
 fuerza_salto_y_raycast = 300.0
 distancia_ideal_ataq_deslizante = 750.0
 margen_tolerancia_ataq_deslizante = 250.0
-porcentaje_vida_perder = 0.1
+porcentaje_vida_perder = 0.25
 velocidad_horizontal = 300.0
 ref_habilidad = [NodePath("../procesar_habilidades/HabilidadesCarpet/PrimerAtaque"), NodePath("../procesar_habilidades/HabilidadesCarpet/AtaqueDeslizante")]
 
