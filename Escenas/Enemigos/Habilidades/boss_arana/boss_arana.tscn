@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dtifwp8nibsqw"]
+
+[ext_resource type="Script" uid="uid://cplbi4tjp237w" path="res://Escenas/Enemigos/Miselaneo/PatasArana/AdministradorPatasArana.gd" id="1_fnewv"]
+[ext_resource type="Script" uid="uid://c2ynoxw8c3q42" path="res://Escenas/Enemigos/Miselaneo/PatasArana/spider_leg.gd" id="2_cun6p"]
+[ext_resource type="Texture2D" uid="uid://cpk3qe8nhdycr" path="res://Assets/circulo.png" id="2_lhnsw"]
+
+[node name="BossArana" type="CharacterBody2D" unique_id=178025882]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2018884385]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_lhnsw")
+
+[node name="AdministradorPatas" type="Node2D" parent="." unique_id=43715516]
+script = ExtResource("1_fnewv")
+
+[node name="Line2D" type="Line2D" parent="AdministradorPatas" unique_id=1365898115]
+position = Vector2(60, 22)
+default_color = Color(1, 0, 0, 1)
+script = ExtResource("2_cun6p")
+segment_lengths = PackedFloat32Array(400, 250)
+iterations = 8
