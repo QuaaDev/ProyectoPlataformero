@@ -15,6 +15,7 @@ var aumentar_alfa_transicion : bool##Controla si se muestra o esconde el negro
 @onready var label_skill_issue: Label = $CanvasLayer/SkillIssue
 @onready var vida_hud_node: vida_hud = $CanvasLayer/VidaHud##Vida de player
 @onready var vida_boss_hud: ProgressBar = $CanvasLayer/VidaBoss/ProgressBar##Vida de boss
+@onready var save_system_node: save_system = $Save_System
 
 
 var player_con_vida : bool = true
@@ -63,6 +64,7 @@ func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:
 	var position_spawn := search_spawn_point_tarjet(spawn_objetive)#Obtiene la posicion para spawnear
 	player.position = position_spawn#Actualiza el position de player
 	#await get_tree().process_frame#Espera un frame para evitar bugs de colisiones infinitas
+	save_system_node.create_save(level_tarjet, spawn_objetive)
 	level_carpet.process_mode = Node.PROCESS_MODE_INHERIT
 	level_carpet.add_child(player)#Agrega a player al scene tree
 	
