@@ -45,7 +45,7 @@ func _process(_delta: float) -> void:
 				aplicando_transicion_escena = false#Termina la transicion
 	#--------------------------
 
-func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:
+func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:##level_tarjet es un UID
 	#level_carpet.process_mode = Node.PROCESS_MODE_DISABLED
 	print("Cargando nuevo nivel")
 	vida_boss_hud.visible = false
