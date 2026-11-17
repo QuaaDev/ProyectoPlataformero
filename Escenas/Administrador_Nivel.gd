@@ -16,6 +16,7 @@ var aumentar_alfa_transicion : bool##Controla si se muestra o esconde el negro
 @onready var vida_hud_node: vida_hud = $CanvasLayer/VidaHud##Vida de player
 @onready var vida_boss_hud: ProgressBar = $CanvasLayer/VidaBoss/ProgressBar##Vida de boss
 @onready var save_system_node: save_system = $Save_System
+@onready var load_last_save: Button = $CanvasLayer/LoadLastSave
 
 
 var player_con_vida : bool = true
@@ -26,6 +27,7 @@ func _ready() -> void:
 	player.tree_entered.connect(player_tree_entered)
 	player.tree_exited.connect(player_tree_exited)
 	player.player_a_muerto.connect(player_a_muerto)
+	load_last_save.pressed.connect(save_system_node.load_save)
 	player_tree_entered()#Lanza la señal para los spawn points, esto deberia de ser mas modular y automatico
 	
 func _process(_delta: float) -> void:
@@ -53,20 +55,35 @@ func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:##level
 	#-------Transicion visual-----------
 	aplicando_transicion_escena = true#Activa la transicion
 	aumentar_alfa_transicion = true#Activa el aumentar alfa
-	await transicion_nivel_terminado#Espera a que la pantalla quede negra
+	if !player_con_vida:#If player should revive, run this code
+		load_last_save.visible = false
+		label_skill_issue.visible = false
+		#player.call_deferred("revivir")
+		#get_tree().process_frame.connect(player.revivir, CONNECT_ONE_SHOT)
+		#player.revivir()
+	await transicion_nivel_terminado#Await the transition of the screen
 	#-------Transicion visual-----------
 	spawn_point_list.clear()
 	level_carpet.remove_child(player) #Quita al player del scene tree
-	current_level.queue_free()#Libera el anterior nivel
+	current_level.queue_free()#Queue free the last level
 	var new_level = load(level_tarjet)#Carga la escena
 	current_level = new_level.instantiate()#La instancia
-	level_carpet.add_child(current_level)#La agrega al juego
-	var position_spawn := search_spawn_point_tarjet(spawn_objetive)#Obtiene la posicion para spawnear
-	player.position = position_spawn#Actualiza el position de player
+	level_carpet.add_child(current_level)#add the new level to the scene tree
+	var position_spawn := search_spawn_point_tarjet(spawn_objetive)#Get information of the spawn point
+	player.position = position_spawn#Update player position
 	#await get_tree().process_frame#Espera un frame para evitar bugs de colisiones infinitas
 	save_system_node.create_save(level_tarjet, spawn_objetive)
+	if !player_con_vida:
+		#await get_tree().physics_frame
+		player_con_vida = true
+		player.revivir()#revive the player
 	level_carpet.process_mode = Node.PROCESS_MODE_INHERIT
-	level_carpet.add_child(player)#Agrega a player al scene tree
+	level_carpet.add_child(player)#add player to the scene tree
+	player.force_update_transform()
+	print("----Print Transicion-----")
+	print("COLISION frame_fisico=", Engine.get_physics_frames(), " frame=", Engine.get_process_frames(), " pos_player=", player.global_position)
+	print_stack()
+	print("----Print Transicion-----")
 	
 func search_spawn_point_tarjet(ID : int) -> Vector2:
 	#El ID elige la ubicacion del spawn
@@ -86,6 +103,7 @@ func player_tree_entered() -> void:
 	for i in spawn_point_list:#Informa a los spawn de que player entro a la escena
 		i.player_tree_entered()
 func player_a_muerto() -> void:
+	load_last_save.visible = true
 	player_con_vida = false
 	aplicando_transicion_escena = true
 	aumentar_alfa_transicion = true

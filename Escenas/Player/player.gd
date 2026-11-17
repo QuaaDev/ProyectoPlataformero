@@ -142,7 +142,14 @@ func cambiar_label_combat_state(valor : String) -> void:
 func timeout_invulnerabilidad() -> void:
 	_invulnerable = false
 	
-func morir() -> void:
+func morir() -> void:##Dead
 	player_a_muerto.emit()
 	self.visible = false
 	self.process_mode = Node.PROCESS_MODE_DISABLED
+
+func revivir() -> void:##Revive
+	self.visible = true
+	#call_deferred("set_process_mode",Node.PROCESS_MODE_INHERIT)
+	self.process_mode = Node.PROCESS_MODE_INHERIT
+	vida = 5##Actualiza la vida
+	administrador_mundo_node.vida_hud_node.nueva_vida_actual_player(vida)##Solo es visual

@@ -9,7 +9,10 @@ func _ready() -> void:
 
 func player_body_entered(body : Node2D) -> void:
 	if body is Player:
-		print("Player entro")
+		print("----Print trigger-----")
+		prints("trigger position",self.global_position," and player position: ", body.global_position)
+		print("----Print trigger-----")
+		#print("Player entro")
 		administrador_mundo_node.emit_signal("player_entro_zona_boss")
 		self.queue_free()
 
