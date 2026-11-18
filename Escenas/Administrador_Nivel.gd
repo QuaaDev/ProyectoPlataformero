@@ -79,11 +79,6 @@ func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:##level
 		player.revivir()#revive the player
 	level_carpet.process_mode = Node.PROCESS_MODE_INHERIT
 	level_carpet.add_child(player)#add player to the scene tree
-	player.force_update_transform()
-	print("----Print Transicion-----")
-	print("COLISION frame_fisico=", Engine.get_physics_frames(), " frame=", Engine.get_process_frames(), " pos_player=", player.global_position)
-	print_stack()
-	print("----Print Transicion-----")
 	
 func search_spawn_point_tarjet(ID : int) -> Vector2:
 	#El ID elige la ubicacion del spawn
