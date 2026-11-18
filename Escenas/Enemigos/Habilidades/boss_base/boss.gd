@@ -16,7 +16,7 @@ var vida_boss_hud : ProgressBar##Referencia al progress bar
 func _ready() -> void:
 	self.process_mode = Node.PROCESS_MODE_DISABLED#Espera a la señal para activar al boss
 	vida_actual = vida_maxima#Define su vida actual
-	var administrador_mundo_node = search_world_administrator()#Obtiene a administrador
+	var administrador_mundo_node = FuncionesMiscelaneas.search_world_administrator(self)#Obtiene a administrador
 	if !administrador_mundo_node.is_node_ready():
 		await administrador_mundo_node.ready#Espera su ready
 	if self.has_node("LabelState"):
@@ -51,17 +51,6 @@ func timeout():
 
 func cambiar_label_state(text : String) -> void:##Cambia el label del state
 	label_state.text = text
-func search_world_administrator() -> administrador_mundo:
-	#Busca al nodo administrador mundo
-	var current_parent = self.get_parent()
-	while true:
-		if current_parent is Window:
-			push_error("Se llego a root sin resultado, devolviendo error")
-			break
-		if current_parent is administrador_mundo:
-			return current_parent
-		current_parent = current_parent.get_parent()
-	return null
 func player_entro_zona_boss() -> void:
 	self.process_mode = Node.PROCESS_MODE_INHERIT
 func morir() -> void:

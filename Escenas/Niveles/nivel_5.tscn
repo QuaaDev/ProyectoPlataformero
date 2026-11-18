@@ -15,9 +15,9 @@ tile_map_data = PackedByteArray("AAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAA
 tile_set = ExtResource("1_lymut")
 
 [node name="area_activacion_boss" parent="." unique_id=1874892479 instance=ExtResource("2_4pngv")]
+position = Vector2(830, -317)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="area_activacion_boss" unique_id=2109969096]
-position = Vector2(894, -321)
 shape = SubResource("RectangleShape2D_yoxnr")
 
 [node name="EventoEspecial" type="Node" parent="area_activacion_boss" unique_id=321274307]
