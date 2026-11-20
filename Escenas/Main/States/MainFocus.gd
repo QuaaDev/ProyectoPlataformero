@@ -6,6 +6,7 @@ extends StateBase
 @onready var main_menu_node: main_menu = $"../../MainMenu"
 
 func _ready() -> void:
+	super()
 	new_game.pressed.connect(cargando_nivel)
 	load_game.pressed.connect(cargando_nivel)
 	load_custom_game.pressed.connect(cargando_nivel)

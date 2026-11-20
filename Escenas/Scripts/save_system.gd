@@ -9,7 +9,8 @@ var last_spawn_point : int
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.is_pressed():
 		if event.keycode == KEY_F5:
-			load_save()
+			#load_save()
+			print("Ignorando f5 por decision del gran programador")
 			pass
 
 func create_save(new_level : String, var_spawn_point : int) -> void:

@@ -3,26 +3,24 @@ class_name administrador_mundo
 
 signal transicion_nivel_terminado
 signal player_entro_zona_boss
+signal player_murio
 
-@onready var fps_label: Label = $"CanvasLayer/FPS-Label"
+@export var fps_label: Label
 @onready var level_carpet: Node = $LevelCarpet
 var current_level : TileMapLayer##Nivel actual
 var spawn_point_list : Array[spawn_point]##Lista de los spawn point del nivel actual
 @onready var player: Player
-@onready var negro_transicion: ColorRect = $CanvasLayer/ContainerTransicion/NegroTransicion
+@export var negro_transicion: ColorRect
 var aplicando_transicion_escena := false##Controla al nodo negrotransicion
 var aumentar_alfa_transicion : bool##Controla si se muestra o esconde el negro
-@onready var label_skill_issue: Label = $CanvasLayer/SkillIssue
-@onready var vida_hud_node: vida_hud = $CanvasLayer/VidaHud##Vida de player
-@onready var vida_boss_hud: ProgressBar = $CanvasLayer/VidaBoss/ProgressBar##Vida de boss
+@export var label_skill_issue: Label
+@export var vida_hud_node: vida_hud##Vida de player
+@export var vida_boss_hud: ProgressBar##Vida de boss
 @onready var save_system_node: save_system = $"../Save_System"
-@onready var load_last_save: Button = $CanvasLayer/LoadLastSave
-
 
 var player_con_vida : bool = true
 func _ready() -> void:
-	load_last_save.pressed.connect(save_system_node.load_save)
-	#first_time_load_level(1, "uid://b21gm45fptl44")
+	pass
 	
 func _process(_delta: float) -> void:
 	fps_label.text = "FPS " + str(Engine.get_frames_per_second())
@@ -64,7 +62,6 @@ func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:##level
 	aplicando_transicion_escena = true#Activa la transicion
 	aumentar_alfa_transicion = true#Activa el aumentar alfa
 	if !player_con_vida:#If player should revive, run this code
-		load_last_save.visible = false
 		label_skill_issue.visible = false
 	await transicion_nivel_terminado#Await the transition of the screen
 	#-------Transicion visual-----------
@@ -95,9 +92,13 @@ func search_spawn_point_tarjet(ID : int) -> Vector2:
 	return Vector2(0,0)
 
 
+func limpiar_escena() -> void:
+	for i in level_carpet.get_children():
+		i.call_deferred("queue_free")
+
 func player_a_muerto() -> void:
-	load_last_save.visible = true
 	player_con_vida = false
 	aplicando_transicion_escena = true
 	aumentar_alfa_transicion = true
 	label_skill_issue.visible = true
+	player_murio.emit()
