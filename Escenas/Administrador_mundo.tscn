@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://cnby6v5p1nfuu"]
 
 [ext_resource type="Script" uid="uid://dcetq8bg1afaw" path="res://Escenas/Scripts/Administrador_Nivel.gd" id="1_pb0hk"]
-[ext_resource type="PackedScene" uid="uid://b21gm45fptl44" path="res://Escenas/Niveles/nivel_1.tscn" id="2_upoup"]
-[ext_resource type="PackedScene" uid="uid://cmcsqj34xwiyc" path="res://Escenas/Player/player.tscn" id="3_r7dxl"]
 [ext_resource type="Script" uid="uid://djnx1rswfic58" path="res://Escenas/HUD/vida_hud.gd" id="4_upoup"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5mru"]
@@ -19,12 +17,6 @@ font_color = Color(1, 0, 0, 1)
 script = ExtResource("1_pb0hk")
 
 [node name="LevelCarpet" type="Node" parent="." unique_id=18609385]
-
-[node name="Nivel1" parent="LevelCarpet" unique_id=1207781770 instance=ExtResource("2_upoup")]
-
-[node name="Player" parent="LevelCarpet" unique_id=595508960 instance=ExtResource("3_r7dxl")]
-position = Vector2(442, -62)
-speed = 300.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1180016308]
 

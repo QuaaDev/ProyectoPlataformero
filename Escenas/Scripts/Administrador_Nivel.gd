@@ -8,7 +8,7 @@ signal player_entro_zona_boss
 @onready var level_carpet: Node = $LevelCarpet
 var current_level : TileMapLayer##Nivel actual
 var spawn_point_list : Array[spawn_point]##Lista de los spawn point del nivel actual
-@onready var player: Player = $LevelCarpet/Player
+@onready var player: Player
 @onready var negro_transicion: ColorRect = $CanvasLayer/ContainerTransicion/NegroTransicion
 var aplicando_transicion_escena := false##Controla al nodo negrotransicion
 var aumentar_alfa_transicion : bool##Controla si se muestra o esconde el negro
@@ -20,15 +20,9 @@ var aumentar_alfa_transicion : bool##Controla si se muestra o esconde el negro
 
 
 var player_con_vida : bool = true
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	current_level = level_carpet.get_node("Nivel1") #<---- tengo que hacer mas modular esto
-	player.administrador_mundo_node = self#Deja una referencia de si mismo a player
-	player.tree_entered.connect(player_tree_entered)
-	player.tree_exited.connect(player_tree_exited)
-	player.player_a_muerto.connect(player_a_muerto)
 	load_last_save.pressed.connect(save_system_node.load_save)
-	player_tree_entered()#Lanza la señal para los spawn points, esto deberia de ser mas modular y automatico
+	first_time_load_level(1, "uid://b21gm45fptl44")
 	
 func _process(_delta: float) -> void:
 	fps_label.text = "FPS " + str(Engine.get_frames_per_second())
@@ -47,8 +41,22 @@ func _process(_delta: float) -> void:
 				aplicando_transicion_escena = false#Termina la transicion
 	#--------------------------
 
+func first_time_load_level(spawn_objetive : int, level_tarjet : String) -> void:##Para la primera vez que se ejecuta administrador_nivel
+	print("Cargando nivel por primera vez")
+	#--------Inicializando player----------
+	var new_player = load("uid://cmcsqj34xwiyc")#crea un objeto player
+	player = new_player.instantiate()
+	player.administrador_mundo_node = self
+	player.player_a_muerto.connect(player_a_muerto)
+	#--------Inicializando player----------
+	var new_level = load(level_tarjet)#Carga la escena
+	current_level = new_level.instantiate()#La instancia
+	level_carpet.add_child(current_level)#add the new level to the scene tree
+	var position_spawn := search_spawn_point_tarjet(spawn_objetive)#Get information of the spawn point
+	player.position = position_spawn#Update player position
+	level_carpet.add_child(player)#add player to the scene tree
+
 func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:##level_tarjet es un UID
-	#level_carpet.process_mode = Node.PROCESS_MODE_DISABLED
 	print("Cargando nuevo nivel")
 	vida_boss_hud.visible = false
 	level_carpet.process_mode = Node.PROCESS_MODE_DISABLED
@@ -58,9 +66,6 @@ func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:##level
 	if !player_con_vida:#If player should revive, run this code
 		load_last_save.visible = false
 		label_skill_issue.visible = false
-		#player.call_deferred("revivir")
-		#get_tree().process_frame.connect(player.revivir, CONNECT_ONE_SHOT)
-		#player.revivir()
 	await transicion_nivel_terminado#Await the transition of the screen
 	#-------Transicion visual-----------
 	spawn_point_list.clear()
@@ -71,10 +76,8 @@ func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:##level
 	level_carpet.add_child(current_level)#add the new level to the scene tree
 	var position_spawn := search_spawn_point_tarjet(spawn_objetive)#Get information of the spawn point
 	player.position = position_spawn#Update player position
-	#await get_tree().process_frame#Espera un frame para evitar bugs de colisiones infinitas
 	save_system_node.create_save(level_tarjet, spawn_objetive)
 	if !player_con_vida:
-		#await get_tree().physics_frame
 		player_con_vida = true
 		player.revivir()#revive the player
 	level_carpet.process_mode = Node.PROCESS_MODE_INHERIT
@@ -90,13 +93,8 @@ func search_spawn_point_tarjet(ID : int) -> Vector2:
 			return i.position
 	push_error("SpawnPoint no encontrado, ID insertado: "+str(ID))
 	return Vector2(0,0)
-func player_tree_exited()->void:
-	print("Saliendo")
 
-func player_tree_entered() -> void:
-	print("Entrando")
-	for i in spawn_point_list:#Informa a los spawn de que player entro a la escena
-		i.player_tree_entered()
+
 func player_a_muerto() -> void:
 	load_last_save.visible = true
 	player_con_vida = false
