@@ -22,7 +22,7 @@ var aumentar_alfa_transicion : bool##Controla si se muestra o esconde el negro
 var player_con_vida : bool = true
 func _ready() -> void:
 	load_last_save.pressed.connect(save_system_node.load_save)
-	first_time_load_level(1, "uid://b21gm45fptl44")
+	#first_time_load_level(1, "uid://b21gm45fptl44")
 	
 func _process(_delta: float) -> void:
 	fps_label.text = "FPS " + str(Engine.get_frames_per_second())

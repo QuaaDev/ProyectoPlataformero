@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://b64dqea4px1hv"]
+
+[ext_resource type="PackedScene" uid="uid://cnby6v5p1nfuu" path="res://Escenas/Administrador_mundo.tscn" id="1_hbcim"]
+[ext_resource type="Script" uid="uid://y7vksr8k1l34" path="res://Escenas/Scripts/save_system.gd" id="2_3nl8t"]
+[ext_resource type="Script" uid="uid://cdo1aq13r5ia3" path="res://Escenas/Main/main_menu.gd" id="3_t837d"]
+[ext_resource type="Script" uid="uid://38gxmkftaw85" path="res://Escenas/Scripts/MaquinaEstados/StateMachine/StateMachine.gd" id="4_myr1f"]
+[ext_resource type="Script" uid="uid://dbo57113opj3" path="res://Escenas/Main/States/MainFocus.gd" id="5_myr1f"]
+[ext_resource type="Script" uid="uid://7tgq4imqmeb4" path="res://Escenas/Main/States/FocusMundo.gd" id="6_7klag"]
+
+[node name="Main" type="Node" unique_id=814012657]
+
+[node name="Administrador_Mundo" parent="." unique_id=1408224245 instance=ExtResource("1_hbcim")]
+
+[node name="Save_System" type="Node" parent="." unique_id=1650406520]
+script = ExtResource("2_3nl8t")
+
+[node name="MainMenu" type="CanvasLayer" parent="." unique_id=193429242 node_paths=PackedStringArray("new_game", "load_game", "load_custom_game", "administrador_mundo_node", "save_system_node")]
+script = ExtResource("3_t837d")
+new_game = NodePath("VContainer/New Game")
+load_game = NodePath("VContainer/Load Game")
+load_custom_game = NodePath("VContainer/Load Custom Game")
+administrador_mundo_node = NodePath("../Administrador_Mundo")
+save_system_node = NodePath("../Save_System")
+
+[node name="VContainer" type="VBoxContainer" parent="MainMenu" unique_id=1753244646]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.5
+offset_top = -50.5
+offset_right = 79.5
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="New Game" type="Button" parent="MainMenu/VContainer" unique_id=1148878219]
+layout_mode = 2
+text = "New Game"
+
+[node name="Load Game" type="Button" parent="MainMenu/VContainer" unique_id=797194933]
+layout_mode = 2
+text = "Load Game"
+
+[node name="Load Custom Game" type="Button" parent="MainMenu/VContainer" unique_id=1742313672]
+layout_mode = 2
+text = "Load Custom Game"
+
+[node name="StateMachine" type="Node" parent="." unique_id=607541216 node_paths=PackedStringArray("default_state")]
+script = ExtResource("4_myr1f")
+default_state = NodePath("MainFocus")
+metadata/_custom_type_script = "uid://38gxmkftaw85"
+
+[node name="MainFocus" type="Node" parent="StateMachine" unique_id=424714232]
+script = ExtResource("5_myr1f")
+
+[node name="FocusMundo" type="Node" parent="StateMachine" unique_id=1732647966]
+script = ExtResource("6_7klag")
