@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b64dqea4px1hv"]
+
+[ext_resource type="PackedScene" uid="uid://cnby6v5p1nfuu" path="res://Escenas/Administrador_mundo.tscn" id="1_fdcud"]
+[ext_resource type="Script" uid="uid://y7vksr8k1l34" path="res://Escenas/Scripts/save_system.gd" id="2_sem21"]
+
+[node name="Main" type="Node" unique_id=814012657]
+
+[node name="Administrador_Mundo" parent="." unique_id=1408224245 instance=ExtResource("1_fdcud")]
+
+[node name="MainMenu" type="Control" parent="." unique_id=1026132558]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu" unique_id=1753244646]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="New Game" type="Button" parent="MainMenu/VBoxContainer" unique_id=1148878219]
+layout_mode = 2
+text = "New Game"
+
+[node name="Load Game" type="Button" parent="MainMenu/VBoxContainer" unique_id=797194933]
+layout_mode = 2
+text = "Load Game"
+
+[node name="Load Custom Game" type="Button" parent="MainMenu/VBoxContainer" unique_id=1742313672]
+layout_mode = 2
+text = "Load Custom Game"
+
+[node name="Save_System" type="Node" parent="." unique_id=1650406520]
+script = ExtResource("2_sem21")

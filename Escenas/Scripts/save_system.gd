@@ -1,7 +1,7 @@
 extends Node
 class_name save_system
 #----
-@onready var administrador_mundo_node: administrador_mundo = $".."
+@onready var administrador_mundo_node: administrador_mundo = $"../Administrador_Mundo"
 var last_level_uid : String
 var last_spawn_point : int
 

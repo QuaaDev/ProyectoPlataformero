@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://cnby6v5p1nfuu"]
 
-[ext_resource type="Script" uid="uid://dcetq8bg1afaw" path="res://Escenas/Administrador_Nivel.gd" id="1_pb0hk"]
+[ext_resource type="Script" uid="uid://dcetq8bg1afaw" path="res://Escenas/Scripts/Administrador_Nivel.gd" id="1_pb0hk"]
 [ext_resource type="PackedScene" uid="uid://b21gm45fptl44" path="res://Escenas/Niveles/nivel_1.tscn" id="2_upoup"]
 [ext_resource type="PackedScene" uid="uid://cmcsqj34xwiyc" path="res://Escenas/Player/player.tscn" id="3_r7dxl"]
 [ext_resource type="Script" uid="uid://djnx1rswfic58" path="res://Escenas/HUD/vida_hud.gd" id="4_upoup"]
-[ext_resource type="Script" uid="uid://y7vksr8k1l34" path="res://Escenas/Scripts/save_system.gd" id="5_r7dxl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5mru"]
 bg_color = Color(0.05552448, 0, 0, 1)
@@ -155,6 +154,3 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 text = "Load Last Save"
-
-[node name="Save_System" type="Node" parent="." unique_id=332049551]
-script = ExtResource("5_r7dxl")
