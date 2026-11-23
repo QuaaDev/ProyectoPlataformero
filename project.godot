@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="proyectoplataformero"
-run/main_scene="uid://cnby6v5p1nfuu"
+run/main_scene="uid://b64dqea4px1hv"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

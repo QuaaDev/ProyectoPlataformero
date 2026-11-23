@@ -27,9 +27,6 @@ func _process(_delta: float) -> void:
 	else:
 		sprite_2d.scale.y += 0.2
 
-func player_tree_entered() -> void:
-	self.process_mode = Node.PROCESS_MODE_INHERIT#Activa el spawn
-
 func player_entered(body : Node2D)-> void:
 	if body.name == "Player":
 		if FuncionesMiscelaneas.has_real_overlap(body,self):

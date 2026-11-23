@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://b64dqea4px1hv"]
+
+[ext_resource type="PackedScene" uid="uid://cnby6v5p1nfuu" path="res://Escenas/Administrador_mundo.tscn" id="1_hbcim"]
+[ext_resource type="Script" uid="uid://y7vksr8k1l34" path="res://Escenas/Scripts/save_system.gd" id="2_3nl8t"]
+[ext_resource type="Script" uid="uid://cdo1aq13r5ia3" path="res://Escenas/Main/main_menu.gd" id="3_t837d"]
+[ext_resource type="Script" uid="uid://38gxmkftaw85" path="res://Escenas/Scripts/MaquinaEstados/StateMachine/StateMachine.gd" id="4_myr1f"]
+[ext_resource type="Script" uid="uid://dbo57113opj3" path="res://Escenas/Main/States/MainFocus.gd" id="5_myr1f"]
+[ext_resource type="Script" uid="uid://7tgq4imqmeb4" path="res://Escenas/Main/States/FocusMundo.gd" id="6_7klag"]
+[ext_resource type="Script" uid="uid://da73wrdvoddql" path="res://Escenas/Main/States/mundo_paused.gd" id="7_7klag"]
+[ext_resource type="Script" uid="uid://djnx1rswfic58" path="res://Escenas/HUD/vida_hud.gd" id="7_myr1f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7klag"]
+bg_color = Color(0.05552448, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3h1kk"]
+bg_color = Color(0.42745098, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4vabx"]
+font_size = 64
+font_color = Color(1, 0, 0, 1)
+
+[node name="Main" type="Node" unique_id=814012657]
+
+[node name="Administrador_Mundo" parent="." unique_id=1408224245 node_paths=PackedStringArray("fps_label", "negro_transicion", "label_skill_issue", "vida_hud_node", "vida_boss_hud") instance=ExtResource("1_hbcim")]
+fps_label = NodePath("../RunTimeMenu/FPS-Label")
+negro_transicion = NodePath("../RunTimeMenu/ContainerTransicion/NegroTransicion")
+label_skill_issue = NodePath("../RunTimeMenu/SkillIssue")
+vida_hud_node = NodePath("../RunTimeMenu/VidaHud")
+vida_boss_hud = NodePath("../RunTimeMenu/VidaBoss/ProgressBar")
+
+[node name="Save_System" type="Node" parent="." unique_id=1650406520]
+script = ExtResource("2_3nl8t")
+
+[node name="MainMenu" type="CanvasLayer" parent="." unique_id=193429242 node_paths=PackedStringArray("new_game", "load_game", "load_custom_game", "administrador_mundo_node", "save_system_node")]
+script = ExtResource("3_t837d")
+new_game = NodePath("VContainer/New Game")
+load_game = NodePath("VContainer/Load Game")
+load_custom_game = NodePath("VContainer/Load Custom Game")
+administrador_mundo_node = NodePath("../Administrador_Mundo")
+save_system_node = NodePath("../Save_System")
+
+[node name="VContainer" type="VBoxContainer" parent="MainMenu" unique_id=1753244646]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.5
+offset_top = -50.5
+offset_right = 79.5
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="New Game" type="Button" parent="MainMenu/VContainer" unique_id=1148878219]
+layout_mode = 2
+text = "New Game"
+
+[node name="Load Game" type="Button" parent="MainMenu/VContainer" unique_id=797194933]
+layout_mode = 2
+text = "Load Game"
+
+[node name="Load Custom Game" type="Button" parent="MainMenu/VContainer" unique_id=1742313672]
+layout_mode = 2
+text = "Load Custom Game"
+
+[node name="MenusStateMachine" type="Node" parent="." unique_id=607541216 node_paths=PackedStringArray("default_state")]
+script = ExtResource("4_myr1f")
+default_state = NodePath("MainFocus")
+metadata/_custom_type_script = "uid://38gxmkftaw85"
+
+[node name="MainFocus" type="Node" parent="MenusStateMachine" unique_id=424714232]
+script = ExtResource("5_myr1f")
+
+[node name="FocusMundo" type="Node" parent="MenusStateMachine" unique_id=1732647966]
+script = ExtResource("6_7klag")
+
+[node name="MundoPaused" type="Node" parent="MenusStateMachine" unique_id=239370685 node_paths=PackedStringArray("mundo_node", "pause_menu", "load_last_save", "exit_button", "run_time_menu")]
+script = ExtResource("7_7klag")
+mundo_node = NodePath("../../Administrador_Mundo")
+pause_menu = NodePath("../../RunTimeMenu/PauseMenu")
+load_last_save = NodePath("../../RunTimeMenu/PauseMenu/VBoxContainer/LoadLastSave")
+exit_button = NodePath("../../RunTimeMenu/PauseMenu/VBoxContainer/Exit")
+run_time_menu = NodePath("../../RunTimeMenu")
+
+[node name="RunTimeMenu" type="CanvasLayer" parent="." unique_id=896169902]
+
+[node name="VidaHud" type="Control" parent="RunTimeMenu" unique_id=208074643]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2.0
+offset_right = 236.0
+offset_bottom = 48.0
+script = ExtResource("7_myr1f")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RunTimeMenu/VidaHud" unique_id=715949052]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="1" type="ColorRect" parent="RunTimeMenu/VidaHud/HBoxContainer" unique_id=1626922832]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0, 0, 1)
+
+[node name="2" type="ColorRect" parent="RunTimeMenu/VidaHud/HBoxContainer" unique_id=2014157783]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0, 0, 1)
+
+[node name="3" type="ColorRect" parent="RunTimeMenu/VidaHud/HBoxContainer" unique_id=946471426]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0, 0, 1)
+
+[node name="4" type="ColorRect" parent="RunTimeMenu/VidaHud/HBoxContainer" unique_id=540932558]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0, 0, 1)
+
+[node name="5" type="ColorRect" parent="RunTimeMenu/VidaHud/HBoxContainer" unique_id=21273400]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 0, 0, 1)
+
+[node name="ContainerTransicion" type="Control" parent="RunTimeMenu" unique_id=428743591]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="NegroTransicion" type="ColorRect" parent="RunTimeMenu/ContainerTransicion" unique_id=319192248]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="FPS-Label" type="Label" parent="RunTimeMenu" unique_id=792257043]
+offset_left = 1088.0
+offset_top = 11.0
+offset_right = 1128.0
+offset_bottom = 34.0
+text = "brrr"
+
+[node name="VidaBoss" type="Control" parent="RunTimeMenu" unique_id=1970910287]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -268.0
+offset_top = -40.0
+offset_right = 268.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="ProgressBar" type="ProgressBar" parent="RunTimeMenu/VidaBoss" unique_id=1967643552]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_7klag")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3h1kk")
+step = 1.0
+show_percentage = false
+
+[node name="SkillIssue" type="Label" parent="RunTimeMenu" unique_id=1262966415]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -177.5
+offset_top = -44.0
+offset_right = 177.5
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SKILL ISSUE"
+label_settings = SubResource("LabelSettings_4vabx")
+
+[node name="PauseMenu" type="Control" parent="RunTimeMenu" unique_id=657615162]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RunTimeMenu/PauseMenu" unique_id=1787271298]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadLastSave" type="Button" parent="RunTimeMenu/PauseMenu/VBoxContainer" unique_id=538304900]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Load Last Save"
+
+[node name="Exit" type="Button" parent="RunTimeMenu/PauseMenu/VBoxContainer" unique_id=1478999578]
+layout_mode = 2
+text = "Exit To Main Menu"

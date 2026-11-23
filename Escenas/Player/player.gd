@@ -149,7 +149,6 @@ func morir() -> void:##Dead
 
 func revivir() -> void:##Revive
 	self.visible = true
-	#call_deferred("set_process_mode",Node.PROCESS_MODE_INHERIT)
 	self.process_mode = Node.PROCESS_MODE_INHERIT
 	vida = 5##Actualiza la vida
 	administrador_mundo_node.vida_hud_node.nueva_vida_actual_player(vida)##Solo es visual
