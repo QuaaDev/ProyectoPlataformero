@@ -12,10 +12,13 @@ func _ready() -> void:
 
 func new_game_pressed() -> void:
 	print("new game pressed")
+	save_system_node.create_save("uid://b21gm45fptl44",1)
+	save_system_node.load_save(true)
 
 func load_game_pressed() -> void:
-	print("new load game")
+	print("loading game")
 	save_system_node.load_save(true)
 
 func load_custom_game_pressed() -> void:
-	print("new load custom game")
+	save_system_node.load_save(true,true)
+	print("loading custom game")
