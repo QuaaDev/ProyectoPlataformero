@@ -25,7 +25,7 @@
 [ext_resource type="Script" uid="uid://dedjt8ju6ydqc" path="res://Escenas/Player/States/CombateStates/state_atack.gd" id="21_jkv7q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
-size = Vector2(38, 127)
+size = Vector2(38, 118)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m68nx"]
 atlas = ExtResource("4_escu2")
@@ -216,6 +216,7 @@ animations = [{
 [node name="Player" type="CharacterBody2D" unique_id=595508960]
 collision_layer = 16
 collision_mask = 3
+floor_constant_speed = true
 script = ExtResource("1_eu8fj")
 speed = 350.0
 jump_velocity = -500.0
@@ -230,7 +231,7 @@ visible = false
 texture = ExtResource("2_u4u6t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1831678227]
-position = Vector2(-10, -6.5)
+position = Vector2(-10, -11)
 shape = SubResource("RectangleShape2D_yoxnr")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=895523945]

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b4n2r1uomeood"]
+
+[ext_resource type="TileSet" uid="uid://bb64jahyicq6v" path="res://Escenas/Niveles/Spider/araña_tile_set.tres" id="1_by1yc"]
+
+[node name="salto_continuo" type="TileMapLayer" unique_id=2075031353]
+tile_set = ExtResource("1_by1yc")
