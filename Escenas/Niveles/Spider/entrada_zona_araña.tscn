@@ -12,19 +12,21 @@ tile_set = ExtResource("1_pqlbh")
 [node name="Player" parent="." unique_id=595508960 instance=ExtResource("2_43p5x")]
 position = Vector2(67, -63)
 
-[node name="Fondo estrellado" type="Parallax2D" parent="." unique_id=1866456586]
+[node name="Node2D" type="Node2D" parent="." unique_id=1267306189]
+
+[node name="Fondo estrellado" type="Parallax2D" parent="Node2D" unique_id=1866456586]
 z_index = -1
 scroll_scale = Vector2(0.05, 0.2)
 
-[node name="CieloNocturno" type="Sprite2D" parent="Fondo estrellado" unique_id=1107341456]
+[node name="CieloNocturno" type="Sprite2D" parent="Node2D/Fondo estrellado" unique_id=1107341456]
 position = Vector2(495, 507)
 texture = ExtResource("3_qs5in")
 
-[node name="Lunita" type="Parallax2D" parent="." unique_id=914451515]
+[node name="Lunita" type="Parallax2D" parent="Node2D" unique_id=914451515]
 scroll_scale = Vector2(0.05, 0.25)
 
-[node name="Lunitanivel" type="Sprite2D" parent="Lunita" unique_id=1889519036]
+[node name="Lunitanivel" type="Sprite2D" parent="Node2D/Lunita" unique_id=1889519036]
 z_index = -1
-position = Vector2(504, 204)
+position = Vector2(226, -4)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("3_hrs33")
