@@ -4,6 +4,7 @@ class_name spawn_point
 @export var ID_spawn : int##ID of spawn point
 @export var ID_objetive : int##ID of the spawn point tarjet
 @export var scene_objetive : String##Scene to load
+@export var collision_activada : bool = true
 @onready var area_2d: Area2D = $Area2D
 var administrador_mundo_node : administrador_mundo
 @onready var sprite_2d: Sprite2D = $Sprite2D
@@ -16,7 +17,9 @@ func _ready() -> void:
 	#Si no se espera ese tiempo, pueden ocurrir el siguiente error:
 	#Si el portal coincide con la anterior posicion del player en el otro mapa, inmediatamente
 	#tendra colision con el aunque se le aplique position = otro lugar. Es obligatorio esperar un frame
-
+	if not collision_activada:
+		self.visible = false
+		self.process_mode = Node.PROCESS_MODE_DISABLED
 func _process(_delta: float) -> void:
 	if sprite_2d.scale.y <= -1:
 		aplicar_scale_y = false
