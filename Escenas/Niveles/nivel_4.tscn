@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://cytcynmpfi1it" path="res://Escenas/Enemigos/Habilidades/boss_base/boss.tscn" id="4_gdly5"]
 [ext_resource type="PackedScene" uid="uid://bfqh8kjvxjai6" path="res://Escenas/Niveles/Elementos del escenario/area_activacion_boss.tscn" id="5_cix83"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cix83"]
+size = Vector2(10, 258)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(1403, 12)
 
@@ -24,6 +27,10 @@ scale = Vector2(-1, 1)
 ID_spawn = 1
 ID_objetive = 1
 scene_objetive = "uid://dymtoqwgbqwwf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="administrador_spawn_point/SpawnPoint" unique_id=2138045729]
+position = Vector2(-128, -66)
+shape = SubResource("RectangleShape2D_cix83")
 
 [node name="area_activacion_boss" parent="." unique_id=1874892479 instance=ExtResource("5_cix83")]
 

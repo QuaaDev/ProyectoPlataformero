@@ -3,20 +3,10 @@
 [ext_resource type="Script" uid="uid://ds1rdp70kbleq" path="res://Escenas/Niveles/spawn_point/Scripts/spawn_point.gd" id="1_13d3u"]
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_0ryho"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
-size = Vector2(2, 128)
-
-[node name="SpawnPoint" type="Node2D" unique_id=1735112121]
-script = ExtResource("1_13d3u")
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1327603724]
+[node name="SpawnPoint" type="Area2D" unique_id=488805516]
 collision_layer = 0
 collision_mask = 16
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=200670506]
-position = Vector2(-128, 0)
-shape = SubResource("RectangleShape2D_yoxnr")
-debug_color = Color(0.956698, 0.13123322, 0.41744456, 0.41960785)
+script = ExtResource("1_13d3u")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1315040939]
 modulate = Color(0, 0.78431374, 0.40784314, 1)

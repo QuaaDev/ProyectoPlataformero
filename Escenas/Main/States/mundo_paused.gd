@@ -20,13 +20,13 @@ func _input(event):
 
 func start() -> void:
 	esc_presionado = false
-	#mundo_node.level_carpet.set_deferred("process_mode",Node.PROCESS_MODE_DISABLED)
-	#TENGO QUE CAMBIAR ESTO SIN QUE INTERFIERA CON MUNDO NODE
+	mundo_node.level_carpet.set_deferred("process_mode",Node.PROCESS_MODE_DISABLED)
+	#Esto puede dar problemas a futuro, tendria que hacerlo de una forma diferente
 	pause_menu.visible = true
 
 func end() -> void:
-	#mundo_node.level_carpet.set_deferred("process_mode",Node.PROCESS_MODE_INHERIT)
-	#TENGO QUE CAMBIAR ESTO SIN QUE INTERFIERA CON MUNDO NODE
+	mundo_node.level_carpet.set_deferred("process_mode",Node.PROCESS_MODE_INHERIT)
+	#Esto puede dar problemas a futuro, tendria que hacerlo de una forma diferente
 	pause_menu.visible = false
 
 func load_save_pressed() -> void:

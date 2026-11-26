@@ -1,17 +1,16 @@
-extends Node2D
+extends Area2D
 class_name spawn_point
 
 @export var ID_spawn : int##ID of spawn point
 @export var ID_objetive : int##ID of the spawn point tarjet
 @export var scene_objetive : String##Scene to load
 @export var collision_activada : bool = true
-@onready var area_2d: Area2D = $Area2D
 var administrador_mundo_node : administrador_mundo
 @onready var sprite_2d: Sprite2D = $Sprite2D
 var aplicar_scale_y := true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	area_2d.connect("body_entered",player_entered)
+	self.body_entered.connect(player_entered)
 	administrador_mundo_node = FuncionesMiscelaneas.search_world_administrator(self)
 	administrador_mundo_node.spawn_point_list.append(self)#Se agrega a la lista que mundo administra
 	#Si no se espera ese tiempo, pueden ocurrir el siguiente error:
