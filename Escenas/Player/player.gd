@@ -144,6 +144,7 @@ func timeout_invulnerabilidad() -> void:
 	
 func morir() -> void:##Dead
 	player_a_muerto.emit()
+	print("test")
 	self.visible = false
 	self.process_mode = Node.PROCESS_MODE_DISABLED
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bwm7c1bjpfqms"]
 
-[ext_resource type="Script" uid="uid://cng5uwcwx4r6u" path="res://Escenas/Enemigos/Habilidades/boss_base/boss.gd" id="1_3qrr1"]
+[ext_resource type="Script" uid="uid://cng5uwcwx4r6u" path="res://Escenas/Enemigos/Habilidades/boss_base/enemigo_base.gd" id="1_3qrr1"]
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_vt7dj"]
 [ext_resource type="PackedScene" uid="uid://dvj44ykfu51xe" path="res://Escenas/Enemigos/Habilidades/Constructor/procesar_habilidades.tscn" id="3_5sl46"]
 [ext_resource type="Script" uid="uid://qpeb4k2axhce" path="res://Escenas/Enemigos/Habilidades/Constructor/scripts/habilidad_base.gd" id="4_436m8"]

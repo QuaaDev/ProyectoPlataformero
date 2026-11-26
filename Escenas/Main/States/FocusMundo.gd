@@ -9,6 +9,7 @@ func _ready() -> void:
 
 func start() -> void:
 	run_time_menu.visible = true
+	
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):

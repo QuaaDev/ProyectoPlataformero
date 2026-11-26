@@ -47,4 +47,5 @@ func load_save(primera_ejecucion : bool = false, load_custom_sav : bool = false)
 	if not primera_ejecucion:
 		administrador_mundo_node.load_new_level(var_spawn_objetivo, nivel_uid)#Carga el siguiente nivel
 	else:
-		administrador_mundo_node.first_time_load_level(var_spawn_objetivo, nivel_uid)
+		administrador_mundo_node.load_new_level(var_spawn_objetivo, nivel_uid)#Carga el siguiente nivel
+		#administrador_mundo_node.first_time_load_level(var_spawn_objetivo, nivel_uid)

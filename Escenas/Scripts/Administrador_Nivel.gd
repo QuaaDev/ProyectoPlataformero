@@ -56,6 +56,14 @@ func first_time_load_level(spawn_objetive : int, level_tarjet : String) -> void:
 
 func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:##level_tarjet es un UID
 	print("Cargando nuevo nivel")
+	var cargar_como_primera_vez : bool = false
+	if player == null:
+		print("Cargando nivel como primera vez")
+		cargar_como_primera_vez = true
+		var new_player = load("uid://cmcsqj34xwiyc")#crea un objeto player
+		player = new_player.instantiate()
+		player.administrador_mundo_node = self
+		player.player_a_muerto.connect(player_a_muerto)
 	vida_boss_hud.visible = false
 	level_carpet.process_mode = Node.PROCESS_MODE_DISABLED
 	#-------Transicion visual-----------
@@ -66,8 +74,9 @@ func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:##level
 	await transicion_nivel_terminado#Await the transition of the screen
 	#-------Transicion visual-----------
 	spawn_point_list.clear()
-	level_carpet.remove_child(player) #Quita al player del scene tree
-	current_level.queue_free()#Queue free the last level
+	if not cargar_como_primera_vez:
+		level_carpet.remove_child(player) #Quita al player del scene tree
+		current_level.queue_free()#Queue free the last level
 	var new_level = load(level_tarjet)#Carga la escena
 	current_level = new_level.instantiate()#La instancia
 	level_carpet.add_child(current_level)#add the new level to the scene tree

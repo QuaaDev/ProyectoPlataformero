@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d4ctswkfsdi7j"]
+
+[ext_resource type="Script" uid="uid://daikpduxnlo60" path="res://Escenas/Niveles/Elementos del escenario/Scripts/deadzone.gd" id="1_5brkd"]
+
+[node name="deadzone" type="Area2D" unique_id=1669187881]
+collision_layer = 2
+collision_mask = 16
+script = ExtResource("1_5brkd")
