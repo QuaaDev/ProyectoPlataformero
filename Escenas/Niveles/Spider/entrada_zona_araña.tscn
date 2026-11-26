@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://bvuwtfj5x2uq" path="res://Escenas/Niveles/spawn_point/spawn_point.tscn" id="6_7ya4k"]
 [ext_resource type="PackedScene" uid="uid://d4ctswkfsdi7j" path="res://Escenas/Niveles/Elementos del escenario/deadzone.tscn" id="6_x1n4x"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x1n4x"]
+size = Vector2(1231, 63)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(1833, 90)
 
@@ -35,6 +38,16 @@ texture = ExtResource("3_hrs33")
 
 [node name="Node" type="Node" parent="." unique_id=1738222573]
 script = ExtResource("5_x1n4x")
+
+[node name="Spawncueva" parent="Node" unique_id=488805516 instance=ExtResource("6_7ya4k")]
+position = Vector2(5294, 3117)
+ID_spawn = 2
+ID_objetive = 1
+scene_objetive = "uid://ca64d2hqtii8s"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/Spawncueva" unique_id=131266660]
+position = Vector2(53.5, -229.5)
+shape = SubResource("RectangleShape2D_x1n4x")
 
 [node name="SpawnPoint" parent="Node" unique_id=1735112121 instance=ExtResource("6_7ya4k")]
 position = Vector2(25, -68)
