@@ -307,7 +307,7 @@ script = ExtResource("10_0023f")
 [node name="StateStartJumpRun" type="Node" parent="StateMachineMovimiento" unique_id=1147924810]
 script = ExtResource("12_0p8q8")
 velocidad_horizontal = 200.0
-fuerza_de_salto = -400.0
+fuerza_de_salto = -300.0
 
 [node name="StateJumpRun" type="Node" parent="StateMachineMovimiento" unique_id=1862635725]
 script = ExtResource("13_2q1ee")
@@ -315,7 +315,7 @@ multiplicador_fuerza_horizontal = 2.0
 
 [node name="StateRun" type="Node" parent="StateMachineMovimiento" unique_id=413534446]
 script = ExtResource("14_ddh5s")
-multiplicador_fuerza_horizontal = 2.0
+multiplicador_fuerza_horizontal = 1.5
 
 [node name="StateStartJumpWalk" type="Node" parent="StateMachineMovimiento" unique_id=475956111]
 script = ExtResource("15_28rwi")
