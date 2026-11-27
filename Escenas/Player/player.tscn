@@ -235,7 +235,6 @@ position = Vector2(-10, -11)
 shape = SubResource("RectangleShape2D_yoxnr")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=895523945]
-zoom = Vector2(0.7, 0.7)
 
 [node name="invulnerabilidad" type="Timer" parent="." unique_id=1229357511]
 one_shot = true
