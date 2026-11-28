@@ -29,6 +29,9 @@ var administrador_mundo_node : administrador_mundo
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var contenedor_sprites_parry: Node2D = $ContenedorSpritesParry
 @onready var state_machine_combate: StateMachine = $StateMachineCombate
+@onready var verificar_corniza: RayCast2D = $VerificarCorniza
+@onready var verificar_muro: RayCast2D = $VerificarMuro
+
 var _velocidad_flip_collision_shape : float = 100##Controla la transicion del collisionshape cuando el sprite se le aplica flip_h
 var _position_x_collision_shape : float##Controla a donde se va a reposicionar el collisionshape
 var aplicar_input_movimiento : bool = true##Bandera para statemachine
@@ -42,9 +45,13 @@ func _physics_process(delta):
 	var direction = Input.get_axis("ui_left", "ui_right")
 	animar_sprite_parry(delta)
 	avanzar_contadores_parry(delta)
+	##-----------------Cambia la direccion a la que mira-----------------
 	if direction < 0:
 		if !contenedor_sprites_parry.visible:
 			contenedor_sprites_parry.scale.x = -1
+		if verificar_corniza.scale.x != -1:
+			verificar_corniza.scale.x = -1
+			verificar_muro.scale.x = -1
 		controlador_ataque.scale.x = -1#Controla la direccion del ataque
 		animated_sprite_2d.flip_h = true#Flipea el sprite
 		if collision_shape.position.x < _position_x_collision_shape:
@@ -53,6 +60,9 @@ func _physics_process(delta):
 	elif direction > 0:
 		if !contenedor_sprites_parry.visible:
 			contenedor_sprites_parry.scale.x = 1
+		if verificar_corniza.scale.x != 1:
+			verificar_corniza.scale.x = 1
+			verificar_muro.scale.x = 1
 		controlador_ataque.scale.x = 1
 		animated_sprite_2d.flip_h = false
 		if collision_shape.position.x > -_position_x_collision_shape:

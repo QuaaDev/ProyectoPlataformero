@@ -9,4 +9,6 @@ func _physics_process(delta: float) -> void:
 			player.velocity.y += gravedad * delta
 	else:
 		state_machine.change_to("StateWalk")
+		return
 	aplicar_fuerza_horizontal(direction, player.speed, multiplicador_fuerza_horizontal)
+	verificar_si_existe_corniza(true)

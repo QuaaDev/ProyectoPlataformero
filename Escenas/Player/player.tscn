@@ -235,6 +235,7 @@ position = Vector2(-10, -11)
 shape = SubResource("RectangleShape2D_yoxnr")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=895523945]
+position_smoothing_enabled = true
 
 [node name="invulnerabilidad" type="Timer" parent="." unique_id=1229357511]
 one_shot = true
@@ -272,6 +273,7 @@ frame = 6
 frame_progress = 1.0
 
 [node name="ContenedorSpritesParry" type="Node2D" parent="." unique_id=1536588477]
+visible = false
 
 [node name="SpriteParry" type="Sprite2D" parent="ContenedorSpritesParry" unique_id=276681032]
 modulate = Color(4.0059752, 4.0059752, 4.0059752, 1)
@@ -291,9 +293,11 @@ texture = ExtResource("2_u4u6t")
 script = ExtResource("7_b4q5l")
 default_state = NodePath("StateIdle")
 
-[node name="StateIdleJump" type="Node" parent="StateMachineMovimiento" unique_id=960456662]
+[node name="StateIdleJump" type="Node" parent="StateMachineMovimiento" unique_id=960456662 node_paths=PackedStringArray("verificar_corniza", "verificar_muro")]
 script = ExtResource("8_blf5c")
 multiplicador_fuerza_horizontal = 0.6
+verificar_corniza = NodePath("../../VerificarCorniza")
+verificar_muro = NodePath("../../VerificarMuro")
 
 [node name="StateIdle" type="Node" parent="StateMachineMovimiento" unique_id=1002314238]
 script = ExtResource("8_w3hjt")
@@ -309,9 +313,11 @@ script = ExtResource("12_0p8q8")
 velocidad_horizontal = 200.0
 fuerza_de_salto = -300.0
 
-[node name="StateJumpRun" type="Node" parent="StateMachineMovimiento" unique_id=1862635725]
+[node name="StateJumpRun" type="Node" parent="StateMachineMovimiento" unique_id=1862635725 node_paths=PackedStringArray("verificar_corniza", "verificar_muro")]
 script = ExtResource("13_2q1ee")
 multiplicador_fuerza_horizontal = 2.0
+verificar_corniza = NodePath("../../VerificarCorniza")
+verificar_muro = NodePath("../../VerificarMuro")
 
 [node name="StateRun" type="Node" parent="StateMachineMovimiento" unique_id=413534446]
 script = ExtResource("14_ddh5s")
@@ -322,8 +328,10 @@ script = ExtResource("15_28rwi")
 velocidad_horizontal = 30.0
 fuerza_de_salto = -450.0
 
-[node name="StateJumpWalk" type="Node" parent="StateMachineMovimiento" unique_id=1271079408]
+[node name="StateJumpWalk" type="Node" parent="StateMachineMovimiento" unique_id=1271079408 node_paths=PackedStringArray("verificar_corniza", "verificar_muro")]
 script = ExtResource("16_wngqx")
+verificar_corniza = NodePath("../../VerificarCorniza")
+verificar_muro = NodePath("../../VerificarMuro")
 
 [node name="LabelStateMovimiento" type="Label" parent="." unique_id=26239396]
 offset_left = -21.0
@@ -357,3 +365,11 @@ script = ExtResource("20_afcsm")
 
 [node name="StateAtack" type="Node" parent="StateMachineCombate" unique_id=1022384920]
 script = ExtResource("21_jkv7q")
+
+[node name="VerificarCorniza" type="RayCast2D" parent="." unique_id=725978797]
+position = Vector2(0, -68)
+target_position = Vector2(42, 0)
+
+[node name="VerificarMuro" type="RayCast2D" parent="." unique_id=1411162804]
+position = Vector2(0, -16)
+target_position = Vector2(28, 0)
