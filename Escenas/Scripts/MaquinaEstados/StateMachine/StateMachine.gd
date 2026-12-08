@@ -48,7 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if current_state and current_state.has_method("_unhandled_input"):
 		current_state._unhandled_input(event)
 func _unhandled_key_input(event: InputEvent) -> void:
-	if current_state and current_state.has_method("_unhandled_input"):
+	if current_state and current_state.has_method("_unhandled_key_input"):
 		current_state._unhandled_key_input(event)
 	
 #endregion

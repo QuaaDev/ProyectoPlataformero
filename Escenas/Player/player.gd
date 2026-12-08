@@ -43,6 +43,7 @@ func _ready() -> void:
 	invulnerabilidad.wait_time = invulnerabilidad_al_daño
 	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
 	FuncionesMiscelaneas.player = self
+
 func _physics_process(delta):
 	var direction = Input.get_axis("ui_left", "ui_right")
 	animar_sprite_parry(delta)
@@ -77,12 +78,6 @@ func _physics_process(delta):
 #Al usar el parry, se es inmune a TODO el daño.
 #Al recibir daño en el parry, desactiva el parry junto a la invulnerabilidad.
 #Al realizar un parry, los cd se resetean para permitir otro parry.
-func procesar_parry(_delta : float) -> void:##Se encarga de administrar el parry
-	if Input.is_action_just_pressed("click_derecho"):
-		if puedo_usar_parry():##Si se puede usar el parry, lo utiliza
-			usar_parry()
-		else:
-			print("Aun no se puede usar el Parry!")
 func animar_sprite_parry(delta : float) -> void:
 	if contenedor_sprites_parry.visible:
 		contador_duracion_max_anim_parry += delta

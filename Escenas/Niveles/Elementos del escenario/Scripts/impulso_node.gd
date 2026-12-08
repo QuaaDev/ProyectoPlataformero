@@ -24,12 +24,16 @@ func _physics_process(_delta: float) -> void:
 	if FuncionesMiscelaneas.player.is_on_floor() and impulso_aplicado:
 		#Resetea la bandera impulso
 		player_on_floor()
+func _input(event: InputEvent) -> void:
 	#Si el mouse esta en el area2d, se presiona click derecho y nunca se aplico impulso
-	if mouse_sobre_mi and Input.is_action_just_pressed("click_derecho") and not impulso_aplicado:
+	if event.is_action_pressed("click_derecho") and mouse_sobre_mi and not impulso_aplicado:
 		FuncionesMiscelaneas.player.mouse_interactua_impulso(self)
 		print("IMPULSO!!")
 		impulso_aplicado = true
 		color_rect.color = Color(0.0, 1.0, 1.0, 1.0)
+		get_viewport().set_input_as_handled()##Quema el input para que no lo utilice otro codigo
+
+
 
 func player_on_floor() -> void:
 	print("ON FLOOOR")
