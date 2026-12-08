@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://chp482k867re4" path="res://Escenas/Player/States/MovimientoStates/state_impulso.gd" id="18_afcsm"]
 [ext_resource type="Script" uid="uid://38m1k8axfmtf" path="res://Escenas/Player/States/CombateStates/state_start_parry.gd" id="18_escu2"]
 [ext_resource type="Script" uid="uid://b4wyajc7ocpoc" path="res://Escenas/Scripts/MaquinaEstados/StateMachine/state_machine_combate.gd" id="18_m68nx"]
+[ext_resource type="Script" uid="uid://dmwxfea2jb66q" path="res://Escenas/Player/States/MovimientoStates/state_falling_from_impulso.gd" id="19_jkv7q"]
 [ext_resource type="Script" uid="uid://bhwg46tmoyegx" path="res://Escenas/Player/States/CombateStates/state_failed_parry.gd" id="19_m68nx"]
 [ext_resource type="Script" uid="uid://be5ic20rqpysm" path="res://Escenas/Player/States/CombateStates/state_successful_parry.gd" id="20_afcsm"]
 [ext_resource type="Script" uid="uid://dedjt8ju6ydqc" path="res://Escenas/Player/States/CombateStates/state_atack.gd" id="21_jkv7q"]
@@ -335,8 +336,11 @@ script = ExtResource("16_wngqx")
 verificar_corniza = NodePath("../../VerificarCorniza")
 verificar_muro = NodePath("../../VerificarMuro")
 
-[node name="StateImpulso" type="Node" parent="StateMachineMovimiento" unique_id=532755405]
+[node name="StateStartImpulso" type="Node" parent="StateMachineMovimiento" unique_id=532755405]
 script = ExtResource("18_afcsm")
+
+[node name="StateFallingFromImpulso" type="Node" parent="StateMachineMovimiento" unique_id=1996774513]
+script = ExtResource("19_jkv7q")
 
 [node name="LabelStateMovimiento" type="Label" parent="." unique_id=26239396]
 offset_left = -21.0

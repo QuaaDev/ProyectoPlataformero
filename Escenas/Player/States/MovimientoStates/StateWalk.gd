@@ -17,3 +17,8 @@ func _physics_process(delta: float) -> void:
 func start() -> void:
 	if !player.animated_sprite_2d.animation == "walk":
 			player.animated_sprite_2d.play("walk")
+
+func mouse_interactuo_impulso(_origen : impulso_node) -> bool:##No hace nada, se remplaza en el estado cuando a de ser utilizado
+	print("Informacion llega al state, devuelve true")
+	state_machine.change_to("StateStartImpulso")
+	return true##Informa que si debe de lanzar el evento
