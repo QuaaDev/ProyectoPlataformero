@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bajr4u0tk75ar" path="res://Escenas/Niveles/spawn_point/Scripts/administrador_spawn_point.gd" id="5_x1n4x"]
 [ext_resource type="PackedScene" uid="uid://bvuwtfj5x2uq" path="res://Escenas/Niveles/spawn_point/spawn_point.tscn" id="6_7ya4k"]
 [ext_resource type="PackedScene" uid="uid://d4ctswkfsdi7j" path="res://Escenas/Niveles/Elementos del escenario/deadzone.tscn" id="6_x1n4x"]
+[ext_resource type="PackedScene" uid="uid://6ch4rk2ih8sb" path="res://Escenas/Niveles/Elementos del escenario/impulso_node.tscn" id="8_m4lsa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x1n4x"]
 size = Vector2(1231, 63)
@@ -73,3 +74,6 @@ shape = SubResource("RectangleShape2D_yoxnr")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="deadzone" unique_id=1177861372]
 position = Vector2(-1017.5, 479)
 shape = SubResource("RectangleShape2D_yoxnr")
+
+[node name="ImpulsoNode" parent="." unique_id=532845731 instance=ExtResource("8_m4lsa")]
+position = Vector2(242, -258)

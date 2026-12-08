@@ -41,6 +41,7 @@ func _ready() -> void:
 	_position_x_collision_shape = -collision_shape.position.x
 	invulnerabilidad.wait_time = invulnerabilidad_al_daño
 	invulnerabilidad.timeout.connect(timeout_invulnerabilidad)
+	FuncionesMiscelaneas.player = self
 func _physics_process(delta):
 	var direction = Input.get_axis("ui_left", "ui_right")
 	animar_sprite_parry(delta)
@@ -154,7 +155,6 @@ func timeout_invulnerabilidad() -> void:
 	
 func morir() -> void:##Dead
 	player_a_muerto.emit()
-	print("test")
 	self.visible = false
 	self.process_mode = Node.PROCESS_MODE_DISABLED
 

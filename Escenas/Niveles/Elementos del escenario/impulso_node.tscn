@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://6ch4rk2ih8sb"]
+
+[ext_resource type="Script" uid="uid://c75opf4os6m5o" path="res://Escenas/Niveles/Elementos del escenario/Scripts/impulso_node.gd" id="1_6t010"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yoxnr"]
+radius = 48.04165
+
+[node name="ImpulsoNode" type="Area2D" unique_id=532845731]
+collision_mask = 0
+priority = 1
+script = ExtResource("1_6t010")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1667959528]
+shape = SubResource("CircleShape2D_yoxnr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=193434752]
+offset_left = -8.0
+offset_top = -7.0
+offset_right = 8.0
+offset_bottom = 7.0
+mouse_filter = 2
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

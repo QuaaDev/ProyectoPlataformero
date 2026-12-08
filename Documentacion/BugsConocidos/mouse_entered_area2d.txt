@@ -1,0 +1,6 @@
+si no funciona el mouse entered en un area2d, hay un objeto Control robandole el input.
+Para verificar quien tiene el input, ir a:
+	Ejecutar juego
+	Depurador
+	Otros
+	Controles seleccionados -> aca esta la info de quien tiene el focus

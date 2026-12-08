@@ -1,5 +1,7 @@
 extends Node
 class_name func_misc
+var player : Player
+
 
 func has_real_overlap(body: Node2D, Trigger : Node2D) -> bool:##Verficia si NO hay una collision fantasma
 	for a in Trigger.find_children("*", "CollisionShape2D", true, false):
