@@ -26,6 +26,7 @@ func _physics_process(_delta: float) -> void:
 		player_on_floor()
 	#Si el mouse esta en el area2d, se presiona click derecho y nunca se aplico impulso
 	if mouse_sobre_mi and Input.is_action_just_pressed("click_derecho") and not impulso_aplicado:
+		FuncionesMiscelaneas.player.mouse_interactua_impulso(self)
 		print("IMPULSO!!")
 		impulso_aplicado = true
 		color_rect.color = Color(0.0, 1.0, 1.0, 1.0)

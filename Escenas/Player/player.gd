@@ -29,6 +29,7 @@ var administrador_mundo_node : administrador_mundo
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var contenedor_sprites_parry: Node2D = $ContenedorSpritesParry
 @onready var state_machine_combate: StateMachine = $StateMachineCombate
+@export var state_machine_movimiento : StateMachine
 @onready var verificar_corniza: RayCast2D = $VerificarCorniza
 @onready var verificar_muro: RayCast2D = $VerificarMuro
 
@@ -145,6 +146,11 @@ func recibir_daño(cantidad : int) -> void:
 				morir()
 		else:
 			print("Jeje soy invulnerable")
+
+func mouse_interactua_impulso(origen : impulso_node) -> void:##Recibe con que impulso interactuo el mouse
+	#Impulso_node llama esta funcion
+	state_machine_movimiento.get_current_state().mouse_interactuo_impulso(origen)
+
 
 func cambiar_label_state(valor : String) -> void:
 	label_state.text = valor

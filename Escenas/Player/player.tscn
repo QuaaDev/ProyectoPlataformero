@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://ctoq1kv71u4fv" path="res://Escenas/Player/States/MovimientoStates/state_start_jump_walk.gd" id="15_28rwi"]
 [ext_resource type="Script" uid="uid://b6lmjsnphtujy" path="res://Escenas/Player/States/MovimientoStates/state_jump_walk.gd" id="16_wngqx"]
 [ext_resource type="Script" uid="uid://bv6avjm7sdjml" path="res://Escenas/Player/States/CombateStates/state_combate_idle.gd" id="17_3jy6a"]
+[ext_resource type="Script" uid="uid://chp482k867re4" path="res://Escenas/Player/States/MovimientoStates/state_impulso.gd" id="18_afcsm"]
 [ext_resource type="Script" uid="uid://38m1k8axfmtf" path="res://Escenas/Player/States/CombateStates/state_start_parry.gd" id="18_escu2"]
 [ext_resource type="Script" uid="uid://b4wyajc7ocpoc" path="res://Escenas/Scripts/MaquinaEstados/StateMachine/state_machine_combate.gd" id="18_m68nx"]
 [ext_resource type="Script" uid="uid://bhwg46tmoyegx" path="res://Escenas/Player/States/CombateStates/state_failed_parry.gd" id="19_m68nx"]
@@ -213,7 +214,7 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=595508960]
+[node name="Player" type="CharacterBody2D" unique_id=595508960 node_paths=PackedStringArray("state_machine_movimiento")]
 collision_layer = 16
 collision_mask = 3
 floor_constant_speed = true
@@ -225,6 +226,7 @@ jump_hold_gravity_multiplier = 0.5
 cd_parry = 1.5
 duracion_parry = 0.5
 duracion_max_anim_parry = 0.1
+state_machine_movimiento = NodePath("StateMachineMovimiento")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=424140141]
 visible = false
@@ -332,6 +334,9 @@ fuerza_de_salto = -450.0
 script = ExtResource("16_wngqx")
 verificar_corniza = NodePath("../../VerificarCorniza")
 verificar_muro = NodePath("../../VerificarMuro")
+
+[node name="StateImpulso" type="Node" parent="StateMachineMovimiento" unique_id=532755405]
+script = ExtResource("18_afcsm")
 
 [node name="LabelStateMovimiento" type="Label" parent="." unique_id=26239396]
 offset_left = -21.0

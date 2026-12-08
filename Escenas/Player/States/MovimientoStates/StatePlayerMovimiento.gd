@@ -22,3 +22,7 @@ func verificar_si_existe_corniza(subir_corniza : bool) -> bool:##Verifica si exi
 				player.velocity.x = 0
 			return true
 	return false
+
+func mouse_interactuo_impulso(_origen : impulso_node) -> bool:##No hace nada, se remplaza en el estado cuando a de ser utilizado
+	print("Informacion llega al state, devuelve false")
+	return false##Informa que no debe de actuar al ser la funcion default

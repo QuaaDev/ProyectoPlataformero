@@ -31,7 +31,8 @@ func change_to(new_state:String) -> void:
 		current_state.end()
 	current_state = get_node(new_state)
 	_state_start()
-
+func get_current_state() -> StateBase:
+	return current_state
 #region metodos que se ejecutan solitos
 
 func _process(delta:float) -> void:
