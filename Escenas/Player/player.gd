@@ -142,9 +142,9 @@ func recibir_daño(cantidad : int) -> void:
 		else:
 			print("Jeje soy invulnerable")
 
-func mouse_interactua_impulso(origen : impulso_node) -> void:##Recibe con que impulso interactuo el mouse
+func mouse_interactua_impulso(origen : impulso_node) -> bool:##Recibe con que impulso interactuo el mouse
 	#Impulso_node llama esta funcion
-	state_machine_movimiento.get_current_state().mouse_interactuo_impulso(origen)
+	return state_machine_movimiento.get_current_state().mouse_interactuo_impulso(origen)
 
 
 func cambiar_label_state(valor : String) -> void:

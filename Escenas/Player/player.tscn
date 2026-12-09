@@ -338,6 +338,7 @@ verificar_muro = NodePath("../../VerificarMuro")
 
 [node name="StateStartImpulso" type="Node" parent="StateMachineMovimiento" unique_id=532755405]
 script = ExtResource("18_afcsm")
+velocidad_en_segundos = 0.2
 
 [node name="StateFallingFromImpulso" type="Node" parent="StateMachineMovimiento" unique_id=1996774513]
 script = ExtResource("19_jkv7q")
