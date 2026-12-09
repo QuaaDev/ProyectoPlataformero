@@ -1,5 +1,26 @@
 extends StatePlayerMovimiento
 
+@export var fuerza_impulso : float##La fuerza que se aplicara al impulso
+var impulso_aplicado : bool##Bandera para saber si se aplico el impulso
 func start() -> void:
 	print("Entre a state falling from blabla")
-	state_machine.change_to("StateIdle")
+	impulso_aplicado = false
+
+func _input(event: InputEvent) -> void:
+	#--------Claude-----------
+	if event.is_action_pressed("click_derecho") and not impulso_aplicado:
+		var mouse_global_position: Vector2 = player.get_global_mouse_position()
+		var direccion: Vector2 = player.global_position.direction_to(mouse_global_position)
+		#Obtiene la direccion normalizada entre player y el mouse
+		aplicar_fuerza_direccional(direccion, fuerza_impulso)
+		impulso_aplicado = true
+		get_viewport().set_input_as_handled()
+		
+	#--------Claude-----------
+func _physics_process(delta: float) -> void:
+	if player.is_on_floor():
+		#Cuando llega al piso, actualiza el estado
+		state_machine.change_to("StateIdle")
+		return
+	if impulso_aplicado:
+		aplicar_gravedad(delta)

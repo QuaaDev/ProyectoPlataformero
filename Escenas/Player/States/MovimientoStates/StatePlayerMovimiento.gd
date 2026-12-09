@@ -11,6 +11,9 @@ func aplicar_gravedad(delta : float) -> void:#Le aplica gravedad al player
 func aplicar_fuerza_horizontal(dir : float, fuerza : float, multiplicador : float) -> void:
 	player.velocity.x = dir * (fuerza * multiplicador)
 
+func aplicar_fuerza_direccional(dir : Vector2, fuerza : float) -> void:##Aplica fuerza en el eje X e Y
+	player.velocity += Vector2((fuerza * dir.x),(fuerza*dir.y))
+
 func verificar_si_existe_corniza(subir_corniza : bool) -> bool:##Verifica si existe una corniza, luego segun el bool la sube o no
 	if player.velocity.y > 0:#Si esta cayendo
 		if not verificar_corniza.is_colliding() and verificar_muro.is_colliding():

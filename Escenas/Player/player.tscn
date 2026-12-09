@@ -342,6 +342,7 @@ velocidad_en_segundos = 0.2
 
 [node name="StateFallingFromImpulso" type="Node" parent="StateMachineMovimiento" unique_id=1996774513]
 script = ExtResource("19_jkv7q")
+fuerza_impulso = 1000.0
 
 [node name="LabelStateMovimiento" type="Label" parent="." unique_id=26239396]
 offset_left = -21.0
