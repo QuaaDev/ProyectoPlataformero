@@ -77,3 +77,15 @@ shape = SubResource("RectangleShape2D_yoxnr")
 
 [node name="ImpulsoNode" parent="." unique_id=532845731 instance=ExtResource("8_m4lsa")]
 position = Vector2(242, -258)
+
+[node name="ImpulsoNode2" parent="." unique_id=140017849 instance=ExtResource("8_m4lsa")]
+position = Vector2(756, -498)
+
+[node name="ImpulsoNode3" parent="." unique_id=506936567 instance=ExtResource("8_m4lsa")]
+position = Vector2(1320, -731)
+
+[node name="ImpulsoNode4" parent="." unique_id=1149956587 instance=ExtResource("8_m4lsa")]
+position = Vector2(1772, -962)
+
+[node name="ImpulsoNode5" parent="." unique_id=207129494 instance=ExtResource("8_m4lsa")]
+position = Vector2(2612, -617)
