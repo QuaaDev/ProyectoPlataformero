@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://bhwg46tmoyegx" path="res://Escenas/Player/States/CombateStates/state_failed_parry.gd" id="19_m68nx"]
 [ext_resource type="Script" uid="uid://be5ic20rqpysm" path="res://Escenas/Player/States/CombateStates/state_successful_parry.gd" id="20_afcsm"]
 [ext_resource type="Script" uid="uid://dedjt8ju6ydqc" path="res://Escenas/Player/States/CombateStates/state_atack.gd" id="21_jkv7q"]
+[ext_resource type="Script" uid="uid://cvuf1l7wnv1li" path="res://Escenas/Player/area_activacion_impulso.gd" id="26_m4ckn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(38, 118)
@@ -215,6 +216,9 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_yoxnr"]
+radius = 672.003
+
 [node name="Player" type="CharacterBody2D" unique_id=595508960 node_paths=PackedStringArray("state_machine_movimiento")]
 collision_layer = 16
 collision_mask = 3
@@ -384,3 +388,12 @@ target_position = Vector2(42, 0)
 [node name="VerificarMuro" type="RayCast2D" parent="." unique_id=1411162804]
 position = Vector2(0, -16)
 target_position = Vector2(28, 0)
+
+[node name="AreaActivacionImpulso" type="Area2D" parent="." unique_id=1110907888]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("26_m4ckn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaActivacionImpulso" unique_id=1256072823]
+shape = SubResource("CircleShape2D_yoxnr")
+debug_color = Color(0.08513992, 0.6492625, 3.85046e-07, 0.41960785)
