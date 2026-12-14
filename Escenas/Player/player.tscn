@@ -217,7 +217,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yoxnr"]
-radius = 672.003
+radius = 352.54788
 
 [node name="Player" type="CharacterBody2D" unique_id=595508960 node_paths=PackedStringArray("state_machine_movimiento")]
 collision_layer = 16
