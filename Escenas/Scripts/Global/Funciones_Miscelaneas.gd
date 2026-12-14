@@ -12,6 +12,9 @@ func has_real_overlap(body: Node2D, Trigger : Node2D) -> bool:##Verficia si NO h
 			var body_shape := b as CollisionShape2D
 			if body_shape.disabled or body_shape.shape == null:
 				continue
+			var parent := body_shape.get_parent()#Obtiene el nodo padre del collisionshape
+			if parent is Area2D:
+				continue #Si su padre es un area2D, ignora su collisionshape
 			if area_shape.shape.collide(area_shape.global_transform,
 					body_shape.shape, body_shape.global_transform):
 				return true
