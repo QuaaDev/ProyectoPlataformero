@@ -1,6 +1,69 @@
 [gd_scene format=3 uid="uid://6ch4rk2ih8sb"]
 
 [ext_resource type="Script" uid="uid://c75opf4os6m5o" path="res://Escenas/Niveles/Elementos del escenario/Scripts/impulso_node.gd" id="1_6t010"]
+[ext_resource type="Texture2D" uid="uid://bcqft2cs0tvwr" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0000.png" id="2_nvgea"]
+[ext_resource type="Texture2D" uid="uid://di5qj8jlnk05j" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0001.png" id="3_x82f7"]
+[ext_resource type="Texture2D" uid="uid://klufkxfmgloe" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0002.png" id="4_jjtdh"]
+[ext_resource type="Texture2D" uid="uid://cax0310e076ua" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0003.png" id="5_1crlm"]
+[ext_resource type="Texture2D" uid="uid://wkebgx8jlnss" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0004.png" id="6_qka13"]
+[ext_resource type="Texture2D" uid="uid://gbe2drcm3p6o" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0005.png" id="7_dy0e1"]
+[ext_resource type="Texture2D" uid="uid://bsda4i7x7t8ek" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0006.png" id="8_5s5ql"]
+[ext_resource type="Texture2D" uid="uid://cb50cui6hhbl4" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0007.png" id="9_h3o6r"]
+[ext_resource type="Texture2D" uid="uid://dfuhoff63rqiu" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0008.png" id="10_yqjkq"]
+[ext_resource type="Texture2D" uid="uid://g8dyxmce0qy3" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0009.png" id="11_jf63f"]
+[ext_resource type="Texture2D" uid="uid://cee5pt88a3yqt" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0010.png" id="12_6doks"]
+[ext_resource type="Texture2D" uid="uid://b05gwoi1hcy0x" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0011.png" id="13_0rvg4"]
+[ext_resource type="Texture2D" uid="uid://b5vit5lonxi48" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayEndImpulso/EndImpulso0012.png" id="14_6ldh0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yoxnr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nvgea")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_x82f7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jjtdh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1crlm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_qka13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_dy0e1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_5s5ql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_h3o6r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_yqjkq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_jf63f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_6doks")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_0rvg4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_6ldh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_nvgea")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yoxnr"]
 radius = 81.0
@@ -10,7 +73,13 @@ collision_mask = 16
 priority = 1
 script = ExtResource("1_6t010")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=73482150]
+sprite_frames = SubResource("SpriteFrames_yoxnr")
+frame = 13
+frame_progress = 1.0
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1667959528]
+visible = false
 shape = SubResource("CircleShape2D_yoxnr")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=193434752]
