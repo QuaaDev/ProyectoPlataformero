@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://beh5j36wt2fgd"]
+
+[ext_resource type="Texture2D" uid="uid://4asl2ibp5b2p" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0000.png" id="1_agp51"]
+[ext_resource type="Texture2D" uid="uid://cnv76q5lbj410" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0001.png" id="2_cohpj"]
+[ext_resource type="Script" uid="uid://fj64ryesadwl" path="res://Escenas/Niveles/Elementos del escenario/Scripts/start_impulso_animacion.gd" id="2_vx6gv"]
+[ext_resource type="Texture2D" uid="uid://dh7kwmov854d" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0002.png" id="3_vx6gv"]
+[ext_resource type="Texture2D" uid="uid://d1r3mepkghb1e" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0003.png" id="4_kuu03"]
+[ext_resource type="Texture2D" uid="uid://cwx7lj4gjp4qo" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0004.png" id="5_cma78"]
+[ext_resource type="Texture2D" uid="uid://bl5sh14yh4s5a" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0005.png" id="6_373yo"]
+[ext_resource type="Texture2D" uid="uid://du0msm08lopfh" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0006.png" id="7_hoe4m"]
+[ext_resource type="Texture2D" uid="uid://b37ytr03bfo8s" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0007.png" id="8_41fg3"]
+[ext_resource type="Texture2D" uid="uid://3n6a88lnbi8h" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0008.png" id="9_utj45"]
+[ext_resource type="Texture2D" uid="uid://dehq1gnkma6gi" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0009.png" id="10_ndrye"]
+[ext_resource type="Texture2D" uid="uid://xsnnt56vycm4" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0010.png" id="11_5idmw"]
+[ext_resource type="Texture2D" uid="uid://ba2pniqx5kvg0" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0011.png" id="12_ueho7"]
+[ext_resource type="Texture2D" uid="uid://ch23jjwace5fe" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0012.png" id="13_nxwpd"]
+[ext_resource type="Texture2D" uid="uid://cxbgjqnjqhkgp" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0013.png" id="14_s745f"]
+[ext_resource type="Texture2D" uid="uid://dmdh8kcx6kh44" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0014.png" id="15_d2s0w"]
+[ext_resource type="Texture2D" uid="uid://by7fltadd6rto" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0015.png" id="16_dykm4"]
+[ext_resource type="Texture2D" uid="uid://bccken28k0mjr" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0016.png" id="17_1aadc"]
+[ext_resource type="Texture2D" uid="uid://cdgjfjla8jgf7" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0017.png" id="18_g8uyv"]
+[ext_resource type="Texture2D" uid="uid://dgkff0q3pgbqc" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0018.png" id="19_ddhlf"]
+[ext_resource type="Texture2D" uid="uid://cy66h0dtdpxbx" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0019.png" id="20_01ub7"]
+[ext_resource type="Texture2D" uid="uid://bbbaxhk53cib5" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0020.png" id="21_mq1go"]
+[ext_resource type="Texture2D" uid="uid://cl3rt480abxcd" path="res://Assets/Krita/ElementosEscenario/ImpulsoNode/PlayStartImpulso/StartImpulso0021.png" id="22_g1cqp"]
+
+[sub_resource type="Animation" id="Animation_nbkf1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_agp51")]
+}
+
+[sub_resource type="Animation" id="Animation_6112f"]
+resource_name = "StartImpulso"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.0006, 1.4666667, 2, 2.4333334, 2.8, 3.3333333, 3.8, 4.4666667, 5.4333334, 6.6, 7.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_agp51"), ExtResource("2_cohpj"), ExtResource("3_vx6gv"), ExtResource("4_kuu03"), ExtResource("5_cma78"), ExtResource("6_373yo"), ExtResource("7_hoe4m"), ExtResource("8_41fg3"), ExtResource("9_utj45"), ExtResource("10_ndrye"), ExtResource("11_5idmw"), ExtResource("12_ueho7"), ExtResource("13_nxwpd"), ExtResource("14_s745f"), ExtResource("15_d2s0w"), ExtResource("16_dykm4"), ExtResource("17_1aadc"), ExtResource("18_g8uyv"), ExtResource("19_ddhlf"), ExtResource("20_01ub7"), ExtResource("21_mq1go"), ExtResource("22_g1cqp")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6112f"]
+_data = {
+&"RESET": SubResource("Animation_nbkf1"),
+&"StartImpulso": SubResource("Animation_6112f")
+}
+
+[node name="Line2D" type="Line2D" unique_id=699824413]
+z_index = 1
+width = 30.0
+texture = ExtResource("1_agp51")
+texture_mode = 2
+script = ExtResource("2_vx6gv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=472431524]
+libraries/ = SubResource("AnimationLibrary_6112f")
+autoplay = &"StartImpulso"
+speed_scale = 7.0

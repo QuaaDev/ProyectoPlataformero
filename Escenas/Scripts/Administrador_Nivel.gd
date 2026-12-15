@@ -17,7 +17,6 @@ var aumentar_alfa_transicion : bool##Controla si se muestra o esconde el negro
 @export var vida_hud_node: vida_hud##Vida de player
 @export var vida_boss_hud: ProgressBar##Vida de boss
 @onready var save_system_node: save_system = $"../Save_System"
-
 var player_con_vida : bool = true
 func _ready() -> void:
 	pass
@@ -99,7 +98,6 @@ func search_spawn_point_tarjet(ID : int) -> Vector2:
 			return i.position
 	push_error("SpawnPoint no encontrado, ID insertado: "+str(ID))
 	return Vector2(0,0)
-
 
 func limpiar_escena() -> void:
 	for i in level_carpet.get_children():

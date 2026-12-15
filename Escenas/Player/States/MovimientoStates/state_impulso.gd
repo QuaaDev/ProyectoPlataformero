@@ -7,6 +7,7 @@ func start() -> void:
 	print("Entre a state_impulso")
 	tiempo_transcurrido = 0.0
 	impulso_tarjet = FuncionesMiscelaneas.impulso_tarjet#Guarda referencia del impulso objetivo
+	player.instanciar_StartImpulso_Animacion(player.global_position, impulso_tarjet.global_position)
 
 func _physics_process(delta: float) -> void:
 	#-------------Hecho por Claude---------------

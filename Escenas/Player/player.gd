@@ -32,6 +32,7 @@ var administrador_mundo_node : administrador_mundo
 @export var state_machine_movimiento : StateMachine
 @onready var verificar_corniza: RayCast2D = $VerificarCorniza
 @onready var verificar_muro: RayCast2D = $VerificarMuro
+@onready var ref_StartImpulsoAnimacion = preload("uid://beh5j36wt2fgd")##Referencia a una escena para cargarla
 
 var _velocidad_flip_collision_shape : float = 100##Controla la transicion del collisionshape cuando el sprite se le aplica flip_h
 var _position_x_collision_shape : float##Controla a donde se va a reposicionar el collisionshape
@@ -146,6 +147,12 @@ func mouse_interactua_impulso(origen : impulso_node) -> bool:##Recibe con que im
 	#Impulso_node llama esta funcion
 	return state_machine_movimiento.get_current_state().mouse_interactuo_impulso(origen)
 
+func instanciar_StartImpulso_Animacion(primer_punto : Vector2, segundo_punto : Vector2) -> void:
+	var nodo : StartImpulsoAnimacion = ref_StartImpulsoAnimacion.instantiate()
+	nodo.add_point(primer_punto)
+	nodo.add_point(segundo_punto)
+	get_parent().add_child(nodo)
+	pass
 
 func cambiar_label_state(valor : String) -> void:
 	label_state.text = valor
