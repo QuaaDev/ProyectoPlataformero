@@ -1,6 +1,9 @@
 extends Area2D
 class_name impulso_node
 @onready var color_rect: ColorRect = $ColorRect
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+
+
 var mouse_sobre_mi : bool = false##Bandera para si el mouse esta sobre el area2d
 var impulso_aplicado : bool = false##Bandera para cuando ya se aplico el impulso de la habilidad
 var dentro_area_player : bool = false ##Bandera que verifica si el area de impulso de player esta a rango o no de este objeto
@@ -18,9 +21,7 @@ func _on_mouse_exited() -> void:
 	else:
 		color_rect.color = Color(1.0, 1.0, 1.0, 1.0)
 	mouse_sobre_mi = false
-func _process(delta: float) -> void:
-	if dentro_area_player:
-		self.rotation += 6 * delta
+
 var omitir_un_frame : bool = false##Se omite un frame para que no se solape el on_floor con el frame de aplicar impulso
 func _physics_process(_delta: float) -> void:
 	#Si el player esta en el piso y se aplico impulso
@@ -47,6 +48,10 @@ func _input(event: InputEvent) -> void:
 		else:
 			print("Nodo impulso fuera del area player")
 
+func play_end_impulso(grados : float) -> void:
+	var desfase_grados : float = -90#Ajuste para que se sincronice el asset con los grados
+	animated_sprite_2d.rotation = grados + deg_to_rad(desfase_grados)#Junta todo
+	animated_sprite_2d.play()#Reproduce la animacion
 
 func player_on_floor() -> void:
 	impulso_aplicado = false

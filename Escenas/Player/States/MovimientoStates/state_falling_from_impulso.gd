@@ -15,6 +15,10 @@ func _input(event: InputEvent) -> void:
 		aplicar_fuerza_direccional(direccion, fuerza_impulso)
 		impulso_aplicado = true
 		get_viewport().set_input_as_handled()
+		#-----activa la animacion-------
+		FuncionesMiscelaneas.impulso_tarjet.play_end_impulso(mouse_global_position.direction_to(player.global_position).angle())
+		#A impulso tarjet, le envia la informacion de cuantos grados debe de rotar segun la posicion del mouse
+		#Y del player. Luego impulso reproduce su animacion
 		
 	#--------Claude-----------
 func _physics_process(delta: float) -> void:
