@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://bwm7c1bjpfqms"]
 
-[ext_resource type="Script" uid="uid://cng5uwcwx4r6u" path="res://Escenas/Enemigos/Habilidades/boss_base/enemigo_base.gd" id="1_3qrr1"]
+[ext_resource type="Script" uid="uid://cng5uwcwx4r6u" path="res://Escenas/Enemigos/boss_base/enemigo_base.gd" id="1_3qrr1"]
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_vt7dj"]
 [ext_resource type="PackedScene" uid="uid://dvj44ykfu51xe" path="res://Escenas/Enemigos/Habilidades/Constructor/procesar_habilidades.tscn" id="3_5sl46"]
 [ext_resource type="Script" uid="uid://qpeb4k2axhce" path="res://Escenas/Enemigos/Habilidades/Constructor/scripts/habilidad_base.gd" id="4_436m8"]
 [ext_resource type="Script" uid="uid://cnexj3hqq4o3k" path="res://Escenas/Scripts/MaquinaEstados/StateMachine/StateMachineEnemy.gd" id="5_s3bst"]
-[ext_resource type="Script" uid="uid://wrkno0gayjcm" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/ataque_deslizante.gd" id="6_1ubi1"]
-[ext_resource type="Script" uid="uid://d0f4m3dy84276" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/idle_movement.gd" id="6_s3bst"]
-[ext_resource type="Script" uid="uid://2hoap3fmvhwr" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/triple_ataque.gd" id="7_rb1fb"]
-[ext_resource type="Script" uid="uid://lwqv6kpxcvii" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/start_jump_atack.gd" id="9_5yma5"]
-[ext_resource type="Script" uid="uid://cu856wx8l7unr" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/falling_jump_atack.gd" id="10_fleod"]
-[ext_resource type="Script" uid="uid://6fnkm0hleawu" path="res://Escenas/Enemigos/Habilidades/boss_parrys/States/execute_jump_atack.gd" id="11_vsnnd"]
+[ext_resource type="Script" uid="uid://wrkno0gayjcm" path="res://Escenas/Enemigos/boss_parrys/States/ataque_deslizante.gd" id="6_1ubi1"]
+[ext_resource type="Script" uid="uid://d0f4m3dy84276" path="res://Escenas/Enemigos/boss_parrys/States/idle_movement.gd" id="6_s3bst"]
+[ext_resource type="Script" uid="uid://2hoap3fmvhwr" path="res://Escenas/Enemigos/boss_parrys/States/triple_ataque.gd" id="7_rb1fb"]
+[ext_resource type="Script" uid="uid://lwqv6kpxcvii" path="res://Escenas/Enemigos/boss_parrys/States/start_jump_atack.gd" id="9_5yma5"]
+[ext_resource type="Script" uid="uid://cu856wx8l7unr" path="res://Escenas/Enemigos/boss_parrys/States/falling_jump_atack.gd" id="10_fleod"]
+[ext_resource type="Script" uid="uid://6fnkm0hleawu" path="res://Escenas/Enemigos/boss_parrys/States/execute_jump_atack.gd" id="11_vsnnd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(62, 126)

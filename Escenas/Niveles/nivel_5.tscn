@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://t5iaoljw3l74" path="res://Escenas/Niveles/spawn_point/administrador_spawn_point.tscn" id="2_oj3ch"]
 [ext_resource type="PackedScene" uid="uid://bvuwtfj5x2uq" path="res://Escenas/Niveles/spawn_point/spawn_point.tscn" id="3_4pngv"]
 [ext_resource type="Script" uid="uid://cqo3110g8c1fx" path="res://Escenas/Niveles/Elementos del escenario/Scripts/EventosEspecialesActivacionBoss/evento_especial_boss_parrys.gd" id="3_43ex4"]
-[ext_resource type="PackedScene" uid="uid://bwm7c1bjpfqms" path="res://Escenas/Enemigos/Habilidades/boss_parrys/boss_parrys.tscn" id="4_oj3ch"]
+[ext_resource type="PackedScene" uid="uid://bwm7c1bjpfqms" path="res://Escenas/Enemigos/boss_parrys/boss_parrys.tscn" id="4_oj3ch"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(12, 626)

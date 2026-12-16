@@ -14,7 +14,7 @@ tile_set = ExtResource("1_xrn87")
 [node name="administrador_spawn_point" parent="." unique_id=1573125289 instance=ExtResource("2_qra3s")]
 
 [node name="SpawnPoint" parent="administrador_spawn_point" unique_id=488805516 instance=ExtResource("3_asg3v")]
-position = Vector2(622, -227)
+position = Vector2(550, 7345)
 ID_spawn = 1
 collision_activada = false
 

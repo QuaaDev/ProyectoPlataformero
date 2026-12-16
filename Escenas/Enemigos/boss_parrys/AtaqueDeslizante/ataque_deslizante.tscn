@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://2ib7kfldn61i"]
 
-[ext_resource type="Script" uid="uid://3wrt3rjrwnbr" path="res://Escenas/Enemigos/Habilidades/boss_parrys/AtaqueDeslizante/ataque_deslizante.gd" id="1_pwvrc"]
+[ext_resource type="Script" uid="uid://3wrt3rjrwnbr" path="res://Escenas/Enemigos/boss_parrys/AtaqueDeslizante/ataque_deslizante.gd" id="1_pwvrc"]
 [ext_resource type="Script" uid="uid://bf3vvk71e8u3m" path="res://Escenas/Niveles/Elementos del escenario/Scripts/hurt_box.gd" id="2_ddexf"]
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="3_ddexf"]
 

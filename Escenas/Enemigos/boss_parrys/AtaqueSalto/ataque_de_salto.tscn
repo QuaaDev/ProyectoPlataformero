@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cwqbxktxduy25"]
 
-[ext_resource type="Script" uid="uid://djd6bmg8y4rdo" path="res://Escenas/Enemigos/Habilidades/boss_parrys/AtaqueSalto/ataque_de_salto.gd" id="1_424lv"]
+[ext_resource type="Script" uid="uid://djd6bmg8y4rdo" path="res://Escenas/Enemigos/boss_parrys/AtaqueSalto/ataque_de_salto.gd" id="1_424lv"]
 [ext_resource type="Texture2D" uid="uid://dpv4dwqm0w42e" path="res://Assets/dibujo-1.png" id="1_gsgmv"]
 [ext_resource type="Script" uid="uid://bf3vvk71e8u3m" path="res://Escenas/Niveles/Elementos del escenario/Scripts/hurt_box.gd" id="3_nlp4r"]
 
