@@ -3,7 +3,6 @@ extends StatePlayerMovimiento
 @export var fuerza_impulso : float##La fuerza que se aplicara al impulso
 var impulso_aplicado : bool##Bandera para saber si se aplico el impulso
 func start() -> void:
-	print("Entre a state falling from blabla")
 	impulso_aplicado = false
 
 func _input(event: InputEvent) -> void:
@@ -30,7 +29,6 @@ func _physics_process(delta: float) -> void:
 		aplicar_gravedad(delta)
 
 func mouse_interactuo_impulso(origen : impulso_node) -> bool:##No hace nada, se remplaza en el estado cuando a de ser utilizado
-	print("Informacion llega al state, devuelve true")
 	FuncionesMiscelaneas.impulso_tarjet = origen
 	state_machine.change_to("StateStartImpulso")
 	return true##Informa que si debe de lanzar el evento
