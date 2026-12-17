@@ -3,6 +3,7 @@
 [ext_resource type="TileSet" uid="uid://bb64jahyicq6v" path="res://Escenas/Niveles/Spider/araña_tile_set.tres" id="1_xrn87"]
 [ext_resource type="PackedScene" uid="uid://t5iaoljw3l74" path="res://Escenas/Niveles/spawn_point/administrador_spawn_point.tscn" id="2_qra3s"]
 [ext_resource type="PackedScene" uid="uid://bvuwtfj5x2uq" path="res://Escenas/Niveles/spawn_point/spawn_point.tscn" id="3_asg3v"]
+[ext_resource type="PackedScene" uid="uid://bxf3m2yjrsf1m" path="res://Escenas/Enemigos/araña_basica/araña_basica.tscn" id="4_asg3v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(1239, 94)
@@ -21,3 +22,6 @@ collision_activada = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="administrador_spawn_point/SpawnPoint" unique_id=2112811718]
 position = Vector2(19.5, -303)
 shape = SubResource("RectangleShape2D_yoxnr")
+
+[node name="araña_basica" parent="." unique_id=902136984 instance=ExtResource("4_asg3v")]
+position = Vector2(1878, 7400)

@@ -36,6 +36,7 @@ folder_colors={
 "res://Assets/Krita/": "green",
 "res://Assets/SVG/": "red",
 "res://Documentacion/": "teal",
+"res://Escenas/Enemigos/araña_basica/": "red",
 "res://Escenas/HUD/": "green",
 "res://Escenas/Niveles/Elementos del escenario/": "orange",
 "res://Escenas/Niveles/spawn_point/": "pink"

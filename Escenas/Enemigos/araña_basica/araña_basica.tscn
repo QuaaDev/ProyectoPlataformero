@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bxf3m2yjrsf1m"]
+
+[ext_resource type="Script" uid="uid://cng5uwcwx4r6u" path="res://Escenas/Enemigos/boss_base/enemigo_base.gd" id="1_twg4g"]
+[ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_5oscb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5oscb"]
+size = Vector2(62, 63)
+
+[node name="araña_basica" type="CharacterBody2D" unique_id=902136984]
+script = ExtResource("1_twg4g")
+metadata/_custom_type_script = "uid://cng5uwcwx4r6u"
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=824264442]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_5oscb")
+
+[node name="Timer" type="Timer" parent="." unique_id=1177803281]
+wait_time = 0.2
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1258912486]
+path_max_distance = 128.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517856103]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_5oscb")
+
+[node name="LabelState" type="Label" parent="." unique_id=1473024041]
+offset_left = -19.0
+offset_top = -65.0
+offset_right = 21.0
+offset_bottom = -42.0
+text = "State"
