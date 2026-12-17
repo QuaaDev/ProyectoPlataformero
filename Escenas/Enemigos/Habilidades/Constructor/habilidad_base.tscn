@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://0uodqwbrybam"]
-
-[ext_resource type="Script" uid="uid://qpeb4k2axhce" path="res://Escenas/Enemigos/Habilidades/Constructor/scripts/habilidad_base.gd" id="1_jtbgl"]
-
-[node name="habilidad_base" type="Node" unique_id=686240416]
-script = ExtResource("1_jtbgl")

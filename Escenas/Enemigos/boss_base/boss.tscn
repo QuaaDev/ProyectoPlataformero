@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cytcynmpfi1it"]
 
 [ext_resource type="Script" uid="uid://cng5uwcwx4r6u" path="res://Escenas/Enemigos/boss_base/enemigo_base.gd" id="1_drwuk"]
-[ext_resource type="PackedScene" uid="uid://dvj44ykfu51xe" path="res://Escenas/Enemigos/Habilidades/Constructor/procesar_habilidades.tscn" id="2_klxu1"]
+[ext_resource type="PackedScene" uid="uid://dvj44ykfu51xe" path="res://Escenas/Enemigos/Constructor/procesar_habilidades.tscn" id="2_klxu1"]
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_q7e7n"]
-[ext_resource type="Script" uid="uid://qpeb4k2axhce" path="res://Escenas/Enemigos/Habilidades/Constructor/scripts/habilidad_base.gd" id="3_neqdc"]
+[ext_resource type="Script" uid="uid://qpeb4k2axhce" path="res://Escenas/Enemigos/Constructor/scripts/habilidad_base.gd" id="3_neqdc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yoxnr"]
 size = Vector2(256, 256)

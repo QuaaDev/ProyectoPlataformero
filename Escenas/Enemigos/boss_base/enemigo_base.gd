@@ -4,11 +4,13 @@ class_name base_enemy
 signal aplicar_daño(cantidad : int)##Envia informacion a eventos relacionados al daño recibido
 signal llego_al_suelo##Envia informacion a eventos que dependen de tocar el suelo
 @export var SPEED : float =  200.0##Velocidad
+@export var soy_un_boss : bool = false##Define si se le trata o no como un boss
 #----------Movimiento-------------
 var player_objetivo : Player##Objetivo player
 var agent: NavigationAgent2D##Agente de navegacion
 var agent_precargado = preload("uid://btnpry8hne5cr")##Precarga al agente de navegacion
-@onready var timer: Timer = $Timer##Timer de navegacion
+var timer_precargado = preload("uid://cbn74ikotcjfv")
+var timer: Timer##Timer de navegacion
 var label_state : Label
 #----------Movimiento-------------
 @export var vida_maxima : int##Vida maxima del boss
@@ -19,7 +21,15 @@ func _ready() -> void:
 	agent = agent_precargado.instantiate()
 	self.add_child(agent)
 	#Instancia el agente de navegacion
-	self.process_mode = Node.PROCESS_MODE_DISABLED#Espera a la señal para activar al boss
+	#Instancia el timer del agente
+	timer = timer_precargado.instantiate()
+	self.add_child(timer)
+	#Instancia el timer del agente
+	#---------Actualiza los collision layer------
+	self.set_collision_layer_value(3,true)
+	self.set_collision_layer_value(1,false)
+	self.set_collision_mask_value(1,true)
+	#---------Actualiza los collision layer------
 	vida_actual = vida_maxima#Define su vida actual
 	var administrador_mundo_node = FuncionesMiscelaneas.search_world_administrator(self)#Obtiene a administrador
 	if !administrador_mundo_node.is_node_ready():
@@ -29,11 +39,13 @@ func _ready() -> void:
 	else:
 		label_state = Label.new()
 		self.add_child(label_state)
-	administrador_mundo_node.player_entro_zona_boss.connect(player_entro_zona_boss)
-	vida_boss_hud = administrador_mundo_node.vida_boss_hud#Obtiene referencia al progress bar
-	vida_boss_hud.max_value = vida_maxima#Define su max value
-	vida_boss_hud.value = vida_maxima#Define su value
-	vida_boss_hud.visible = true
+	if soy_un_boss:#Procesos de ser un boss
+		self.process_mode = Node.PROCESS_MODE_DISABLED#Espera a la señal para activar al boss
+		administrador_mundo_node.player_entro_zona_boss.connect(player_entro_zona_boss)
+		vida_boss_hud = administrador_mundo_node.vida_boss_hud#Obtiene referencia al progress bar
+		vida_boss_hud.max_value = vida_maxima#Define su max value
+		vida_boss_hud.value = vida_maxima#Define su value
+		vida_boss_hud.visible = true
 	player_objetivo = administrador_mundo_node.player#Obtiene referencia de player
 	agent.target_position = player_objetivo.global_position#Establece el objetivo del nav
 	timer.timeout.connect(timeout)#Conecta el timer
@@ -47,7 +59,8 @@ func obtener_dir() -> Vector2:##Da la direccion a la que esta player
 
 func _recibir_daño(cantidad : int):
 	vida_actual -= cantidad#Pierde vida
-	vida_boss_hud.value = vida_actual#Actualiza el hud de su vida
+	if soy_un_boss:
+		vida_boss_hud.value = vida_actual#Actualiza el hud de su vida
 	if vida_actual <= 0:
 		morir()
 
@@ -60,6 +73,7 @@ func cambiar_label_state(text : String) -> void:##Cambia el label del state
 func player_entro_zona_boss() -> void:
 	self.process_mode = Node.PROCESS_MODE_INHERIT
 func morir() -> void:
-	vida_boss_hud.visible = false
+	if soy_un_boss:
+		vida_boss_hud.visible = false
 	self.visible = false
 	self.process_mode = Node.PROCESS_MODE_DISABLED

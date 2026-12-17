@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://cbn74ikotcjfv"]
+
+[node name="Timer" type="Timer" unique_id=181865604]
+wait_time = 0.2

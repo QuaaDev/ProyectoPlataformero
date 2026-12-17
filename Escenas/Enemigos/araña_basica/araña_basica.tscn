@@ -8,14 +8,12 @@ size = Vector2(62, 63)
 
 [node name="araña_basica" type="CharacterBody2D" unique_id=902136984]
 script = ExtResource("1_twg4g")
+vida_maxima = 10
 metadata/_custom_type_script = "uid://cng5uwcwx4r6u"
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=824264442]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_5oscb")
-
-[node name="Timer" type="Timer" parent="." unique_id=1177803281]
-wait_time = 0.2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517856103]
 position = Vector2(0, 0.5)
