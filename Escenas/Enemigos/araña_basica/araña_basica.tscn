@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cng5uwcwx4r6u" path="res://Escenas/Enemigos/boss_base/enemigo_base.gd" id="1_twg4g"]
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_5oscb"]
+[ext_resource type="Script" uid="uid://cnexj3hqq4o3k" path="res://Escenas/Scripts/MaquinaEstados/StateMachine/StateMachineEnemy.gd" id="3_4nqjl"]
+[ext_resource type="Script" uid="uid://da5jcigujnf17" path="res://Escenas/Enemigos/Constructor/scripts/procesar_habilidades.gd" id="4_0fgpe"]
+[ext_resource type="Script" uid="uid://cq4e7o8htbspk" path="res://Escenas/Scripts/MaquinaEstados/StateBase/StateBaseEnemy.gd" id="5_0fgpe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5oscb"]
 size = Vector2(62, 63)
@@ -18,3 +21,18 @@ texture = ExtResource("2_5oscb")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517856103]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_5oscb")
+
+[node name="StateMachineEnemy" type="Node" parent="." unique_id=1032560647 node_paths=PackedStringArray("Node_Procesar_Habs", "default_state")]
+script = ExtResource("3_4nqjl")
+Node_Procesar_Habs = NodePath("procesador_habilidades")
+default_state = NodePath("StateIdle")
+metadata/_custom_type_script = "uid://cnexj3hqq4o3k"
+
+[node name="procesador_habilidades" type="Node" parent="StateMachineEnemy" unique_id=891928485 node_paths=PackedStringArray("ref_a_entidad")]
+script = ExtResource("4_0fgpe")
+ref_a_entidad = NodePath("../..")
+metadata/_custom_type_script = "uid://da5jcigujnf17"
+
+[node name="StateIdle" type="Node" parent="StateMachineEnemy" unique_id=1115563281]
+script = ExtResource("5_0fgpe")
+metadata/_custom_type_script = "uid://cq4e7o8htbspk"
