@@ -6,7 +6,8 @@ signal llego_al_suelo##Envia informacion a eventos que dependen de tocar el suel
 @export var SPEED : float =  200.0##Velocidad
 #----------Movimiento-------------
 var player_objetivo : Player##Objetivo player
-@onready var agent: NavigationAgent2D = $NavigationAgent2D##Agente de navegacion
+var agent: NavigationAgent2D##Agente de navegacion
+var agent_precargado = preload("uid://btnpry8hne5cr")##Precarga al agente de navegacion
 @onready var timer: Timer = $Timer##Timer de navegacion
 var label_state : Label
 #----------Movimiento-------------
@@ -14,6 +15,10 @@ var label_state : Label
 var vida_actual : int##Vida actual del boss
 var vida_boss_hud : ProgressBar##Referencia al progress bar
 func _ready() -> void:
+	#Instancia el agente de navegacion
+	agent = agent_precargado.instantiate()
+	self.add_child(agent)
+	#Instancia el agente de navegacion
 	self.process_mode = Node.PROCESS_MODE_DISABLED#Espera a la señal para activar al boss
 	vida_actual = vida_maxima#Define su vida actual
 	var administrador_mundo_node = FuncionesMiscelaneas.search_world_administrator(self)#Obtiene a administrador
@@ -22,7 +27,8 @@ func _ready() -> void:
 	if self.has_node("LabelState"):
 		label_state = get_node("LabelState")
 	else:
-		push_error("No hay ningun LabelState hijo de esta entidad")
+		label_state = Label.new()
+		self.add_child(label_state)
 	administrador_mundo_node.player_entro_zona_boss.connect(player_entro_zona_boss)
 	vida_boss_hud = administrador_mundo_node.vida_boss_hud#Obtiene referencia al progress bar
 	vida_boss_hud.max_value = vida_maxima#Define su max value

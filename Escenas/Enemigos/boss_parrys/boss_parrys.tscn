@@ -22,9 +22,6 @@ SPEED = 300.0
 vida_maxima = 40
 metadata/_custom_type_script = "uid://cng5uwcwx4r6u"
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=68304353]
-path_max_distance = 128.0
-
 [node name="Timer" type="Timer" parent="." unique_id=1951250387]
 wait_time = 0.2
 

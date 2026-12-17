@@ -17,16 +17,6 @@ texture = ExtResource("2_5oscb")
 [node name="Timer" type="Timer" parent="." unique_id=1177803281]
 wait_time = 0.2
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1258912486]
-path_max_distance = 128.0
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517856103]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_5oscb")
-
-[node name="LabelState" type="Label" parent="." unique_id=1473024041]
-offset_left = -19.0
-offset_top = -65.0
-offset_right = 21.0
-offset_bottom = -42.0
-text = "State"
