@@ -2,9 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cng5uwcwx4r6u" path="res://Escenas/Enemigos/boss_base/enemigo_base.gd" id="1_twg4g"]
 [ext_resource type="Texture2D" uid="uid://dh4m48xwg0k8b" path="res://icon.svg" id="2_5oscb"]
+[ext_resource type="Script" uid="uid://bf3vvk71e8u3m" path="res://Escenas/Niveles/Elementos del escenario/Scripts/hurt_box.gd" id="2_ufsap"]
 [ext_resource type="Script" uid="uid://cnexj3hqq4o3k" path="res://Escenas/Scripts/MaquinaEstados/StateMachine/StateMachineEnemy.gd" id="3_4nqjl"]
 [ext_resource type="Script" uid="uid://da5jcigujnf17" path="res://Escenas/Enemigos/Constructor/scripts/procesar_habilidades.gd" id="4_0fgpe"]
-[ext_resource type="Script" uid="uid://cq4e7o8htbspk" path="res://Escenas/Scripts/MaquinaEstados/StateBase/StateBaseEnemy.gd" id="5_0fgpe"]
+[ext_resource type="Script" uid="uid://wnq6yr8xc821" path="res://Escenas/Enemigos/araña_basica/States/state_idle.gd" id="5_0fgpe"]
+[ext_resource type="Script" uid="uid://yb6byxsmn70k" path="res://Escenas/Enemigos/araña_basica/States/state_jump_atack.gd" id="6_j02rw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ufsap"]
+size = Vector2(54, 54)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5oscb"]
 size = Vector2(62, 63)
@@ -18,7 +23,37 @@ metadata/_custom_type_script = "uid://cng5uwcwx4r6u"
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_5oscb")
 
+[node name="Hurt_Box" type="Area2D" parent="." unique_id=969697077]
+collision_layer = 2
+collision_mask = 16
+script = ExtResource("2_ufsap")
+"cantidad_daño" = 1
+metadata/_custom_type_script = "uid://bf3vvk71e8u3m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt_Box" unique_id=1834463713]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_ufsap")
+
+[node name="RayCastDerecho" type="RayCast2D" parent="." unique_id=1729705391]
+position = Vector2(0, 20)
+target_position = Vector2(56, 0)
+
+[node name="RayCastIzquierdo" type="RayCast2D" parent="." unique_id=142201692]
+position = Vector2(0, 20)
+target_position = Vector2(-56, 0)
+
+[node name="RayCastPisoIzq" type="RayCast2D" parent="." unique_id=1960223637]
+position = Vector2(-30, -1)
+
+[node name="RayCastPisoDer" type="RayCast2D" parent="." unique_id=129941852]
+position = Vector2(30, -1)
+
+[node name="RayCastBuscarPlayer" type="RayCast2D" parent="." unique_id=2044885712]
+target_position = Vector2(303, 0)
+collision_mask = 16
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517856103]
+visible = false
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_5oscb")
 
@@ -33,6 +68,16 @@ script = ExtResource("4_0fgpe")
 ref_a_entidad = NodePath("../..")
 metadata/_custom_type_script = "uid://da5jcigujnf17"
 
-[node name="StateIdle" type="Node" parent="StateMachineEnemy" unique_id=1115563281]
+[node name="StateIdle" type="Node" parent="StateMachineEnemy" unique_id=1115563281 node_paths=PackedStringArray("ray_cast_der", "ray_cast_izq", "ray_cast_piso_der", "ray_cast_piso_izq", "ray_cast_buscar_player")]
 script = ExtResource("5_0fgpe")
+ray_cast_der = NodePath("../../RayCastDerecho")
+ray_cast_izq = NodePath("../../RayCastIzquierdo")
+ray_cast_piso_der = NodePath("../../RayCastPisoDer")
+ray_cast_piso_izq = NodePath("../../RayCastPisoIzq")
+ray_cast_buscar_player = NodePath("../../RayCastBuscarPlayer")
+velocidad_horizontal = 300.0
+metadata/_custom_type_script = "uid://cq4e7o8htbspk"
+
+[node name="StateJumpAtack" type="Node" parent="StateMachineEnemy" unique_id=58536186]
+script = ExtResource("6_j02rw")
 metadata/_custom_type_script = "uid://cq4e7o8htbspk"
