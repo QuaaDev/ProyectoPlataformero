@@ -4,6 +4,7 @@ extends StateBaseEnemy
 @export var ray_cast_piso_der : RayCast2D
 @export var ray_cast_piso_izq : RayCast2D
 @export var ray_cast_buscar_player : RayCast2D
+@export var hurt_box : Hurt_Box
 var direccion_patrullaje : float = 1
 
 func _physics_process(delta: float) -> void:
@@ -21,3 +22,6 @@ func _physics_process(delta: float) -> void:
 		ray_cast_buscar_player.scale.x = 1
 	aplicar_movimiento_horizontal_basico(direccion_patrullaje, velocidad_horizontal)
 	#------Patrullaje basico--------
+
+func start() -> void:
+	hurt_box.activado = false

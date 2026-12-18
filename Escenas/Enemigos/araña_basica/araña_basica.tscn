@@ -14,9 +14,16 @@ size = Vector2(54, 54)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5oscb"]
 size = Vector2(62, 63)
 
-[node name="araña_basica" type="CharacterBody2D" unique_id=902136984]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ufsap"]
+bg_color = Color(0.6, 0.6, 0.6, 0.16470589)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ut5u"]
+bg_color = Color(1, 0, 0, 1)
+
+[node name="araña_basica" type="CharacterBody2D" unique_id=902136984 node_paths=PackedStringArray("barra_de_vida")]
 script = ExtResource("1_twg4g")
-vida_maxima = 10
+barra_de_vida = NodePath("BarraVida")
+vida_maxima = 5
 metadata/_custom_type_script = "uid://cng5uwcwx4r6u"
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=824264442]
@@ -68,16 +75,29 @@ script = ExtResource("4_0fgpe")
 ref_a_entidad = NodePath("../..")
 metadata/_custom_type_script = "uid://da5jcigujnf17"
 
-[node name="StateIdle" type="Node" parent="StateMachineEnemy" unique_id=1115563281 node_paths=PackedStringArray("ray_cast_der", "ray_cast_izq", "ray_cast_piso_der", "ray_cast_piso_izq", "ray_cast_buscar_player")]
+[node name="StateIdle" type="Node" parent="StateMachineEnemy" unique_id=1115563281 node_paths=PackedStringArray("ray_cast_der", "ray_cast_izq", "ray_cast_piso_der", "ray_cast_piso_izq", "ray_cast_buscar_player", "hurt_box")]
 script = ExtResource("5_0fgpe")
 ray_cast_der = NodePath("../../RayCastDerecho")
 ray_cast_izq = NodePath("../../RayCastIzquierdo")
 ray_cast_piso_der = NodePath("../../RayCastPisoDer")
 ray_cast_piso_izq = NodePath("../../RayCastPisoIzq")
 ray_cast_buscar_player = NodePath("../../RayCastBuscarPlayer")
-velocidad_horizontal = 300.0
+hurt_box = NodePath("../../Hurt_Box")
+velocidad_horizontal = 200.0
 metadata/_custom_type_script = "uid://cq4e7o8htbspk"
 
-[node name="StateJumpAtack" type="Node" parent="StateMachineEnemy" unique_id=58536186]
+[node name="StateJumpAtack" type="Node" parent="StateMachineEnemy" unique_id=58536186 node_paths=PackedStringArray("hurt_box")]
 script = ExtResource("6_j02rw")
+hurt_box = NodePath("../../Hurt_Box")
 metadata/_custom_type_script = "uid://cq4e7o8htbspk"
+
+[node name="BarraVida" type="ProgressBar" parent="." unique_id=2091730028]
+offset_left = -57.0
+offset_top = -76.0
+offset_right = 57.0
+offset_bottom = -67.0
+theme_override_styles/background = SubResource("StyleBoxFlat_ufsap")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6ut5u")
+step = 1.0
+value = 50.0
+show_percentage = false

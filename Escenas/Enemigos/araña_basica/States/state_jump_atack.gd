@@ -1,7 +1,9 @@
 extends StateBaseEnemy
+@export var hurt_box : Hurt_Box
 var contador_expirado : bool = false
 var saltar : bool = false
 func start() -> void:
+	hurt_box.activado = true
 	entidad_hostil.velocity.x = 0
 	await get_tree().create_timer(.5).timeout
 	contador_expirado = true

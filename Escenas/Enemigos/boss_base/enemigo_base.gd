@@ -5,6 +5,7 @@ signal aplicar_daño(cantidad : int)##Envia informacion a eventos relacionados a
 signal llego_al_suelo##Envia informacion a eventos que dependen de tocar el suelo
 @export var SPEED : float =  200.0##Velocidad
 @export var soy_un_boss : bool = false##Define si se le trata o no como un boss
+@export var barra_de_vida : ProgressBar##Barra de vida del enemigo
 #----------Movimiento-------------
 var player_objetivo : Player##Objetivo player
 var agent: NavigationAgent2D##Agente de navegacion
@@ -46,6 +47,11 @@ func _ready() -> void:
 		vida_boss_hud.max_value = vida_maxima#Define su max value
 		vida_boss_hud.value = vida_maxima#Define su value
 		vida_boss_hud.visible = true
+	elif barra_de_vida != null:
+		barra_de_vida.max_value = vida_maxima
+		barra_de_vida.value = vida_maxima
+	else:
+		push_error("No hay barra de vida conectada a esta entidad")
 	player_objetivo = administrador_mundo_node.player#Obtiene referencia de player
 	agent.target_position = player_objetivo.global_position#Establece el objetivo del nav
 	timer.timeout.connect(timeout)#Conecta el timer
@@ -61,6 +67,8 @@ func _recibir_daño(cantidad : int):
 	vida_actual -= cantidad#Pierde vida
 	if soy_un_boss:
 		vida_boss_hud.value = vida_actual#Actualiza el hud de su vida
+	elif barra_de_vida != null:
+		barra_de_vida.value = vida_actual
 	if vida_actual <= 0:
 		morir()
 
