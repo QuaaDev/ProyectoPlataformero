@@ -25,3 +25,4 @@ func _physics_process(delta: float) -> void:
 
 func start() -> void:
 	hurt_box.activado = false
+#s
