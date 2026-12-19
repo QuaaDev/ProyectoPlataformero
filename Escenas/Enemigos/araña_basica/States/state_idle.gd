@@ -5,7 +5,9 @@ extends StateBaseEnemy
 @export var ray_cast_piso_izq : RayCast2D
 @export var ray_cast_buscar_player : RayCast2D
 @export var hurt_box : Hurt_Box
+@export var animation : AnimatedSprite2D
 var direccion_patrullaje : float = 1
+
 
 func _physics_process(delta: float) -> void:
 	if ray_cast_buscar_player.is_colliding():
@@ -23,6 +25,10 @@ func _physics_process(delta: float) -> void:
 	aplicar_movimiento_horizontal_basico(direccion_patrullaje, velocidad_horizontal)
 	#------Patrullaje basico--------
 
+func _process(_delta: float) -> void:
+	if animation.scale.x == direccion_patrullaje:
+		animation.scale.x = animation.scale.x * -1
 func start() -> void:
 	hurt_box.activado = false
+	animation.play("IdleAnimation")
 #s
