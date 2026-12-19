@@ -84,6 +84,7 @@ func cambiar_label_state(text : String) -> void:##Cambia el label del state
 func player_entro_zona_boss() -> void:
 	self.process_mode = Node.PROCESS_MODE_INHERIT
 func morir() -> void:
+	#Deberia de ponerle algun argumento para diferenciar cuando es morir por player o por orden de NivelManager
 	he_muerto.emit(self)#Notifica que esta entidad murio
 	if soy_un_boss:
 		vida_boss_hud.visible = false

@@ -29,6 +29,7 @@ shape = SubResource("RectangleShape2D_yoxnr")
 
 [node name="araña_basica" parent="." unique_id=902136984 instance=ExtResource("4_asg3v")]
 position = Vector2(1115, 7392)
+persistent_id = 0
 
 [node name="araña_basica2" parent="." unique_id=1470774382 instance=ExtResource("4_asg3v")]
 position = Vector2(1095, 7168)

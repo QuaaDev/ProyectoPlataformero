@@ -145,6 +145,9 @@ frame_progress = 0.134039
 
 [node name="araña_basica" parent="." unique_id=902136984 instance=ExtResource("18_6112f")]
 position = Vector2(689, 95)
+persistent_id = 0
 
 [node name="araña_basica2" parent="." unique_id=1426751542 instance=ExtResource("18_6112f")]
 position = Vector2(1245, 93)
+persistent_id = 100
+asignar_automaticamente_id = false
