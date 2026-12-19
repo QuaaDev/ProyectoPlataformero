@@ -3,10 +3,11 @@ class_name base_enemy
 
 signal aplicar_daño(cantidad : int)##Envia informacion a eventos relacionados al daño recibido
 signal llego_al_suelo##Envia informacion a eventos que dependen de tocar el suelo
+signal he_muerto(objeto : base_enemy)
 @export var SPEED : float =  200.0##Velocidad
 @export var soy_un_boss : bool = false##Define si se le trata o no como un boss
 @export var barra_de_vida : ProgressBar##Barra de vida del enemigo
-@export var persistent_id : int##ID unico de esta unidad dentro del nivel
+@export var persistent_id : int = -1##ID unico de esta unidad dentro del nivel
 @export var asignar_automaticamente_id : bool = true
 #----------Movimiento-------------
 var player_objetivo : Player##Objetivo player
@@ -83,6 +84,7 @@ func cambiar_label_state(text : String) -> void:##Cambia el label del state
 func player_entro_zona_boss() -> void:
 	self.process_mode = Node.PROCESS_MODE_INHERIT
 func morir() -> void:
+	he_muerto.emit(self)#Notifica que esta entidad murio
 	if soy_un_boss:
 		vida_boss_hud.visible = false
 	self.visible = false

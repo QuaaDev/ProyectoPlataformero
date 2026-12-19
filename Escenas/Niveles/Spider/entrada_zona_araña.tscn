@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bnb26f4fx6anc" path="res://Assets/Krita/PruebaANimacion/fotograma0005.png" id="14_5oe1p"]
 [ext_resource type="Texture2D" uid="uid://cjr174l8gex6w" path="res://Assets/Krita/PruebaANimacion/fotograma0006.png" id="15_04hjl"]
 [ext_resource type="Texture2D" uid="uid://bt4cb26gqmj00" path="res://Assets/Krita/PruebaANimacion/fotograma0007.png" id="16_2mcvy"]
+[ext_resource type="PackedScene" uid="uid://bxf3m2yjrsf1m" path="res://Escenas/Enemigos/araña_basica/araña_basica.tscn" id="18_6112f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x1n4x"]
 size = Vector2(1231, 63)
@@ -141,3 +142,9 @@ scale = Vector2(0.5227595, 0.24500002)
 sprite_frames = SubResource("SpriteFrames_yoxnr")
 autoplay = "default"
 frame_progress = 0.134039
+
+[node name="araña_basica" parent="." unique_id=902136984 instance=ExtResource("18_6112f")]
+position = Vector2(689, 95)
+
+[node name="araña_basica2" parent="." unique_id=1426751542 instance=ExtResource("18_6112f")]
+position = Vector2(1245, 93)

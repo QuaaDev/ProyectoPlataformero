@@ -18,6 +18,8 @@ var aumentar_alfa_transicion : bool##Controla si se muestra o esconde el negro
 @export var vida_boss_hud: ProgressBar##Vida de boss
 @onready var save_system_node: save_system = $"../Save_System"
 var player_con_vida : bool = true
+var enemigos_muertos: Dictionary[String, Array] = {}##Datos persistentes entre niveles
+#Guarda un diccionario con UID de los niveles. Cada UID tiene un array de ID de enemigos.
 func _ready() -> void:
 	pass
 	
@@ -48,6 +50,7 @@ func first_time_load_level(spawn_objetive : int, level_tarjet : String) -> void:
 	#--------Inicializando player----------
 	var new_level = load(level_tarjet)#Carga la escena
 	current_level = new_level.instantiate()#La instancia
+	current_level.UID = level_tarjet
 	level_carpet.add_child(current_level)#add the new level to the scene tree
 	var position_spawn := search_spawn_point_tarjet(spawn_objetive)#Get information of the spawn point
 	player.position = position_spawn#Update player position
@@ -78,6 +81,7 @@ func load_new_level(spawn_objetive : int, level_tarjet : String) -> void:##level
 		current_level.queue_free()#Queue free the last level
 	var new_level = load(level_tarjet)#Carga la escena
 	current_level = new_level.instantiate()#La instancia
+	current_level.UID = level_tarjet
 	level_carpet.add_child(current_level)#add the new level to the scene tree
 	var position_spawn := search_spawn_point_tarjet(spawn_objetive)#Get information of the spawn point
 	player.position = position_spawn#Update player position
@@ -109,3 +113,20 @@ func player_a_muerto() -> void:
 	aumentar_alfa_transicion = true
 	label_skill_issue.visible = true
 	player_murio.emit()
+
+func registrar_enemigo_muerto(nivel : NivelManager, enemigo : base_enemy) -> void:
+	#enemigos_muertos: Dictionary[String, Array]
+	var UID = nivel.UID.trim_prefix("uid://")#Le saca el prefijo
+	if enemigo.persistent_id == -1:
+		push_error(enemigo.name," Tiene persistent id -1, Asignale una id no seas gil")
+	if not enemigos_muertos.has(UID):#Si no existe el UID del nivel almacenado, lo almacena
+		enemigos_muertos[UID] = []
+	if not enemigos_muertos[UID].has(enemigo.persistent_id):#Si no existe el ID del enemigo, lo almacena
+		enemigos_muertos[UID].append(enemigo.persistent_id)
+	print(enemigos_muertos)
+
+func verificar_enemigo_muerto(nivel : NivelManager, enemigo : base_enemy) -> bool:##Verifica si existen los datos de enemigo muerto
+	var uid := nivel.UID.trim_prefix("uid://")
+	if enemigo.persistent_id == -1:
+		push_error(enemigo.name," Tiene persistent id -1, Asignale una id no seas gil")
+	return enemigos_muertos.has(uid) and enemigos_muertos[uid].has(enemigo.persistent_id)
