@@ -5,7 +5,6 @@ extends StateBaseEnemy
 @export var ray_cast_piso_izq : RayCast2D
 @export var ray_cast_buscar_player : RayCast2D
 @export var hurt_box : Hurt_Box
-@export var animation : AnimatedSprite2D
 var direccion_patrullaje : float = 1
 
 
