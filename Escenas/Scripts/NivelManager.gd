@@ -4,7 +4,7 @@ extends TileMapLayer
 class_name NivelManager
 @export_tool_button("Asignar IDs únicos", "Reload") var assign_button = asignar_id
 var UID : String##UID de este nivel. AdministradorMundo le asigna esta informacion al cargar la escena
-@onready var administrador_mundo_node = FuncionesMiscelaneas.search_world_administrator(self)
+var administrador_mundo_node :administrador_mundo
 
 func asignar_id() -> void:
 	var ID_a_poner : int = 0
@@ -34,6 +34,9 @@ func asignar_id() -> void:
 	EditorInterface.mark_scene_as_unsaved()
 
 func _ready() -> void:
+	if Engine.is_editor_hint():#Evita que el editor corra ready
+		return
+	administrador_mundo_node = FuncionesMiscelaneas.search_world_administrator(self)
 	for objeto in find_children("*", "base_enemy", true, true):
 		var enemigo := objeto as base_enemy
 		if administrador_mundo_node.verificar_enemigo_muerto(self,enemigo):
